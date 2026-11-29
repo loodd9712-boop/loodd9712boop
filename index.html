@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VX VORTEX HUB</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Thai', sans-serif; }
+  body { background: #060911; color: #f8fafc; min-height: 100vh; line-height: 1.5; padding-bottom: 40px; }
+  .topbar { position: sticky; top: 0; z-index: 20; background: rgba(6,9,17,0.96); border-bottom: 1px solid rgba(56,189,248,0.25); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand { font-size: 18px; font-weight: 900; color: #38bdf8; }
+  .brand b { color: #ef4444; }
+  .nav { max-width: 1000px; margin: 12px auto 0; padding: 0 14px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .nav-btn { padding: 9px 4px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.25); background: #0e1525; color: #94a3b8; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; }
+  .nav-btn.active { background: linear-gradient(135deg, #1d4ed8, #ef4444); color: #fff; border-color: transparent; }
+  .wrap { max-width: 1000px; margin: 14px auto 0; padding: 0 14px; }
+  .box { background: #0e1525; border: 1px solid rgba(56,189,248,0.25); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  .input { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.35); background: #060911; color: #fff; font-size: 14px; margin-bottom: 10px; }
+  .btn { padding: 10px 14px; border: none; border-radius: 10px; font-size: 13px; font-weight: 700; color: #fff; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn-full { width: 100%; }
+  .btn-blue { background: linear-gradient(135deg, #1d4ed8, #38bdf8); }
+  .btn-red { background: linear-gradient(135deg, #991b1b, #ef4444); }
+  .btn-dark { background: #131c31; border: 1px solid rgba(148,163,184,0.3); }
+  .btn-sm { padding: 7px 11px; font-size: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .item { background: #131c31; border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .code { background: #04070e; border: 1px solid rgba(148,163,184,0.2); border-radius: 8px; padding: 8px; font-family: monospace; font-size: 12px; color: #7dd3fc; white-space: pre-wrap; word-break: break-all; }
+  .poster { height: 150px; border-radius: 10px; background: linear-gradient(135deg, #0b1936, #270912); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; border: 1px solid rgba(56,189,248,0.25); }
+  .play-btn { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #ef4444, #1d4ed8); display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 6px; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
+  .modal-card { width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; background: #0e1525; border: 1px solid rgba(56,189,248,0.35); border-radius: 14px; padding: 16px; }
+  .msg { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #131c31; color: #fff; border: 1px solid #38bdf8; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 10002; display: none; text-align: center; max-width: 90%; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">VX <b>VORTEX</b> HUB</div>
+  <span style="font-size:12px; color:#38bdf8; font-weight:700;">เวอร์ชั่น1</span>
+</div>
+
+<div class="nav">
+  <button type="button" id="t-home" class="nav-btn active">หน้าหลัก</button>
+  <button type="button" id="t-scripts" class="nav-btn">สคริปต์</button>
+  <button type="button" id="t-videos" class="nav-btn">คลิปวิดีโอ</button>
+  <button type="button" id="t-contact" class="nav-btn">คู่มือ &amp; ติดต่อ</button>
+  <button type="button" id="t-admin" class="nav-btn" style="border-color:#ef4444; color:#fca5a5;">หลังบ้าน</button>
+</div>
+
+<div class="wrap">
+  <div id="p-home" class="box">
+    <div id="notice-bar" style="background:rgba(239,68,68,0.16); border:1px solid rgba(239,68,68,0.4); padding:10px 12px; border-radius:10px; font-size:13px; margin-bottom:12px;">
+      ยินดีต้อนรับสู่ VX VORTEX HUB คลังสคริปต์แมพ Roblox และคลิปผลงาน
+    </div>
+    <h1 style="font-size:21px; margin-bottom:6px;">VX VORTEX HUB</h1>
+    <p style="color:#94a3b8; font-size:14px; margin-bottom:14px;">คลังสคริปต์แมพ Roblox ช่องวางคลิปผลงาน คำแนะนำการเข้าถึง และติดต่อทีมงาน Discord / Facebook</p>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <button type="button" id="go-s-btn" class="btn btn-blue btn-sm">ดูสคริปต์ทั้งหมด</button>
+      <button type="button" id="go-v-btn" class="btn btn-red btn-sm">ดูคลิปวิดีโอ</button>
+      <button type="button" id="go-c-btn" class="btn btn-dark btn-sm">ติดต่อทีมงาน</button>
+    </div>
+  </div>
+
+  <div id="p-scripts" class="box" style="display:none;">
+    <h2 style="font-size:17px; margin-bottom:10px;">คลังสคริปต์ Roblox</h2>
+    <input id="search-box" class="input" type="text" placeholder="ค้นหาชื่อสคริปต์...">
+    <div id="script-grid" class="grid"></div>
+  </div>
+
+  <div id="p-videos" class="box" style="display:none;">
+    <h2 style="font-size:17px; margin-bottom:10px;">คลิปวิดีโอผลงาน (แตะที่คลิปเพื่อเล่น)</h2>
+    <div id="video-grid" class="grid"></div>
+  </div>
+
+  <div id="p-contact" class="box" style="display:none;">
+    <h2 style="font-size:17px; margin-bottom:8px;">คำแนะนำการเข้าถึง</h2>
+    <p style="color:#94a3b8; font-size:13px; margin-bottom:14px;">1. กดแท็บเมนูด้านบนเพื่อเลือกดู หน้าหลัก / สคริปต์ / คลิปวิดีโอ / คู่มือ &amp; ติดต่อ<br>2. แตะหน้าปกคลิปเพื่อเปิดดู และกดคัดลอกโค้ดสคริปต์ไปใช้งานได้ทันที</p>
+
+    <h2 style="font-size:17px; margin-bottom:10px;">ติดต่อทีมงาน</h2>
+    <div class="grid">
+      <div class="item">
+        <div>
+          <div style="font-weight:800; margin-bottom:4px;">Discord ทีมงาน</div>
+          <div style="font-size:12px; color:#94a3b8; word-break:break-all;">https://discord.gg/AuJY4FcDs</div>
+        </div>
+        <a href="https://discord.gg/AuJY4FcDs" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm">เปิด Discord</a>
+      </div>
+      <div class="item">
+        <div>
+          <div style="font-weight:800; margin-bottom:4px;">Facebook ทีมงาน</div>
+          <div style="font-size:12px; color:#94a3b8; word-break:break-all;">https://www.facebook.com/share/1L1SJz4iGB/</div>
+        </div>
+        <a href="https://www.facebook.com/share/1L1SJz4iGB/" target="_blank" rel="noopener noreferrer" class="btn btn-red btn-sm">เปิด Facebook</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="p-admin" class="box" style="display:none;">
+    <h2 style="font-size:18px; color:#fca5a5; margin-bottom:12px;">ระบบหลังบ้านแอดมิน (ADMIN PANEL)</h2>
+
+    <div id="admin-lock-box" class="item" style="margin-bottom:12px;">
+      <b>ยืนยันรหัสแอดมิน</b>
+      <input id="adm-pin" class="input" type="password" placeholder="กรอกรหัส PIN แอดมิน">
+      <button type="button" id="unlock-adm-btn" class="btn btn-red btn-full">ปลดล็อกหลังบ้าน</button>
+    </div>
+
+    <div id="admin-tools" style="display:none;">
+      <div class="item" style="margin-bottom:12px;">
+        <b style="color:#38bdf8;">+ เพิ่มสคริปต์ใหม่</b>
+        <input id="in-stitle" class="input" type="text" placeholder="ชื่อสคริปต์ / ชื่อแมพ">
+        <textarea id="in-scode" class="input" rows="3" placeholder="วางโค้ดสคริปต์..."></textarea>
+        <button type="button" id="add-s-btn" class="btn btn-blue btn-full">บันทึกสคริปต์</button>
+      </div>
+
+      <div class="item" style="margin-bottom:12px;">
+        <b style="color:#ef4444;">+ เพิ่มคลิปวิดีโอใหม่</b>
+        <input id="in-vtitle" class="input" type="text" placeholder="ชื่อคลิป">
+        <input id="in-vurl" class="input" type="text" placeholder="ลิงก์ YouTube หรือลิงก์วิดีโอ (.mp4)">
+        <button type="button" id="add-v-btn" class="btn btn-red btn-full">บันทึกคลิป</button>
+      </div>
+
+      <div class="item" style="margin-bottom:12px;">
+        <b>แก้ไขข้อความประกาศหน้าหลัก</b>
+        <input id="in-notice" class="input" type="text" placeholder="ข้อความประกาศ">
+        <button type="button" id="save-n-btn" class="btn btn-dark btn-full">บันทึกประกาศ</button>
+      </div>
+
+      <div class="item">
+        <b>รายการที่มีอยู่ (กดลบได้)</b>
+        <div id="del-list" style="display:grid; gap:8px; margin-top:6px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal เล่นวิดีโอ -->
+<div id="vid-modal" class="modal">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <b id="v-player-title">กำลังเล่นคลิป</b>
+      <button type="button" id="close-vid-btn" class="btn btn-red btn-sm">ปิดคลิป</button>
+    </div>
+    <div id="v-player-area"></div>
+  </div>
+</div>
+
+<div id="toast" class="msg"></div>
+
+<script>
+(function() {
+  var ADMIN_PIN = "555555";
+  // แก้ไขค่าเริ่มต้นตรงนี้ เพื่อให้เพื่อนทุกคนที่เปิดลิงก์เห็นข้อมูลชุดเดียวกันทันที
+  var DEFAULT_DATA = {
+    notice: "ยินดีต้อนรับสู่ VX VORTEX HUB คลังสคริปต์แมพ Roblox และคลิปผลงาน",
+    scripts: [
+      { title: "Map Dev Tool", code: 'print("VX VORTEX Dev Script Ready")' }
+    ],
+    videos: [
+      { title: "ตัวอย่างคลิปรีวิวสคริปต์ (แตะเพื่อเล่น)", url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" }
+    ]
+  };
+
+  var data = {
+    notice: DEFAULT_DATA.notice,
+    scripts: DEFAULT_DATA.scripts.slice(),
+    videos: DEFAULT_DATA.videos.slice()
+  };
+
+  try {
+    var saved = localStorage.getItem("VX_HUB_DATA_V2");
+    if (saved) {
+      var parsed = JSON.parse(saved);
+      if (parsed && typeof parsed === "object") {
+        data.notice = parsed.notice || DEFAULT_DATA.notice;
+        data.scripts = Array.isArray(parsed.scripts) ? parsed.scripts : DEFAULT_DATA.scripts.slice();
+        data.videos = Array.isArray(parsed.videos) ? parsed.videos : DEFAULT_DATA.videos.slice();
+      }
+    }
+  } catch (e) {}
+
+  function saveData() {
+    try { localStorage.setItem("VX_HUB_DATA_V2", JSON.stringify(data)); } catch (e) {}
+  }
+
+  function msg(t) {
+    var el = document.getElementById("toast");
+    el.textContent = t;
+    el.style.display = "block";
+    setTimeout(function() { el.style.display = "none"; }, 2200);
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function showPage(name) {
+    var pages = ["home", "scripts", "videos", "contact", "admin"];
+    for (var i = 0; i < pages.length; i++) {
+      var k = pages[i];
+      document.getElementById("p-" + k).style.display = (k === name) ? "block" : "none";
+      var btn = document.getElementById("t-" + k);
+      if (k === name) btn.classList.add("active");
+      else btn.classList.remove("active");
+    }
+  }
+
+  function renderAll() {
+    document.getElementById("notice-bar").textContent = data.notice;
+    document.getElementById("in-notice").value = data.notice;
+
+    var q = (document.getElementById("search-box").value || "").toLowerCase();
+    var sHtml = "";
+    for (var i = 0; i < data.scripts.length; i++) {
+      var s = data.scripts[i];
+      if (q && s.title.toLowerCase().indexOf(q) === -1) continue;
+      sHtml += '<div class="item">' +
+        '<div><div style="font-weight:700; margin-bottom:6px;">' + esc(s.title) + '</div>' +
+        '<div class="code">' + esc(s.code) + '</div></div>' +
+        '<button type="button" class="btn btn-blue btn-sm copy-btn" data-i="' + i + '">คัดลอกโค้ด</button>' +
+        '</div>';
+    }
+    document.getElementById("script-grid").innerHTML = sHtml || '<p style="color:#94a3b8; font-size:13px;">ยังไม่มีสคริปต์</p>';
+
+    var vHtml = "";
+    for (var j = 0; j < data.videos.length; j++) {
+      var v = data.videos[j];
+      vHtml += '<div class="item">' +
+        '<div class="poster play-v" data-i="' + j + '"><div class="play-btn">&#9658;</div><span style="font-size:12px; color:#38bdf8; font-weight:700;">แตะเพื่อดูวิดีโอ</span></div>' +
+        '<div style="font-weight:700;">' + esc(v.title) + '</div>' +
+        '<button type="button" class="btn btn-red btn-sm play-v" data-i="' + j + '">เปิดดูคลิป</button>' +
+        '</div>';
+    }
+    document.getElementById("video-grid").innerHTML = vHtml || '<p style="color:#94a3b8; font-size:13px;">ยังไม่มีคลิปวิดีโอ</p>';
+
+    var dHtml = "";
+    for (var x = 0; x < data.scripts.length; x++) {
+      dHtml += '<div style="display:flex; justify-content:space-between; align-items:center; background:#060911; padding:8px 10px; border-radius:8px;">' +
+        '<span style="font-size:13px;">[สคริปต์] ' + esc(data.scripts[x].title) + '</span>' +
+        '<button type="button" class="btn btn-red btn-sm del-s" data-i="' + x + '">ลบ</button></div>';
+    }
+    for (var y = 0; y < data.videos.length; y++) {
+      dHtml += '<div style="display:flex; justify-content:space-between; align-items:center; background:#060911; padding:8px 10px; border-radius:8px;">' +
+        '<span style="font-size:13px;">[คลิป] ' + esc(data.videos[y].title) + '</span>' +
+        '<button type="button" class="btn btn-red btn-sm del-v" data-i="' + y + '">ลบ</button></div>';
+    }
+    document.getElementById("del-list").innerHTML = dHtml || '<span style="font-size:12px; color:#94a3b8;">ไม่มีรายการ</span>';
+  }
+
+  document.getElementById("t-home").onclick = function() { showPage("home"); };
+  document.getElementById("t-scripts").onclick = function() { showPage("scripts"); };
+  document.getElementById("t-videos").onclick = function() { showPage("videos"); };
+  document.getElementById("t-contact").onclick = function() { showPage("contact"); };
+  document.getElementById("t-admin").onclick = function() { showPage("admin"); };
+
+  document.getElementById("go-s-btn").onclick = function() { showPage("scripts"); };
+  document.getElementById("go-v-btn").onclick = function() { showPage("videos"); };
+  document.getElementById("go-c-btn").onclick = function() { showPage("contact"); };
+  document.getElementById("search-box").oninput = renderAll;
+
+  document.addEventListener("click", function(e) {
+    var t = e.target;
+    if (t.classList.contains("copy-btn")) {
+      var idx = parseInt(t.getAttribute("data-i"), 10);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(data.scripts[idx].code).catch(function(){});
+      }
+      msg("คัดลอกสคริปต์แล้ว");
+    } else if (t.closest(".play-v")) {
+      var el = t.closest(".play-v");
+      var vIdx = parseInt(el.getAttribute("data-i"), 10);
+      var v = data.videos[vIdx];
+      if (!v) return;
+      document.getElementById("v-player-title").textContent = v.title;
+      var m = v.url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/);
+      if (m) {
+        document.getElementById("v-player-area").innerHTML = '<iframe style="width:100%;height:250px;border:none;border-radius:10px;" src="https://www.youtube.com/embed/' + m[1] + '?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+      } else {
+        document.getElementById("v-player-area").innerHTML = '<video controls autoplay playsinline style="width:100%;max-height:300px;border-radius:10px;background:#000;" src="' + v.url.replace(/"/g, "&quot;") + '"></video>';
+      }
+      document.getElementById("vid-modal").style.display = "flex";
+    } else if (t.classList.contains("del-s")) {
+      data.scripts.splice(parseInt(t.getAttribute("data-i"), 10), 1);
+      saveData(); renderAll(); msg("ลบสคริปต์แล้ว");
+    } else if (t.classList.contains("del-v")) {
+      data.videos.splice(parseInt(t.getAttribute("data-i"), 10), 1);
+      saveData(); renderAll(); msg("ลบคลิปแล้ว");
+    }
+  });
+
+  document.getElementById("unlock-adm-btn").onclick = function() {
+    if (document.getElementById("adm-pin").value.trim() === ADMIN_PIN) {
+      document.getElementById("admin-lock-box").style.display = "none";
+      document.getElementById("admin-tools").style.display = "block";
+      msg("ปลดล็อกหลังบ้านแล้ว");
+    } else {
+      msg("รหัสผ่านแอดมินไม่ถูกต้อง");
+    }
+  };
+
+  document.getElementById("add-s-btn").onclick = function() {
+    var t = document.getElementById("in-stitle").value.trim();
+    var c = document.getElementById("in-scode").value.trim();
+    if (!t || !c) { msg("กรอกชื่อและโค้ดสคริปต์ก่อน"); return; }
+    data.scripts.unshift({ title: t, code: c });
+    document.getElementById("in-stitle").value = "";
+    document.getElementById("in-scode").value = "";
+    saveData(); renderAll(); msg("เพิ่มสคริปต์แล้ว");
+  };
+
+  document.getElementById("add-v-btn").onclick = function() {
+    var t = document.getElementById("in-vtitle").value.trim() || "คลิปผลงานใหม่";
+    var u = document.getElementById("in-vurl").value.trim();
+    if (!u) { msg("วางลิงก์วิดีโอก่อน"); return; }
+    data.videos.unshift({ title: t, url: u });
+    document.getElementById("in-vtitle").value = "";
+    document.getElementById("in-vurl").value = "";
+    saveData(); renderAll(); msg("เพิ่มคลิปแล้ว");
+  };
+
+  document.getElementById("save-n-btn").onclick = function() {
+    var n = document.getElementById("in-notice").value.trim();
+    if (n) data.notice = n;
+    saveData(); renderAll(); msg("บันทึกประกาศแล้ว");
+  };
+
+  document.getElementById("close-vid-btn").onclick = function() {
+    document.getElementById("v-player-area").innerHTML = "";
+    document.getElementById("vid-modal").style.display = "none";
+  };
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
