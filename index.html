@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ขอเป็นแฟนนะ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Sarabun:wght@400;600&display=swap">
+<style>
+  :root {
+    --bg: #2a0a1c;
+    --fg: #ffeef3;
+    --muted: #e3a9bd;
+    --accent: #ff4d79;
+    --on-accent: #2a0a1c;
+    --heart: #ff6f94;
+    --font-display: "Mali", "Sarabun", "Noto Sans Thai", system-ui, sans-serif;
+    --font-body: "Sarabun", "Noto Sans Thai", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  body.celebrate {
+    --bg: #ff4d79;
+    --fg: #2a0a1c;
+    --muted: #5a1631;
+    --accent: #2a0a1c;
+    --on-accent: #ffeef3;
+    --heart: #fff0f4;
+  }
+
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color .8s ease, color .8s ease;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    min-height: 100%;
+    max-width: 34rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding-block: 2rem;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-size: .85rem;
+    letter-spacing: .12em;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 13vw, 5rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    max-width: 28rem;
+  }
+
+  .answer { display: none; }
+  body.celebrate .question { display: none; }
+  body.celebrate .answer { display: flex; flex-direction: column; gap: 1.25rem; align-items: flex-start; }
+  body.celebrate h1 em { color: var(--fg); }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .875rem;
+    margin-top: .5rem;
+  }
+  button {
+    font: inherit;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: .85rem 2rem;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    cursor: pointer;
+    transition: transform .15s ease, background-color .15s ease;
+  }
+  button:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+  #yesBtn { background: var(--accent); color: var(--on-accent); }
+  #yesBtn:hover { transform: scale(1.06); }
+  #noBtn {
+    --grow: 1;
+    max-width: 100%;
+    font-size: calc(1.15rem * var(--grow));
+    padding: calc(.85rem * var(--grow)) calc(2rem * var(--grow));
+    background: transparent;
+    color: var(--fg);
+    border-color: var(--muted);
+  }
+  #noBtn:hover { background: rgba(255, 255, 255, .08); }
+
+  .hint { display: none; margin: 0; color: var(--muted); font-size: .95rem; }
+  body.nope:not(.celebrate) .hint { display: block; }
+
+  /* หัวใจที่ร่วงลงมา */
+  .heart {
+    position: fixed;
+    top: -48px;
+    z-index: 0;
+    width: var(--s, 22px);
+    height: var(--s, 22px);
+    background: var(--heart);
+    opacity: .75;
+    pointer-events: none;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center / contain no-repeat;
+    animation: fall var(--d, 8s) linear infinite;
+  }
+  body.celebrate .heart { opacity: .95; animation-duration: calc(var(--d, 8s) * .55); }
+
+  @keyframes fall {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50%  { transform: translate3d(24px, 55vh, 0) rotate(25deg); }
+    100% { transform: translate3d(-12px, 115vh, 0) rotate(-15deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .heart { animation-duration: 24s; }
+    body { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="question">
+    <p class="eyebrow">มีเรื่องจะถามนิดหนึ่ง</p>
+    <h1>เป็นแฟนกับเรา<em>นะ</em>?</h1>
+    <p class="lead">คิดดีๆ ก่อนตอบนะ เราจะรอ</p>
+    <div class="buttons">
+      <button id="yesBtn" type="button">ตกลง</button>
+      <button id="noBtn" type="button">ไม่เอา</button>
+    </div>
+    <p class="hint">เหลือปุ่มเดียวแล้วนะ ลองกดดู</p>
+  </div>
+
+  <div class="answer" aria-live="polite">
+    <p class="eyebrow">เย้</p>
+    <h1>รักนะ<em>!</em></h1>
+    <p class="lead">ขอบคุณที่ตอบตกลง จากนี้ไปเราไปด้วยกันนะ</p>
+  </div>
+</main>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+
+  for (let i = 0; i < 50; i++) {
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDelay = Math.random() * 3 + "s";
+    heart.style.setProperty("--s", 14 + Math.random() * 22 + "px");
+    heart.style.setProperty("--d", 6 + Math.random() * 6 + "s");
+
+    document.body.appendChild(heart);
+  }
+
+  let noCount = 0;
+  const hint = document.querySelector(".hint");
+  const hints = ["ลองคิดอีกทีนะ", "ปุ่มไม่เอาใหญ่ขึ้นแล้วนะ", "กดตกลงเถอะนะ", "เราจะรอจนกว่าจะกดนะ"];
+
+  noBtn.onclick = () => {
+    noCount++;
+    document.body.classList.add("nope");
+    noBtn.style.setProperty("--grow", Math.min(1 + noCount * 0.25, 3));
+    hint.textContent = hints[Math.min(noCount - 1, hints.length - 1)];
+  };
+
+  yesBtn.onclick = () => {
+    document.body.classList.add("celebrate");
+  };
+</script>
+</body>
+</html>
