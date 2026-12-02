@@ -1,0 +1,3205 @@
+<!DOCTYPE html>
+<html lang="lo" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LAO AI - Gemini Lao Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Lao, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Lao:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Highlight.js for Code Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Lao"', '"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        gemini: {
+                            bg: '#131314',
+                            surface: '#1e1f20',
+                            surfaceHover: '#282a2c',
+                            border: '#333537',
+                            text: '#e3e3e3',
+                            subtext: '#9aa0a6',
+                            blue: '#8ab4f8',
+                            purple: '#c58af9',
+                            pink: '#f28b82'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #131314;
+            color: #e3e3e3;
+            font-family: 'Noto Sans Lao', 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Gemini Signature Gradient Text */
+        .gemini-gradient-text {
+            background: linear-gradient(74deg, #4285f4 0%, #9b72cb 35%, #d96570 70%, #d96570 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Google 4-Color Avatar Ring (For Advanced/Pro Members) */
+        .google-pro-ring {
+            background: conic-gradient(from 45deg, #4285f4 0deg 90deg, #34a853 90deg 180deg, #fbbc05 180deg 270deg, #ea4335 270deg 360deg);
+            padding: 2px;
+        }
+
+        .gemini-sparkle-fill {
+            fill: url(#gemini-grad);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        #chat-scroll-area::-webkit-scrollbar,
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        #chat-scroll-area::-webkit-scrollbar-track,
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        #chat-scroll-area::-webkit-scrollbar-thumb,
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #333537;
+            border-radius: 10px;
+        }
+
+        @keyframes sparkleSpin {
+            0% { transform: rotate(0deg) scale(0.92); opacity: 0.85; }
+            50% { transform: rotate(180deg) scale(1.12); opacity: 1; }
+            100% { transform: rotate(360deg) scale(0.92); opacity: 0.85; }
+        }
+        .sparkle-thinking {
+            animation: sparkleSpin 2s linear infinite;
+        }
+
+        @keyframes micPulse {
+            0% { box-shadow: 0 0 0 0 rgba(138, 180, 248, 0.55); }
+            70% { box-shadow: 0 0 0 12px rgba(138, 180, 248, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(138, 180, 248, 0); }
+        }
+        .mic-active {
+            animation: micPulse 1.4s infinite;
+            background-color: #8ab4f8 !important;
+            color: #131314 !important;
+        }
+
+        @keyframes liveOrbBreath {
+            0%, 100% { transform: scale(1); filter: blur(18px) brightness(1); }
+            50% { transform: scale(1.12); filter: blur(24px) brightness(1.25); }
+        }
+        @keyframes liveOrbSpeak {
+            0%, 100% { transform: scale(1.05) rotate(0deg); }
+            25% { transform: scale(1.25) rotate(90deg); }
+            50% { transform: scale(1.1) rotate(180deg); }
+            75% { transform: scale(1.28) rotate(270deg); }
+        }
+        .live-orb-idle {
+            animation: liveOrbBreath 3.5s ease-in-out infinite;
+        }
+        .live-orb-active {
+            animation: liveOrbSpeak 1.6s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeInUp 0.25s ease-out forwards;
+        }
+
+        @keyframes slideUpSheet {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .animate-sheet-up {
+            animation: slideUpSheet 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-gemini-bg text-gemini-text flex flex-col h-[100dvh] w-full max-w-full overflow-hidden select-none sm:select-auto">
+
+    <!-- Shared SVG Gradient Definition -->
+    <svg width="0" height="0" class="hidden">
+        <defs>
+            <linearGradient id="gemini-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4285f4" />
+                <stop offset="50%" stop-color="#9b72cb" />
+                <stop offset="100%" stop-color="#d96570" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="gallery-input" accept="image/*" class="hidden">
+    <input type="file" id="camera-input" accept="image/*" capture="environment" class="hidden">
+    <input type="file" id="avatar-upload-input" accept="image/*" class="hidden">
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed top-16 left-1/2 transform -translate-x-1/2 z-[90] pointer-events-none opacity-0 transition-all duration-300">
+        <div class="bg-gemini-surfaceHover border border-gemini-border text-gemini-text px-4 py-2 rounded-full shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2 whitespace-nowrap">
+            <i class="fa-solid fa-sparkles text-gemini-blue"></i>
+            <span id="toast-text">ສຳເລັດແລ້ວ</span>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1. SIDEBAR DRAWER & BACKDROP               -->
+    <!-- ========================================== -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-200"></div>
+
+    <aside id="nav-drawer" class="fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-[#171819] z-50 transform -translate-x-full transition-transform duration-250 ease-out flex flex-col border-r border-gemini-border/50">
+        <!-- Drawer Top -->
+        <div class="p-3.5 flex items-center justify-between">
+            <button id="close-drawer-btn" class="w-10 h-10 rounded-full hover:bg-gemini-surfaceHover flex items-center justify-center text-gemini-subtext hover:text-gemini-text transition-colors">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+            <div class="flex items-center gap-1.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24">
+                    <path class="gemini-sparkle-fill" d="M12 2C12.3 7.5 16.5 11.7 22 12C16.5 12.3 12.3 16.5 12 22C11.7 16.5 7.5 12.3 2 12C7.5 11.7 11.7 7.5 12 2Z"/>
+                </svg>
+                <span class="text-sm font-semibold text-gemini-text">LAO AI</span>
+            </div>
+        </div>
+
+        <!-- New Chat Button -->
+        <div class="px-3 mb-3">
+            <button id="new-chat-drawer-btn" class="w-full py-2.5 px-4 rounded-full bg-gemini-surface hover:bg-gemini-surfaceHover text-gemini-text text-sm font-medium flex items-center gap-3 transition-colors border border-gemini-border/40">
+                <i class="fa-solid fa-plus text-gemini-blue"></i>
+                <span>ແຊັດໃໝ່</span>
+            </button>
+        </div>
+
+        <!-- Search History Input -->
+        <div class="px-3 mb-3">
+            <div class="relative flex items-center bg-gemini-bg rounded-full px-3 py-2 border border-gemini-border/60 focus-within:border-gemini-blue transition-colors">
+                <i class="fa-solid fa-magnifying-glass text-xs text-gemini-subtext mr-2.5"></i>
+                <input type="text" id="history-search-input" placeholder="ຄົ້ນຫາປະຫວັດແຊັດ..." class="bg-transparent text-xs text-gemini-text placeholder-gemini-subtext focus:outline-none w-full">
+                <button id="clear-search-btn" class="hidden text-gemini-subtext hover:text-gemini-text ml-1">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Recent Chats List -->
+        <div class="px-4 pb-1.5 flex items-center justify-between text-xs font-medium text-gemini-subtext">
+            <span>ການສົນທະນາຫຼ້າສຸດ</span>
+            <span id="chat-count-badge" class="text-[11px] bg-gemini-surface px-2 py-0.5 rounded-full">0</span>
+        </div>
+        <div id="history-list" class="flex-1 overflow-y-auto px-2 space-y-1 custom-scroll">
+            <!-- History items injected dynamically per user -->
+        </div>
+
+        <!-- Drawer Bottom: Account Status, Settings & Location -->
+        <div class="p-2.5 border-t border-gemini-border/40 space-y-1.5">
+            <!-- Upgrade to Advanced Banner (Hidden when already Pro) -->
+            <button id="drawer-upgrade-btn" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-gradient-to-r from-[#4285f4]/15 via-[#9b72cb]/15 to-[#d96570]/15 hover:from-[#4285f4]/25 hover:to-[#d96570]/25 border border-gemini-purple/30 text-xs font-medium text-gemini-text transition-all">
+                <span class="flex items-center gap-2">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24"><path class="gemini-sparkle-fill" d="M12 2C12.3 7.5 16.5 11.7 22 12C16.5 12.3 12.3 16.5 12 22C11.7 16.5 7.5 12.3 2 12C7.5 11.7 11.7 7.5 12 2Z"/></svg>
+                    <span>ອັບເກຣດເປັນ LAO AI Advanced</span>
+                </span>
+                <i class="fa-solid fa-chevron-right text-[10px] text-gemini-subtext"></i>
+            </button>
+
+            <button id="open-settings-btn" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gemini-surfaceHover text-sm text-gemini-text transition-colors">
+                <i class="fa-solid fa-gear text-gemini-subtext w-4 text-center"></i>
+                <span>ການຕັ້ງຄ່າ & ບຸກຄະລິກ AI</span>
+            </button>
+
+            <!-- Logged-in / Guest Mini Card in Sidebar -->
+            <div id="drawer-account-card" class="flex items-center justify-between px-3 py-2 rounded-xl bg-gemini-surface/70 border border-gemini-border/40 cursor-pointer hover:bg-gemini-surfaceHover transition-colors">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div id="drawer-avatar-wrap" class="w-7 h-7 rounded-full flex-shrink-0 overflow-hidden bg-gemini-blue text-gemini-bg flex items-center justify-center text-xs font-bold">
+                        G
+                    </div>
+                    <div class="min-w-0">
+                        <div id="drawer-user-name" class="text-xs font-medium text-gemini-text truncate">ໂໝດບຸກຄົນທົ່ວໄປ</div>
+                        <div id="drawer-user-sub" class="text-[10px] text-gemini-subtext truncate">ແຕະເພື່ອເຂົ້າສູ່ລະບົບ / ສະໝັກສະມາຊິກ</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-right-to-bracket text-xs text-gemini-blue"></i>
+            </div>
+
+            <div class="px-3 pt-1 flex items-center justify-between text-[11px] text-gemini-subtext">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span>ວຽງຈັນ, ລາວ</span>
+                </div>
+                <button id="clear-all-history-btn" class="hover:text-red-400 transition-colors">
+                    ລ້າງປະຫວັດ
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- 2. TOP HEADER, MODEL SELECTOR & ACCOUNT    -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-30 bg-gemini-bg/95 backdrop-blur-md px-3 py-2 sm:px-5 flex items-center justify-between">
+        <!-- Left: Hamburger Menu -->
+        <button id="open-drawer-btn" aria-label="ເມນູ" class="w-10 h-10 rounded-full hover:bg-gemini-surface flex items-center justify-center text-gemini-text transition-colors active:scale-95">
+            <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+
+        <!-- Center: Model Selector Dropdown -->
+        <div class="relative">
+            <button id="model-selector-btn" class="flex items-center gap-2 px-3.5 py-1.5 rounded-2xl hover:bg-gemini-surface transition-colors active:scale-95">
+                <span id="current-model-label" class="font-medium text-base sm:text-lg tracking-tight text-gemini-text">LAO AI</span>
+                <span id="current-model-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-gemini-surface text-gemini-blue font-medium border border-gemini-border/60">2.5 Flash</span>
+                <i class="fa-solid fa-chevron-down text-xs text-gemini-subtext ml-0.5"></i>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div id="model-dropdown" class="hidden absolute top-12 left-1/2 transform -translate-x-1/2 w-76 max-w-[90vw] bg-gemini-surface border border-gemini-border rounded-2xl p-1.5 shadow-2xl z-40 animate-fade-up">
+                <div class="px-3 py-1.5 text-[11px] font-medium text-gemini-subtext">ເລືອກໂມເດວ AI</div>
+                
+                <button type="button" data-model="flash" class="model-option w-full text-left p-2.5 rounded-xl hover:bg-gemini-surfaceHover flex items-start justify-between gap-2 transition-colors bg-gemini-surfaceHover/60">
+                    <div class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-bolt text-gemini-blue mt-1"></i>
+                        <div>
+                            <div class="text-sm font-medium text-gemini-text">LAO AI 2.5 Flash</div>
+                            <div class="text-xs text-gemini-subtext">ໄວ ແລະ ສະຫຼາດ ສຳລັບວຽກທົ່ວໄປ</div>
+                        </div>
+                    </div>
+                    <i id="check-flash" class="fa-solid fa-check text-gemini-blue text-xs mt-1"></i>
+                </button>
+
+                <button type="button" data-model="pro" class="model-option w-full text-left p-2.5 rounded-xl hover:bg-gemini-surfaceHover flex items-start justify-between gap-2 transition-colors mt-1">
+                    <div class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-brain text-gemini-purple mt-1"></i>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-sm font-medium text-gemini-text">LAO AI 2.5 Pro</span>
+                                <span id="pro-lock-badge" class="text-[10px] px-1.5 py-0.2 rounded bg-gemini-purple/20 text-gemini-purple font-semibold">Advanced</span>
+                            </div>
+                            <div class="text-xs text-gemini-subtext">ຄິດວິເຄາະເລິກຊຶ້ງ ແລະ ຂຽນໂຄ້ດຂັ້ນສູງ</div>
+                        </div>
+                    </div>
+                    <i id="check-pro" class="fa-solid fa-check text-gemini-purple text-xs mt-1 hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Right: New Chat & Google-Style Account Avatar / Sign-in Button -->
+        <div class="flex items-center gap-1.5 relative">
+            <button id="new-chat-top-btn" title="ແຊັດໃໝ່" class="w-10 h-10 rounded-full hover:bg-gemini-surface flex items-center justify-center text-gemini-text transition-colors active:scale-95">
+                <i class="fa-regular fa-pen-to-square text-base"></i>
+            </button>
+
+            <!-- Guest Sign-In Button (Visible when logged out) -->
+            <button id="header-signin-btn" class="px-3.5 py-1.5 rounded-full bg-gemini-blue text-gemini-bg font-semibold text-xs sm:text-sm hover:opacity-90 transition-all active:scale-95 shadow-sm">
+                ເຂົ້າສູ່ລະບົບ
+            </button>
+
+            <!-- Authenticated User Avatar Button (Visible when signed in) -->
+            <button id="header-avatar-btn" title="ບັນຊີ LAO AI" class="hidden w-9 h-9 rounded-full p-[2px] bg-gemini-border active:scale-95 transition-transform">
+                <div id="header-avatar-inner" class="w-full h-full rounded-full bg-gemini-surface overflow-hidden flex items-center justify-center text-xs font-bold text-white">
+                    U
+                </div>
+            </button>
+
+            <!-- ========================================== -->
+            <!-- GOOGLE-STYLE ACCOUNT PROFILE POPOVER       -->
+            <!-- ========================================== -->
+            <div id="account-popover" class="hidden absolute top-12 right-0 w-[330px] max-w-[92vw] bg-[#242628] border border-gemini-border rounded-3xl shadow-2xl z-50 overflow-hidden animate-fade-up">
+                <!-- Top Email & Close -->
+                <div class="px-4 pt-3.5 pb-2 flex items-center justify-between text-xs text-gemini-subtext">
+                    <span id="popover-email" class="truncate max-w-[230px] mx-auto font-medium">user@laoai.la</span>
+                    <button id="close-popover-btn" class="w-7 h-7 rounded-full hover:bg-gemini-surfaceHover flex items-center justify-center text-gemini-subtext">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Avatar, Greeting & Manage Account Pill -->
+                <div class="px-5 pb-4 flex flex-col items-center text-center">
+                    <div class="relative mb-2.5">
+                        <div id="popover-avatar-ring" class="w-16 h-16 rounded-full p-[2.5px] bg-gemini-border">
+                            <div id="popover-avatar-inner" class="w-full h-full rounded-full bg-gemini-surface overflow-hidden flex items-center justify-center text-xl font-bold text-white">
+                                U
+                            </div>
+                        </div>
+                        <button id="popover-camera-badge" title="ປ່ຽນຮູບໂປຣໄຟລ໌" class="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-gemini-surfaceHover border border-gemini-border text-gemini-text text-[10px] flex items-center justify-center hover:text-gemini-blue">
+                            <i class="fa-solid fa-camera"></i>
+                        </button>
+                    </div>
+
+                    <div id="popover-greeting" class="text-base font-semibold text-gemini-text">ສະບາຍດີ!</div>
+                    <div id="popover-plan-badge" class="mt-1 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gemini-surface text-[11px] text-gemini-subtext border border-gemini-border/60">
+                        <span>LAO AI Free</span>
+                    </div>
+
+                    <button id="open-account-center-btn" class="mt-3.5 px-5 py-2 rounded-full border border-gemini-border hover:bg-gemini-surfaceHover text-xs sm:text-sm font-medium text-gemini-blue transition-colors">
+                        ຈັດການບັນຊີ LAO AI ຂອງທ່ານ
+                    </button>
+                </div>
+
+                <!-- Account Switcher & Actions Card -->
+                <div class="bg-[#1b1c1d] mx-2 mb-2 rounded-2xl overflow-hidden border border-gemini-border/40">
+                    <!-- Other Accounts List -->
+                    <div id="switcher-accounts-list" class="divide-y divide-gemini-border/30">
+                        <!-- Injected dynamically -->
+                    </div>
+
+                    <button id="popover-add-account-btn" class="w-full px-4 py-3 hover:bg-gemini-surfaceHover flex items-center gap-3 text-xs sm:text-sm text-gemini-text transition-colors border-t border-gemini-border/30">
+                        <div class="w-7 h-7 rounded-full bg-gemini-surface flex items-center justify-center text-gemini-blue">
+                            <i class="fa-solid fa-user-plus text-xs"></i>
+                        </div>
+                        <span>ເພີ່ມບັນຊີອື່ນ</span>
+                    </button>
+
+                    <button id="popover-signout-btn" class="w-full px-4 py-3 hover:bg-gemini-surfaceHover flex items-center gap-3 text-xs sm:text-sm text-red-400 transition-colors border-t border-gemini-border/30">
+                        <div class="w-7 h-7 rounded-full bg-red-500/10 flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-right-from-bracket text-xs"></i>
+                        </div>
+                        <span>ອອກຈາກລະບົບ</span>
+                    </button>
+                </div>
+
+                <!-- Footer Links -->
+                <div class="py-2.5 text-center text-[10px] text-gemini-subtext flex items-center justify-center gap-2">
+                    <span>ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ</span>
+                    <span>•</span>
+                    <span>ຂໍ້ກຳນົດການໃຫ້ບໍລິການ</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Guest Quota Notice Banner (Shown in Guest Mode) -->
+    <div id="guest-limit-bar" class="bg-gemini-surface/80 border-b border-gemini-border/40 px-4 py-1.5 flex items-center justify-between text-xs max-w-3xl mx-auto w-full sm:rounded-b-2xl">
+        <div class="flex items-center gap-2 text-gemini-subtext truncate">
+            <i class="fa-solid fa-circle-info text-gemini-blue"></i>
+            <span>ໂໝດບຸກຄົນທົ່ວໄປ (ເຫຼືອ <strong id="guest-remaining-count" class="text-gemini-text">10</strong> ຂໍ້ຄວາມ)</span>
+        </div>
+        <button id="banner-signup-btn" class="text-gemini-blue font-medium hover:underline flex-shrink-0 ml-2">
+            ສະໝັກຟຣີເພື່ອບັນທຶກແຊັດ
+        </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 3. MAIN SCROLLABLE CHAT VIEWPORT           -->
+    <!-- ========================================== -->
+    <main id="chat-scroll-area" class="flex-1 overflow-y-auto px-4 sm:px-6 w-full max-w-3xl mx-auto flex flex-col">
+        
+        <!-- Gemini Welcome Screen -->
+        <div id="welcome-screen" class="flex-1 flex flex-col justify-center py-6 my-auto animate-fade-up">
+            <div class="mb-6 px-1">
+                <div class="inline-flex items-center gap-2 mb-3">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24">
+                        <path class="gemini-sparkle-fill" d="M12 2C12.3 7.5 16.5 11.7 22 12C16.5 12.3 12.3 16.5 12 22C11.7 16.5 7.5 12.3 2 12C7.5 11.7 11.7 7.5 12 2Z"/>
+                    </svg>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-1.5">
+                    <span id="welcome-greeting-name" class="gemini-gradient-text">ສະບາຍດີ!</span>
+                </h1>
+                <p class="text-xl sm:text-2xl font-medium text-[#5f6368]">
+                    ມື້ນີ້ໃຫ້ຂ້ອຍຊ່ວຍຫຍັງເຈົ້າດີ?
+                </p>
+            </div>
+
+            <!-- Horizontal Scrollable Quick Action Chips -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-3">
+                <button class="quick-chip flex-shrink-0 px-3.5 py-2 rounded-full bg-gemini-surface hover:bg-gemini-surfaceHover border border-gemini-border/50 text-xs sm:text-sm text-gemini-text flex items-center gap-2 transition-colors" data-mode="image" data-prompt="ສ້າງຮູບພາບ: ທັດສະນີຍະພາບວັດພູຈຳປາສັກຍາມຕາເວັນຕົກດິນ ແບບສິລະປະດິຈິຕອນ">
+                    <i class="fa-regular fa-image text-emerald-400"></i>
+                    <span>ສ້າງຮູບພາບ AI</span>
+                </button>
+                <button class="quick-chip flex-shrink-0 px-3.5 py-2 rounded-full bg-gemini-surface hover:bg-gemini-surfaceHover border border-gemini-border/50 text-xs sm:text-sm text-gemini-text flex items-center gap-2 transition-colors" data-prompt="ຊ່ວຍຂຽນໂຄ້ດເວັບໄຊຮ້ານກາເຟທີ່ສວຍງາມ ດ້ວຍ HTML ແລະ Tailwind CSS">
+                    <i class="fa-solid fa-code text-gemini-blue"></i>
+                    <span>ຂຽນໂຄ້ດ</span>
+                </button>
+                <button class="quick-chip flex-shrink-0 px-3.5 py-2 rounded-full bg-gemini-surface hover:bg-gemini-surfaceHover border border-gemini-border/50 text-xs sm:text-sm text-gemini-text flex items-center gap-2 transition-colors" data-prompt="ຊ່ວຍຄິດໄອເດຍເຮັດຄອນເທັນ TikTok ໃຫ້ດັງສຳລັບຄົນລາວ">
+                    <i class="fa-regular fa-lightbulb text-amber-400"></i>
+                    <span>ຊ່ວຍຄິດໄອເດຍ</span>
+                </button>
+                <button class="quick-chip flex-shrink-0 px-3.5 py-2 rounded-full bg-gemini-surface hover:bg-gemini-surfaceHover border border-gemini-border/50 text-xs sm:text-sm text-gemini-text flex items-center gap-2 transition-colors" data-prompt="ຊ່ວຍສະຫຼຸບບົດຄວາມ ຫຼື ເນື້ອຫາທີ່ສຳຄັນໃຫ້ເຂົ້າໃຈງ່າຍ">
+                    <i class="fa-solid fa-align-left text-gemini-purple"></i>
+                    <span>ສະຫຼຸບເນື້ອຫາ</span>
+                </button>
+                <button class="quick-chip flex-shrink-0 px-3.5 py-2 rounded-full bg-gemini-surface hover:bg-gemini-surfaceHover border border-gemini-border/50 text-xs sm:text-sm text-gemini-text flex items-center gap-2 transition-colors" data-prompt="ຊ່ວຍແປພາສາອັງກິດເປັນພາສາລາວທີ່ສຸພາບ ແລະ ເປັນທຳມະຊາດ">
+                    <i class="fa-solid fa-language text-gemini-pink"></i>
+                    <span>ແປພາສາ</span>
+                </button>
+            </div>
+
+            <!-- Suggestion Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                <button class="suggestion-card text-left p-3.5 rounded-2xl bg-gemini-surface hover:bg-gemini-surfaceHover transition-all active:scale-[0.99] flex items-center sm:flex-col sm:items-start justify-between gap-3">
+                    <span class="text-sm text-gemini-text leading-snug">ແນະນຳສະຖານທີ່ທ່ອງທ່ຽວງາມໆໃນຫຼວງພະບາງ ແລະ ວັງວຽງ</span>
+                    <div class="w-8 h-8 rounded-full bg-gemini-bg flex items-center justify-center text-gemini-blue flex-shrink-0">
+                        <i class="fa-solid fa-compass text-sm"></i>
+                    </div>
+                </button>
+
+                <button class="suggestion-card text-left p-3.5 rounded-2xl bg-gemini-surface hover:bg-gemini-surfaceHover transition-all active:scale-[0.99] flex items-center sm:flex-col sm:items-start justify-between gap-3" data-mode="image">
+                    <span class="text-sm text-gemini-text leading-snug">ສ້າງຮູບພາບແມວນ້ອຍໃສ່ຊຸດໄໝລາວ ນັ່ງຢູ່ໜ້າປະຕູໄຊ</span>
+                    <div class="w-8 h-8 rounded-full bg-gemini-bg flex items-center justify-center text-emerald-400 flex-shrink-0">
+                        <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Active Chat Messages Container -->
+        <div id="messages-list" class="hidden flex-col space-y-6 py-4 pb-6">
+            <!-- Dynamic chat turns appear here -->
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 4. BOTTOM INPUT AREA & ATTACHMENT PREVIEW  -->
+    <!-- ========================================== -->
+    <footer class="bg-gemini-bg px-3 pt-1.5 pb-3 sm:px-5 w-full">
+        <div class="max-w-3xl mx-auto relative">
+
+            <!-- Image Mode Indicator Pill -->
+            <div id="image-mode-banner" class="hidden mb-2 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs inline-flex items-center gap-2 animate-fade-up">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>ໂໝດສ້າງຮູບພາບ AI ເປີດໃຊ້ງານຢູ່</span>
+                <button type="button" id="close-image-mode-btn" class="ml-1 hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Uploaded Image Preview Box -->
+            <div id="image-preview-container" class="hidden mb-2 p-2 bg-gemini-surface rounded-2xl border border-gemini-border/60 inline-flex items-center gap-3 animate-fade-up">
+                <div class="relative w-14 h-14 rounded-xl overflow-hidden bg-black flex-shrink-0">
+                    <img id="image-preview-thumb" src="" alt="Preview" class="w-full h-full object-cover">
+                    <button type="button" id="remove-image-btn" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-black/75 text-white text-[10px] flex items-center justify-center hover:bg-red-500 transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="pr-2">
+                    <div class="text-xs font-medium text-gemini-text truncate max-w-[180px]" id="image-preview-name">ຮູບພາບທີ່ແນບ</div>
+                    <div class="text-[11px] text-gemini-subtext">ພ້ອມວິເຄາະດ້ວຍ LAO AI</div>
+                </div>
+            </div>
+
+            <!-- Main Pill Input Bar -->
+            <form id="chat-form" class="bg-gemini-surface rounded-[28px] px-2 py-1.5 flex items-end gap-1 border border-transparent focus-within:border-gemini-border transition-colors">
+                
+                <button type="button" id="plus-btn" title="ເພີ່ມໄຟລ໌ ແລະ ເຄື່ອງມື" class="w-10 h-10 rounded-full hover:bg-gemini-surfaceHover text-gemini-text flex items-center justify-center flex-shrink-0 transition-colors active:scale-95">
+                    <i class="fa-solid fa-plus text-base"></i>
+                </button>
+
+                <textarea 
+                    id="user-input" 
+                    rows="1" 
+                    placeholder="ຖາມ LAO AI..." 
+                    class="flex-1 bg-transparent text-gemini-text placeholder-gemini-subtext text-base py-2 px-1 focus:outline-none resize-none max-h-32 leading-normal"
+                ></textarea>
+
+                <button type="button" id="mic-btn" title="ເວົ້າພາສາລາວ" class="w-10 h-10 rounded-full hover:bg-gemini-surfaceHover text-gemini-text flex items-center justify-center flex-shrink-0 transition-all active:scale-95">
+                    <i class="fa-solid fa-microphone text-base"></i>
+                </button>
+
+                <button type="button" id="live-mode-btn" title="ເປີດ Gemini Live ສົນທະນາສົດ" class="w-10 h-10 rounded-full bg-gemini-surfaceHover hover:bg-[#333537] text-gemini-text flex items-center justify-center flex-shrink-0 transition-all active:scale-95">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="4" y1="10" x2="4" y2="14"></line>
+                        <line x1="8" y1="7" x2="8" y2="17"></line>
+                        <line x1="12" y1="4" x2="12" y2="20"></line>
+                        <line x1="16" y1="7" x2="16" y2="17"></line>
+                        <line x1="20" y1="10" x2="20" y2="14"></line>
+                    </svg>
+                </button>
+
+                <button type="submit" id="send-btn" title="ສົ່ງຂໍ້ຄວາມ" class="hidden w-10 h-10 rounded-full bg-gemini-text text-gemini-bg hover:bg-white items-center justify-center flex-shrink-0 transition-all active:scale-95">
+                    <i class="fa-solid fa-arrow-up text-base"></i>
+                </button>
+            </form>
+
+            <p class="text-[11px] text-center text-gemini-subtext mt-2 px-2 truncate">
+                LAO AI ອາດສະແດງຂໍ້ມູນທີ່ບໍ່ຖືກຕ້ອງ ກະລຸນາກວດສອບຄຳຕອບອີກຄັ້ງ
+            </p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- 5. MOBILE BOTTOM SHEET ('+' MENU)          -->
+    <!-- ========================================== -->
+    <div id="bottom-sheet-backdrop" class="fixed inset-0 bg-black/60 z-50 hidden"></div>
+    <div id="bottom-sheet" class="fixed bottom-0 left-0 right-0 max-w-xl mx-auto bg-gemini-surface rounded-t-3xl border-t border-gemini-border p-4 pb-7 z-50 hidden animate-sheet-up">
+        <div class="w-10 h-1 bg-gemini-border rounded-full mx-auto mb-4"></div>
+        <div class="text-xs font-medium text-gemini-subtext px-2 mb-3">ເລືອກເຄື່ອງມື ຫຼື ແນບໄຟລ໌</div>
+        
+        <div class="grid grid-cols-3 gap-2.5 mb-3">
+            <button type="button" id="sheet-camera-btn" class="flex flex-col items-center justify-center gap-2 p-3.5 rounded-2xl bg-gemini-bg hover:bg-gemini-surfaceHover border border-gemini-border/40 transition-colors">
+                <div class="w-10 h-10 rounded-full bg-blue-500/15 text-gemini-blue flex items-center justify-center">
+                    <i class="fa-solid fa-camera text-base"></i>
+                </div>
+                <span class="text-xs text-gemini-text font-medium">ກ້ອງຖ່າຍຮູບ</span>
+            </button>
+
+            <button type="button" id="sheet-gallery-btn" class="flex flex-col items-center justify-center gap-2 p-3.5 rounded-2xl bg-gemini-bg hover:bg-gemini-surfaceHover border border-gemini-border/40 transition-colors">
+                <div class="w-10 h-10 rounded-full bg-purple-500/15 text-gemini-purple flex items-center justify-center">
+                    <i class="fa-regular fa-image text-base"></i>
+                </div>
+                <span class="text-xs text-gemini-text font-medium">ຮູບພາບ</span>
+            </button>
+
+            <button type="button" id="sheet-imagen-btn" class="flex flex-col items-center justify-center gap-2 p-3.5 rounded-2xl bg-gemini-bg hover:bg-gemini-surfaceHover border border-gemini-border/40 transition-colors">
+                <div class="w-10 h-10 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                    <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
+                </div>
+                <span class="text-xs text-gemini-text font-medium">ສ້າງຮູບພາບ AI</span>
+            </button>
+        </div>
+
+        <div class="space-y-1.5">
+            <button type="button" data-prefix="ຄົ້ນຫາຂໍ້ມູນກ່ຽວກັບ: " class="sheet-prompt-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-gemini-surfaceHover text-sm text-gemini-text transition-colors">
+                <i class="fa-solid fa-magnifying-glass text-gemini-blue w-5 text-center"></i>
+                <span>ຄົ້ນຫາຂໍ້ມູນ (Search)</span>
+            </button>
+            <button type="button" data-prefix="ຊ່ວຍຂຽນໂຄ້ດ HTML/JS ທີ່ສາມາດເປີດເບິ່ງຕົວຢ່າງໄດ້ ກ່ຽວກັບ: " class="sheet-prompt-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-gemini-surfaceHover text-sm text-gemini-text transition-colors">
+                <i class="fa-solid fa-code text-amber-400 w-5 text-center"></i>
+                <span>ຂຽນໂຄ້ດ & Canvas</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 6. GOOGLE-STYLE SIGN IN / REGISTER MODAL   -->
+    <!-- ========================================== -->
+    <div id="auth-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[75] hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#1b1c1e] border border-gemini-border rounded-3xl w-full max-w-md p-6 sm:p-7 shadow-2xl relative animate-fade-up my-auto">
+            <!-- Close Button -->
+            <button id="close-auth-modal-btn" class="absolute top-4 right-4 w-9 h-9 rounded-full hover:bg-gemini-surfaceHover flex items-center justify-center text-gemini-subtext hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Google / LAO AI Branding Header -->
+            <div class="flex flex-col items-center text-center mb-5">
+                <div class="w-11 h-11 rounded-2xl bg-gemini-surface border border-gemini-border/80 flex items-center justify-center mb-3 shadow-md">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24">
+                        <path class="gemini-sparkle-fill" d="M12 2C12.3 7.5 16.5 11.7 22 12C16.5 12.3 12.3 16.5 12 22C11.7 16.5 7.5 12.3 2 12C7.5 11.7 11.7 7.5 12 2Z"/>
+                    </svg>
+                </div>
+                <h2 id="auth-modal-title" class="text-xl sm:text-2xl font-semibold text-white">ເຂົ້າສູ່ລະບົບ LAO AI</h2>
+                <p id="auth-modal-subtitle" class="text-xs sm:text-sm text-gemini-subtext mt-1">ໃຊ້ບັນຊີ Google ຫຼື ອີເມວຂອງທ່ານເພື່ອບັນທຶກປະຫວັດແຊັດ</p>
+            </div>
+
+            <!-- Tabs: Sign In vs Create Account -->
+            <div class="grid grid-cols-2 bg-gemini-bg p-1 rounded-full border border-gemini-border/60 mb-5">
+                <button type="button" id="tab-signin-btn" class="py-2 rounded-full text-xs sm:text-sm font-medium bg-gemini-surface text-gemini-blue shadow-xs transition-all">
+                    ເຂົ້າສູ່ລະບົບ
+                </button>
+                <button type="button" id="tab-register-btn" class="py-2 rounded-full text-xs sm:text-sm font-medium text-gemini-subtext hover:text-gemini-text transition-all">
+                    ສ້າງບັນຊີໃໝ່
+                </button>
+            </div>
+
+            <!-- Error / Info Alert Box -->
+            <div id="auth-alert-box" class="hidden mb-4 px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 text-xs flex items-start gap-2">
+                <i class="fa-solid fa-circle-exclamation flex-shrink-0 mt-0.5"></i>
+                <span id="auth-alert-msg">ຂໍ້ຄວາມແຈ້ງເຕືອນ</span>
+            </div>
+
+            <!-- FORM 1: SIGN IN -->
+            <form id="signin-form" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs text-gemini-subtext mb-1 ml-1">ອີເມວ</label>
+                    <input type="email" id="signin-email" required placeholder="example@gmail.com" class="w-full bg-gemini-bg border border-gemini-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gemini-subtext/60 focus:outline-none focus:border-gemini-blue transition-colors">
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1 ml-1">
+                        <label class="text-xs text-gemini-subtext">ລະຫັດຜ່ານ</label>
+                        <button type="button" id="forgot-pw-link" class="text-[11px] text-gemini-blue hover:underline">ລືມລະຫັດຜ່ານ?</button>
+                    </div>
+                    <div class="relative">
+                        <input type="password" id="signin-password" required placeholder="••••••••" class="w-full bg-gemini-bg border border-gemini-border rounded-xl px-3.5 py-2.5 pr-10 text-sm text-white placeholder-gemini-subtext/60 focus:outline-none focus:border-gemini-blue transition-colors">
+                        <button type="button" class="toggle-pw-btn absolute right-3 top-1/2 -translate-y-1/2 text-gemini-subtext hover:text-white text-xs" data-target="signin-password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="signin-submit-btn" class="w-full py-2.5 rounded-full bg-gemini-blue text-gemini-bg font-semibold text-sm hover:opacity-95 transition-opacity shadow-md mt-2 flex items-center justify-center gap-2">
+                    <span>ເຂົ້າສູ່ລະບົບ</span>
+                </button>
+            </form>
+
+            <!-- FORM 2: CREATE ACCOUNT (REGISTER) -->
+            <form id="register-form" class="hidden space-y-3">
+                <div>
+                    <label class="block text-xs text-gemini-subtext mb-1 ml-1">ຊື່ ແລະ ນາມສະກຸນ</label>
+                    <input type="text" id="reg-name" required placeholder="ຕົວຢ່າງ: ທ້າວ ສົມຊາຍ ວົງສະຫວັນ" class="w-full bg-gemini-bg border border-gemini-border rounded-xl px-3.5 py-2 text-sm text-white placeholder-gemini-subtext/60 focus:outline-none focus:border-gemini-blue">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gemini-subtext mb-1 ml-1">ອີເມວ</label>
+                    <input type="email" id="reg-email" required placeholder="somchai@gmail.com" class="w-full bg-gemini-bg border border-gemini-border rounded-xl px-3.5 py-2 text-sm text-white placeholder-gemini-subtext/60 focus:outline-none focus:border-gemini-blue">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs text-gemini-subtext mb-1 ml-1">ລະຫັດຜ່ານ</label>
+                        <div class="relative">
+                            <input type="password" id="reg-password" required minlength="6" placeholder="ຢ່າງໜ້ອຍ 6 ຕົວ" class="w-full bg-gemini-bg border border-gemini-border rounded-xl px-3 py-2 pr-8 text-sm text-white placeholder-gemini-subtext/60 focus:outline-none focus:border-gemini-blue">
+                            <button type="button" class="toggle-pw-btn absolute right-2.5 top-1/2 -translate-y-1/2 text-gemini-subtext text-xs" data-target="reg-password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gemini-subtext mb-1 ml-1">ຢືນຢັນລະຫັດຜ່ານ</label>
+                        <input type="password" id="reg-confirm" required minlength="6" placeholder="ໃສ່ລະຫັດອີກຄັ້ງ" class="w-full bg-gemini-bg border border-gemini-border rounded-xl px-3 py-2 text-sm text-white placeholder-gemini-subtext/60 focus:outline-none focus:border-gemini-blue">
+                    </div>
+                </div>
+
+                <!-- Avatar Color Picker -->
+                <div>
+                    <label class="block text-xs text-gemini-subtext mb-1.5 ml-1">ເລືອກສີຮູບໂປຣໄຟລ໌</label>
+                    <div class="flex items-center gap-2.5" id="reg-color-picker">
+                        <button type="button" data-color="#4285f4" class="color-swatch w-7 h-7 rounded-full bg-[#4285f4] ring-2 ring-white scale-110 transition-transform"></button>
+                        <button type="button" data-color="#9b72cb" class="color-swatch w-7 h-7 rounded-full bg-[#9b72cb] opacity-75 hover:opacity-100 transition-all"></button>
+                        <button type="button" data-color="#ea4335" class="color-swatch w-7 h-7 rounded-full bg-[#ea4335] opacity-75 hover:opacity-100 transition-all"></button>
+                        <button type="button" data-color="#34a853" class="color-swatch w-7 h-7 rounded-full bg-[#34a853] opacity-75 hover:opacity-100 transition-all"></button>
+                        <button type="button" data-color="#fbbc05" class="color-swatch w-7 h-7 rounded-full bg-[#fbbc05] opacity-75 hover:opacity-100 transition-all"></button>
+                    </div>
+                </div>
+
+                <button type="submit" id="register-submit-btn" class="w-full py-2.5 rounded-full bg-gemini-blue text-gemini-bg font-semibold text-sm hover:opacity-95 transition-opacity shadow-md mt-2 flex items-center justify-center gap-2">
+                    <span>ສ້າງບັນຊີ ແລະ ເລີ່ມໃຊ້ງານ</span>
+                </button>
+            </form>
+
+            <!-- FORM 3: FORGOT PASSWORD RESET EMAIL -->
+            <form id="forgot-form" class="hidden space-y-3.5">
+                <p class="text-xs text-gemini-subtext leading-relaxed">
+                    ປ້ອນອີເມວທີ່ທ່ານໃຊ້ສະໝັກບັນຊີ LAO AI ລະບົບຈະສົ່ງລິ້ງຕັ້ງລະຫັດຜ່ານໃໝ່ໄປທີ່ອີເມວຂອງທ່ານ
+                </p>
+                <div>
+                    <label class="block text-xs text-gemini-subtext mb-1 ml-1">ອີເມວຂອງທ່ານ</label>
+                    <input type="email" id="forgot-email" required placeholder="somchai@gmail.com" class="w-full bg-gemini-bg border border-gemini-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gemini-blue">
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" id="back-to-signin-btn" class="flex-1 py-2.5 rounded-full border border-gemini-border text-xs font-medium text-gemini-text hover:bg-gemini-surfaceHover">
+                        ກັບຄືນ
+                    </button>
+                    <button type="submit" id="forgot-submit-btn" class="flex-1 py-2.5 rounded-full bg-gemini-blue text-gemini-bg font-semibold text-xs hover:opacity-95">
+                        ສົ່ງອີເມວຣີເຊັດລະຫັດ
+                    </button>
+                </div>
+            </form>
+
+            <!-- Divider & Real Google OAuth Button -->
+            <div class="my-4 flex items-center gap-3">
+                <div class="h-[1px] flex-1 bg-gemini-border/70"></div>
+                <span class="text-[11px] text-gemini-subtext">ຫຼື</span>
+                <div class="h-[1px] flex-1 bg-gemini-border/70"></div>
+            </div>
+
+            <button type="button" id="continue-google-btn" class="w-full py-2.5 px-4 rounded-full bg-gemini-surface hover:bg-gemini-surfaceHover border border-gemini-border text-sm font-medium text-white flex items-center justify-center gap-2.5 transition-colors active:scale-[0.99]">
+                <!-- Official Google 'G' SVG -->
+                <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                </svg>
+                <span id="google-btn-label">ສືບຕໍ່ດ້ວຍບັນຊີ Google</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 7. ACCOUNT CENTER MODAL                    -->
+    <!-- ========================================== -->
+    <div id="account-center-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[80] hidden items-center justify-center p-3 sm:p-4">
+        <div class="bg-[#1b1c1e] border border-gemini-border rounded-3xl w-full max-w-lg max-h-[92dvh] flex flex-col shadow-2xl animate-fade-up overflow-hidden">
+            <div class="flex items-center justify-between px-5 pt-4 pb-2">
+                <h2 class="text-base sm:text-lg font-semibold text-white">ຈັດການບັນຊີ LAO AI</h2>
+                <button id="close-account-center-btn" class="w-9 h-9 rounded-full hover:bg-gemini-surfaceHover flex items-center justify-center text-gemini-subtext hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Header: avatar + name -->
+            <div class="px-5 pb-3 flex items-center gap-4">
+                <div id="ac-avatar-ring" class="w-16 h-16 rounded-full p-[2.5px] bg-gemini-border flex-shrink-0">
+                    <div id="ac-avatar-inner" class="w-full h-full rounded-full bg-gemini-surface overflow-hidden flex items-center justify-center text-xl font-bold text-white">U</div>
+                </div>
+                <div class="min-w-0">
+                    <div id="ac-display-name" class="text-base font-semibold text-white truncate">ຊື່ຜູ້ໃຊ້</div>
+                    <div id="ac-display-email" class="text-xs text-gemini-subtext truncate">user@laoai.la</div>
+                    <div id="ac-join-date" class="text-[11px] text-gemini-subtext mt-0.5">ສະມາຊິກຕັ້ງແຕ່: 2026</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex border-b border-gemini-border/60 px-2 overflow-x-auto no-scrollbar">
+                <button type="button" data-acctab="personal" class="acc-tab-btn px-4 py-3 text-xs sm:text-sm font-medium border-b-2 border-gemini-blue text-gemini-blue whitespace-nowrap">ຂໍ້ມູນສ່ວນຕົວ</button>
+                <button type="button" data-acctab="security" class="acc-tab-btn px-4 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-gemini-subtext hover:text-gemini-text whitespace-nowrap">ຄວາມປອດໄພ</button>
+                <button type="button" data-acctab="subscription" class="acc-tab-btn px-4 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-gemini-subtext hover:text-gemini-text whitespace-nowrap">ແພັກເກັດ</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-5 custom-scroll">
+                <!-- Personal -->
+                <div id="acctab-personal" class="acc-tab-panel space-y-4">
+                    <div>
+                        <label class="block text-xs text-gemini-subtext mb-1 ml-1">ຊື່ທີ່ສະແດງ</label>
+                        <input type="text" id="ac-edit-name" class="w-full bg-gemini-bg border border-gemini-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gemini-blue">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 rounded-2xl bg-gemini-bg border border-gemini-border/50">
+                            <div class="text-gemini-subtext mb-1">ລະຫັດສະມາຊິກ</div>
+                            <div id="ac-user-id" class="text-gemini-text font-mono font-medium truncate">LAO-000000</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-gemini-bg border border-gemini-border/50">
+                            <div class="text-gemini-subtext mb-1">ແຊັດທີ່ບັນທຶກ</div>
+                            <div id="ac-chat-count" class="text-gemini-text font-medium">0 ການສົນທະນາ</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" id="ac-upload-photo-btn" class="flex-1 py-2.5 rounded-full border border-gemini-border text-xs sm:text-sm font-medium text-gemini-text hover:bg-gemini-surfaceHover flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-camera"></i><span>ປ່ຽນຮູບໂປຣໄຟລ໌</span>
+                        </button>
+                        <button type="button" id="ac-save-profile-btn" class="flex-1 py-2.5 rounded-full bg-gemini-blue text-gemini-bg text-xs sm:text-sm font-semibold hover:opacity-95">
+                            ບັນທຶກຂໍ້ມູນ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Security -->
+                <div id="acctab-security" class="acc-tab-panel hidden space-y-4">
+                    <div class="flex items-center justify-between p-3.5 rounded-2xl bg-gemini-bg border border-gemini-border/50">
+                        <div class="pr-3">
+                            <div class="text-sm font-medium text-gemini-text">ຢືນຢັນຕົວຕົນ 2 ຂັ້ນຕອນ</div>
+                            <div class="text-[11px] text-gemini-subtext mt-0.5">ເພີ່ມຄວາມປອດໄພໃຫ້ບັນຊີຂອງທ່ານ</div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+                            <input type="checkbox" id="ac-2fa-toggle" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gemini-border rounded-full peer peer-checked:bg-gemini-blue transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gemini-subtext mb-1 ml-1">ປ່ຽນລະຫັດຜ່ານໃໝ່</label>
+                        <input type="password" id="ac-new-password" placeholder="ຢ່າງໜ້ອຍ 6 ຕົວອັກສອນ" class="w-full bg-gemini-bg border border-gemini-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gemini-subtext/60 focus:outline-none focus:border-gemini-blue">
+                        <p class="text-[11px] text-gemini-subtext mt-1.5 ml-1">ບັນຊີ Google ບໍ່ສາມາດປ່ຽນລະຫັດຜ່ານຢູ່ບ່ອນນີ້ໄດ້</p>
+                    </div>
+                    <button type="button" id="ac-change-pw-btn" class="w-full py-2.5 rounded-full bg-gemini-blue text-gemini-bg text-sm font-semibold hover:opacity-95">
+                        ປ່ຽນລະຫັດຜ່ານ
+                    </button>
+                </div>
+
+                <!-- Subscription -->
+                <div id="acctab-subscription" class="acc-tab-panel hidden space-y-4">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-[#4285f4]/15 via-[#9b72cb]/15 to-[#d96570]/15 border border-gemini-purple/30">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24"><path class="gemini-sparkle-fill" d="M12 2C12.3 7.5 16.5 11.7 22 12C16.5 12.3 12.3 16.5 12 22C11.7 16.5 7.5 12.3 2 12C7.5 11.7 11.7 7.5 12 2Z"/></svg>
+                                <span class="text-sm font-semibold text-white">LAO AI Advanced</span>
+                            </div>
+                            <span id="sub-status-pill" class="text-[11px] px-2.5 py-0.5 rounded-full bg-gemini-surface text-gemini-purple font-semibold">ແພັກເກັດແນະນຳ</span>
+                        </div>
+                        <ul class="text-xs text-gemini-text space-y-1.5 mt-3">
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>ໃຊ້ໂມເດວ LAO AI 2.5 Pro ວິເຄາະເລິກຊຶ້ງ</span></li>
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>ຂຽນໂຄ້ດຂັ້ນສູງ ແລະ ພຣີວິວໄດ້ທັນທີ</span></li>
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-emerald-400 mt-0.5"></i><span>ຂອບວົງແຫວນ 4 ສີ Google ທີ່ຮູບໂປຣໄຟລ໌</span></li>
+                        </ul>
+                    </div>
+                    <button type="button" id="activate-pro-btn" class="w-full py-2.5 rounded-full bg-gemini-blue text-gemini-bg text-sm font-semibold hover:opacity-95 transition-opacity">
+                        ທົດລອງໃຊ້ LAO AI Advanced ຟຣີ 1 ເດືອນ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 8. AI SETTINGS MODAL                       -->
+    <!-- ========================================== -->
+    <div id="settings-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[80] hidden items-center justify-center p-4">
+        <div class="bg-[#1b1c1e] border border-gemini-border rounded-3xl w-full max-w-md p-5 sm:p-6 shadow-2xl animate-fade-up">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base sm:text-lg font-semibold text-white">ການຕັ້ງຄ່າ & ບຸກຄະລິກ AI</h2>
+                <button id="close-settings-btn" class="w-9 h-9 rounded-full hover:bg-gemini-surfaceHover flex items-center justify-center text-gemini-subtext hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs text-gemini-subtext mb-1 ml-1">Gemini API Key (ບໍ່ບັງຄັບ ໃສ່ເພື່ອໃຫ້ໄວ ແລະ ບໍ່ຖືກຈຳກັດ)</label>
+                    <input type="password" id="api-key-input" placeholder="AIza..." autocomplete="off" class="w-full bg-gemini-bg border border-gemini-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gemini-subtext/60 focus:outline-none focus:border-gemini-blue font-mono">
+                    <p class="text-[11px] text-gemini-subtext mt-1.5 ml-1">ຖ້າເວັ້ນຫວ່າງ ຈະໃຊ້ໂໝດຟຣີ (ຈຳກັດ ~1 ຄຳຖາມ/30 ວິ). ຂໍ key ຟຣີທີ່ aistudio.google.com/apikey</p>
+                </div>
+                <div>
+                    <label class="block text-xs text-gemini-subtext mb-1 ml-1">ຄຳແນະນຳເພີ່ມເຕີມໃຫ້ AI (Custom Instructions)</label>
+                    <textarea id="custom-instructions-input" rows="4" placeholder="ຕົວຢ່າງ: ຕອບສັ້ນໆ, ເອີ້ນຂ້ອຍວ່າ ນ້ອງ, ອະທິບາຍແບບງ່າຍໆ..." class="w-full bg-gemini-bg border border-gemini-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gemini-subtext/60 focus:outline-none focus:border-gemini-blue resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs text-gemini-subtext mb-1 ml-1">ສຽງອ່ານ (Text-to-Speech)</label>
+                    <select id="voice-select" class="w-full bg-gemini-bg border border-gemini-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gemini-blue">
+                        <option value="Aoede">Aoede (ສຽງຍິງ ນຸ້ມນວນ)</option>
+                        <option value="Kore">Kore (ສຽງຍິງ ໜັກແໜ້ນ)</option>
+                        <option value="Zephyr">Zephyr (ສຽງຍິງ ສົດໃສ)</option>
+                        <option value="Puck">Puck (ສຽງຊາຍ ເບີກບານ)</option>
+                        <option value="Charon">Charon (ສຽງຊາຍ ສຸຂຸມ)</option>
+                        <option value="Fenrir">Fenrir (ສຽງຊາຍ ມີພະລັງ)</option>
+                    </select>
+                </div>
+                <button type="button" id="save-settings-btn" class="w-full py-2.5 rounded-full bg-gemini-blue text-gemini-bg text-sm font-semibold hover:opacity-95">
+                    ບັນທຶກການຕັ້ງຄ່າ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 9. CANVAS (CODE PREVIEW) MODAL             -->
+    <!-- ========================================== -->
+    <div id="canvas-modal" class="fixed inset-0 bg-black/85 z-[85] hidden flex-col">
+        <div class="flex items-center justify-between px-3 py-2.5 bg-[#1b1c1e] border-b border-gemini-border">
+            <div class="flex items-center gap-2 text-sm font-medium text-white">
+                <i class="fa-solid fa-code text-gemini-blue"></i>
+                <span>ຕົວຢ່າງໂຄ້ດ (Canvas)</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="canvas-copy-btn" class="px-3 py-1.5 rounded-full hover:bg-gemini-surfaceHover text-xs text-gemini-text flex items-center gap-1.5">
+                    <i class="fa-regular fa-copy"></i><span>ສຳເນົາໂຄ້ດ</span>
+                </button>
+                <button id="canvas-close-btn" class="w-9 h-9 rounded-full hover:bg-gemini-surfaceHover flex items-center justify-center text-gemini-subtext hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+        <iframe id="canvas-iframe" class="flex-1 w-full bg-white" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 10. GEMINI LIVE OVERLAY                    -->
+    <!-- ========================================== -->
+    <div id="live-overlay" class="fixed inset-0 bg-[#0e0e10] z-[100] hidden flex-col items-center justify-between py-8 px-6">
+        <div class="w-full flex items-center justify-between max-w-md">
+            <div class="flex items-center gap-2 text-sm text-gemini-text">
+                <svg class="w-4 h-4" viewBox="0 0 24 24"><path class="gemini-sparkle-fill" d="M12 2C12.3 7.5 16.5 11.7 22 12C16.5 12.3 12.3 16.5 12 22C11.7 16.5 7.5 12.3 2 12C7.5 11.7 11.7 7.5 12 2Z"/></svg>
+                <span class="font-medium">LAO AI Live</span>
+            </div>
+            <button id="live-close-top-btn" class="w-10 h-10 rounded-full hover:bg-gemini-surface flex items-center justify-center text-gemini-subtext hover:text-white">
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+        </div>
+
+        <div class="flex flex-col items-center text-center max-w-md w-full">
+            <div class="relative w-44 h-44 mb-8">
+                <div id="live-orb-glow" class="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-500 via-purple-500 to-pink-500 opacity-75 live-orb-idle"></div>
+                <div class="absolute inset-6 rounded-full bg-gradient-to-tr from-[#4285f4] via-[#9b72cb] to-[#d96570] opacity-90"></div>
+            </div>
+            <div id="live-status-text" class="text-lg font-medium text-white mb-3">ກຳລັງຟັງສຽງຂອງເຈົ້າ...</div>
+            <div id="live-caption-text" class="text-sm text-gemini-subtext leading-relaxed max-h-32 overflow-y-auto custom-scroll px-2">ເວົ້າພາສາລາວໄດ້ເລີຍ</div>
+        </div>
+
+        <div class="flex items-center gap-5">
+            <button id="live-pause-btn" class="w-14 h-14 rounded-full bg-gemini-surfaceHover hover:bg-[#333537] text-white flex items-center justify-center transition-colors active:scale-95">
+                <i id="live-pause-icon" class="fa-solid fa-pause text-lg"></i>
+            </button>
+            <button id="live-end-btn" class="w-14 h-14 rounded-full bg-red-500 hover:bg-red-600 text-white flex items-center justify-center transition-colors active:scale-95">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 11. JAVASCRIPT & FIREBASE REAL-TIME SYNC   -->
+    <!-- ========================================== -->
+    <script type="module">
+        // Firebase ຖືກໂຫຼດແບບເລືອກໄດ້ (ຖ້າໂຫຼດບໍ່ໄດ້ ແອັບຍັງໃຊ້ງານໄດ້ປົກກະຕິໃນໂໝດບຸກຄົນທົ່ວໄປ)
+        let fbLib = {};
+        // ------------------------------------------
+        // A. FIREBASE & GEMINI CONFIGURATION
+        // ------------------------------------------
+        // ===== ຕັ້ງຄ່າທີ່ນີ້ (ຫຼື ໃສ່ Gemini API Key ໃນໜ້າ "ການຕັ້ງຄ່າ" ຂອງແອັບ) =====
+        const USER_GEMINI_API_KEY = "";      // ໃສ່ Gemini API Key ຂອງທ່ານ (ຂໍຟຣີທີ່ aistudio.google.com)
+        const USER_FIREBASE_CONFIG = null;   // ທາງເລືອກ: { apiKey:"...", authDomain:"...", projectId:"...", appId:"..." }
+        // ==========================================================================
+        const API_KEY_STORAGE = "lao_ai_gemini_key_v1";
+        let apiKey = USER_GEMINI_API_KEY;
+        try { apiKey = apiKey || localStorage.getItem(API_KEY_STORAGE) || (typeof __api_key !== 'undefined' ? __api_key : ''); } catch (e) {}
+
+        const TEXT_MODEL_FLASH = "gemini-2.5-flash";
+        const TEXT_MODEL_PRO = "gemini-2.5-pro";
+        const IMAGE_MODEL = "gemini-2.5-flash-image";
+        const TTS_MODEL = "gemini-2.5-flash-preview-tts";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        let firebaseConfig = USER_FIREBASE_CONFIG;
+        try { if (typeof __firebase_config !== 'undefined') firebaseConfig = JSON.parse(__firebase_config); } catch (e) {}
+
+        if (firebaseConfig) {
+            try {
+                const withTimeout = (pr, ms) => Promise.race([pr, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+                const V = "https://www.gstatic.com/firebasejs/11.6.1/";
+                const [m1, m2, m3] = await withTimeout(Promise.all([
+                    import(V + "firebase-app.js"),
+                    import(V + "firebase-auth.js"),
+                    import(V + "firebase-firestore.js")
+                ]), 8000);
+                fbLib = { ...m1, ...m2, ...m3 };
+            } catch (e) {
+                console.warn("Firebase load failed, running without cloud sync:", e);
+                fbLib = {};
+            }
+        }
+        const {
+            initializeApp, getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
+            createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile,
+            updatePassword, onAuthStateChanged, signOut, getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+            collection, onSnapshot
+        } = fbLib;
+
+        let fbApp = null;
+        let auth = null;
+        let db = null;
+        let unsubscribeChats = null;
+
+        if (firebaseConfig && initializeApp) {
+            try {
+                fbApp = initializeApp(firebaseConfig);
+                auth = getAuth(fbApp);
+                db = getFirestore(fbApp);
+            } catch (e) {
+                console.error("Firebase init error:", e);
+            }
+        }
+
+        const STORAGE_SAVED_ACCOUNTS_KEY = "lao_ai_known_accounts_v2";
+        const STORAGE_GUEST_DATA_KEY = "lao_ai_guest_data_v2";
+        const GUEST_DAILY_LIMIT = 10;
+
+        const BASE_SYSTEM_PROMPT = `ເຈົ້າຄື 'LAO AI' ຜູ້ຊ່ວຍອັດສະລິຍະທີ່ພັດທະນາຂຶ້ນສຳລັບຄົນລາວ.
+ກົດລະບຽບສຳຄັນ:
+1. ເຈົ້າຕ້ອງຕອບກັບເປັນ 'ພາສາລາວ' (Lao script) ທີ່ຖືກຕ້ອງ, ສຸພາບ, ອ່ານງ່າຍ ແລະ ເປັນທຳມະຊາດສະເໝີ.
+2. ຫ້າມຕອບເປັນພາສາໄທ ຫຼື ພາສາອື່ນ ຍົກເວັ້ນຜູ້ໃຊ້ຈະຂໍໃຫ້ແປພາສາ ຫຼື ຂຽນໂຄ້ດໂປຣແກຣມ.
+3. ໃຊ້ຄຳລົງທ້າຍທີ່ສຸພາບ ເຊັ່ນ 'ເຈົ້າ' ຫຼື 'ໂດຍ'.
+4. ເມື່ອຂຽນໂຄ້ດ ໃຫ້ໃສ່ໃນ Markdown code block (\`\`\`html ... \`\`\`) ໃຫ້ສົມບູນພ້ອມໃຊ້ງານ.
+5. ຕອບສັ້ນ ກະທັດຮັດ ແລະ ຕອບຕົງຄຳຖາມທັນທີ ບໍ່ອ້ອມຄ້ອມ ບໍ່ເວົ້ານຳຍາວ ແລະ ບໍ່ແນະນຳຕົວເອງຊ້ຳ.
+6. ຖ້າຖືກຖາມວ່າເຈົ້າແມ່ນໃຜ ໃຫ້ຕອບວ່າ: "ຂ້ອຍຄື LAO AI ຜູ້ຊ່ວຍ AI ສຳລັບຄົນລາວ".
+7. ຖ້າບໍ່ແນ່ໃຈຄຳຕອບ ໃຫ້ບອກຕາມຕົງ ຢ່າເດົາ ຫຼື ແຕ່ງຂໍ້ມູນຂຶ້ນມາເອງ.`;
+
+        let state = {
+            currentUser: null, // Firebase User + Firestore Profile merged
+            knownAccounts: [], // Previously signed-in accounts on this device for quick switcher
+            guestMessagesUsed: 0,
+            currentChatId: Date.now().toString(),
+            selectedModel: 'flash',
+            imageGenMode: false,
+            attachedImage: null,
+            chatHistory: [],
+            sessions: [],
+            customInstructions: '',
+            selectedVoice: 'Aoede',
+            selectedRegColor: '#4285f4',
+            isGenerating: false,
+            isLiveActive: false,
+            isLivePaused: false,
+            currentCanvasCode: ''
+        };
+
+        let currentAudio = null;
+
+        // ------------------------------------------
+        // B. DOM REFERENCES
+        // ------------------------------------------
+        const el = {
+            chatScroll: document.getElementById('chat-scroll-area'),
+            welcomeScreen: document.getElementById('welcome-screen'),
+            welcomeGreetingName: document.getElementById('welcome-greeting-name'),
+            messagesList: document.getElementById('messages-list'),
+            chatForm: document.getElementById('chat-form'),
+            userInput: document.getElementById('user-input'),
+            sendBtn: document.getElementById('send-btn'),
+            liveModeBtn: document.getElementById('live-mode-btn'),
+            micBtn: document.getElementById('mic-btn'),
+            plusBtn: document.getElementById('plus-btn'),
+            // Header & Account UI
+            headerSigninBtn: document.getElementById('header-signin-btn'),
+            headerAvatarBtn: document.getElementById('header-avatar-btn'),
+            headerAvatarInner: document.getElementById('header-avatar-inner'),
+            accountPopover: document.getElementById('account-popover'),
+            guestLimitBar: document.getElementById('guest-limit-bar'),
+            guestRemainingCount: document.getElementById('guest-remaining-count'),
+            // Model Selector
+            modelSelectorBtn: document.getElementById('model-selector-btn'),
+            modelDropdown: document.getElementById('model-dropdown'),
+            currentModelBadge: document.getElementById('current-model-badge'),
+            // Sidebar
+            navDrawer: document.getElementById('nav-drawer'),
+            sidebarBackdrop: document.getElementById('sidebar-backdrop'),
+            openDrawerBtn: document.getElementById('open-drawer-btn'),
+            closeDrawerBtn: document.getElementById('close-drawer-btn'),
+            historyList: document.getElementById('history-list'),
+            historySearch: document.getElementById('history-search-input'),
+            clearSearchBtn: document.getElementById('clear-search-btn'),
+            chatCountBadge: document.getElementById('chat-count-badge'),
+            // Attachments & Modes
+            galleryInput: document.getElementById('gallery-input'),
+            cameraInput: document.getElementById('camera-input'),
+            avatarUploadInput: document.getElementById('avatar-upload-input'),
+            imagePreviewContainer: document.getElementById('image-preview-container'),
+            imagePreviewThumb: document.getElementById('image-preview-thumb'),
+            imagePreviewName: document.getElementById('image-preview-name'),
+            removeImageBtn: document.getElementById('remove-image-btn'),
+            imageModeBanner: document.getElementById('image-mode-banner'),
+            closeImageModeBtn: document.getElementById('close-image-mode-btn'),
+            // Bottom Sheet
+            bottomSheet: document.getElementById('bottom-sheet'),
+            bottomSheetBackdrop: document.getElementById('bottom-sheet-backdrop'),
+            // Auth Modal
+            authModal: document.getElementById('auth-modal'),
+            authAlertBox: document.getElementById('auth-alert-box'),
+            authAlertMsg: document.getElementById('auth-alert-msg'),
+            signinForm: document.getElementById('signin-form'),
+            registerForm: document.getElementById('register-form'),
+            forgotForm: document.getElementById('forgot-form'),
+            // Account Center Modal
+            accountCenterModal: document.getElementById('account-center-modal'),
+            // Live Overlay
+            liveOverlay: document.getElementById('live-overlay'),
+            liveOrbGlow: document.getElementById('live-orb-glow'),
+            liveStatusText: document.getElementById('live-status-text'),
+            liveCaptionText: document.getElementById('live-caption-text'),
+            livePauseBtn: document.getElementById('live-pause-btn'),
+            livePauseIcon: document.getElementById('live-pause-icon'),
+            // Canvas & Settings
+            canvasModal: document.getElementById('canvas-modal'),
+            canvasIframe: document.getElementById('canvas-iframe'),
+            settingsModal: document.getElementById('settings-modal'),
+            customInstructionsInput: document.getElementById('custom-instructions-input'),
+            voiceSelect: document.getElementById('voice-select'),
+            // Toast
+            toastBox: document.getElementById('toast-box'),
+            toastText: document.getElementById('toast-text')
+        };
+
+        // ------------------------------------------
+        // C. FIRESTORE & AUTH PERSISTENCE HELPERS
+        // ------------------------------------------
+        function showToast(msg) {
+            el.toastText.textContent = msg;
+            el.toastBox.classList.remove('opacity-0', '-translate-y-2');
+            el.toastBox.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                el.toastBox.classList.remove('opacity-100', 'translate-y-0');
+                el.toastBox.classList.add('opacity-0', '-translate-y-2');
+            }, 2800);
+        }
+
+        function mapFirebaseAuthErrorToLao(err) {
+            const code = err?.code || '';
+            if (code.includes('auth/popup-closed-by-user') || code.includes('auth/cancelled-popup-request')) {
+                return "ທ່ານໄດ້ປິດໜ້າຕ່າງເລືອກບັນຊີ Google ກ່ອນການເຂົ້າສູ່ລະບົບ";
+            }
+            if (code.includes('auth/popup-blocked')) {
+                return "ບຼາວເຊີບລັອກໜ້າຕ່າງປັອບອັບ ກຳລັງປ່ຽນໄປໜ້າເຂົ້າສູ່ລະບົບ Google...";
+            }
+            if (code.includes('auth/unauthorized-domain')) {
+                return "ໂດເມນນີ້ຍັງບໍ່ໄດ້ຮັບອະນຸຍາດໃນ Firebase Console (Authorized Domains) ກະລຸນາໃຊ້ການສະໝັກດ້ວຍອີເມວຊົ່ວຄາວ";
+            }
+            if (code.includes('auth/operation-not-allowed')) {
+                return "ລະບົບ Google Sign-In ຍັງບໍ່ໄດ້ເປີດໃຊ້ງານໃນ Firebase Console ກະລຸນາລອງສະໝັກດ້ວຍອີເມວ";
+            }
+            if (code.includes('auth/email-already-in-use')) {
+                return "ອີເມວນີ້ຖືກສະໝັກໃຊ້ງານແລ້ວ ກະລຸນາສະຫຼັບໄປໜ້າ 'ເຂົ້າສູ່ລະບົບ'";
+            }
+            if (code.includes('auth/invalid-credential') || code.includes('auth/wrong-password') || code.includes('auth/user-not-found')) {
+                return "ອີເມວ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ ກະລຸນາກວດສອບອີກຄັ້ງ";
+            }
+            if (code.includes('auth/weak-password')) {
+                return "ລະຫັດຜ່ານສັ້ນເກີນໄປ ກະລຸນາໃສ່ຢ່າງໜ້ອຍ 6 ຕົວອັກສອນ";
+            }
+            if (code.includes('auth/invalid-email')) {
+                return "ຮູບແບບອີເມວບໍ່ຖືກຕ້ອງ";
+            }
+            if (code.includes('auth/requires-recent-login')) {
+                return "ເພື່ອຄວາມປອດໄພ ກະລຸນາອອກຈາກລະບົບແລ້ວເຂົ້າສູ່ລະບົບໃໝ່ກ່ອນປ່ຽນລະຫັດຜ່ານ";
+            }
+            return `ເກີດຂໍ້ຜິດພາດ: ${err?.message || 'ບໍ່ສາມາດເຊື່ອມຕໍ່ໄດ້'}`;
+        }
+
+        function loadKnownAccounts() {
+            try {
+                const raw = localStorage.getItem(STORAGE_SAVED_ACCOUNTS_KEY);
+                state.knownAccounts = raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                state.knownAccounts = [];
+            }
+        }
+
+        function rememberAccountInDevice(userObj) {
+            if (!userObj || !userObj.uid) return;
+            const entry = {
+                uid: userObj.uid,
+                name: userObj.name,
+                email: userObj.email,
+                avatarUrl: userObj.avatarUrl || null,
+                avatarColor: userObj.avatarColor || '#4285f4'
+            };
+            state.knownAccounts = [entry, ...state.knownAccounts.filter(a => a.uid !== entry.uid)].slice(0, 5);
+            try {
+                localStorage.setItem(STORAGE_SAVED_ACCOUNTS_KEY, JSON.stringify(state.knownAccounts));
+            } catch (e) {}
+        }
+
+        // Strict Rule 1 Path: /artifacts/{appId}/users/{userId}/profile/main
+        function getUserProfileDocRef(uid) {
+            return doc(db, 'artifacts', appId, 'users', uid, 'profile', 'main');
+        }
+
+        // Strict Rule 1 Path: /artifacts/{appId}/users/{userId}/chats
+        function getUserChatsCollectionRef(uid) {
+            return collection(db, 'artifacts', appId, 'users', uid, 'chats');
+        }
+
+        async function syncUserProfileWithFirestore(fbUser, extraDefaults = {}) {
+            const fallbackName = fbUser.displayName || extraDefaults.name || (fbUser.email ? fbUser.email.split('@')[0] : 'ສະມາຊິກ LAO AI');
+            const fallbackProfile = {
+                uid: fbUser.uid,
+                id: 'LAO-' + fbUser.uid.substring(0, 6).toUpperCase(),
+                name: fallbackName,
+                email: fbUser.email || '',
+                avatarUrl: fbUser.photoURL || null,
+                avatarColor: extraDefaults.avatarColor || '#4285f4',
+                tier: 'free',
+                twoFA: false,
+                customInstructions: '',
+                selectedVoice: 'Aoede',
+                createdAt: new Date().toLocaleDateString('lo-LA', { year: 'numeric', month: 'long', day: 'numeric' })
+            };
+
+            if (!db) {
+                state.currentUser = fallbackProfile;
+                return;
+            }
+
+            try {
+                const profileRef = getUserProfileDocRef(fbUser.uid);
+                const snap = await getDoc(profileRef);
+                if (snap.exists()) {
+                    const existing = snap.data();
+                    // Keep Google photoURL & displayName fresh if user hasn't overridden them
+                    const merged = {
+                        ...fallbackProfile,
+                        ...existing,
+                        email: fbUser.email || existing.email || '',
+                        avatarUrl: existing.avatarUrl || fbUser.photoURL || null,
+                        name: existing.name || fallbackName
+                    };
+                    state.currentUser = merged;
+                    state.customInstructions = merged.customInstructions || '';
+                    state.selectedVoice = merged.selectedVoice || 'Aoede';
+                } else {
+                    await setDoc(profileRef, fallbackProfile);
+                    state.currentUser = fallbackProfile;
+                    state.customInstructions = '';
+                    state.selectedVoice = 'Aoede';
+                }
+            } catch (e) {
+                console.error("Firestore profile sync error:", e);
+                state.currentUser = fallbackProfile;
+            }
+        }
+
+        async function updateUserProfileInFirestore(patchData) {
+            if (!state.currentUser) return;
+            state.currentUser = { ...state.currentUser, ...patchData };
+            rememberAccountInDevice(state.currentUser);
+            syncAccountUI();
+            if (!db) persistLocalProfile();
+            if (db) {
+                try {
+                    const profileRef = getUserProfileDocRef(state.currentUser.uid);
+                    await setDoc(profileRef, state.currentUser, { merge: true });
+                } catch (e) {
+                    console.error("Error updating profile in Firestore:", e);
+                }
+            }
+        }
+
+        function subscribeToUserChats(uid) {
+            if (unsubscribeChats) {
+                unsubscribeChats();
+                unsubscribeChats = null;
+            }
+            if (!db || !uid) return;
+
+            // Strict Rule 2: Simple collection() query without orderBy/where; sort in JS memory
+            const chatsCol = getUserChatsCollectionRef(uid);
+            unsubscribeChats = onSnapshot(
+                chatsCol,
+                (snapshot) => {
+                    const loaded = [];
+                    snapshot.forEach(docSnap => {
+                        const data = docSnap.data();
+                        let parsedHistory = [];
+                        try {
+                            parsedHistory = typeof data.historyJson === 'string' ? JSON.parse(data.historyJson) : (data.history || []);
+                        } catch (e) {
+                            parsedHistory = [];
+                        }
+                        loaded.push({
+                            id: docSnap.id,
+                            title: data.title || 'ການສົນທະນາ',
+                            pinned: !!data.pinned,
+                            history: parsedHistory,
+                            updatedAt: data.updatedAt || Date.now()
+                        });
+                    });
+                    state.sessions = loaded;
+                    renderHistoryList();
+                },
+                (err) => {
+                    console.error("Firestore chats listener error:", err);
+                }
+            );
+        }
+
+        function loadGuestWorkspace() {
+            try {
+                const rawGuest = localStorage.getItem(STORAGE_GUEST_DATA_KEY);
+                if (rawGuest) {
+                    const gd = JSON.parse(rawGuest);
+                    state.sessions = gd.sessions || [];
+                    state.guestMessagesUsed = gd.guestMessagesUsed || 0;
+                    state.customInstructions = gd.customInstructions || '';
+                    state.selectedVoice = gd.selectedVoice || 'Aoede';
+                } else {
+                    state.sessions = [];
+                    state.guestMessagesUsed = 0;
+                    state.customInstructions = '';
+                    state.selectedVoice = 'Aoede';
+                }
+            } catch (e) {
+                state.sessions = [];
+            }
+        }
+
+        // ====== LOCAL ACCOUNTS (ໃຊ້ເມື່ອບໍ່ມີ Firebase: ເກັບບັນຊີ ແລະ ແຊັດໃນອຸປະກອນ) ======
+        const LOCAL_USERS_KEY = 'lao_ai_local_users_v1';
+        const LOCAL_SESSION_KEY = 'lao_ai_local_session_v1';
+        function readJson(k, def) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : def; } catch (e) { return def; } }
+        function writeJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+        function weakHash(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return 'dj:' + (h >>> 0).toString(16); }
+        async function hashPassword(pw, salt) {
+            const data = salt + ':' + pw;
+            try {
+                if (window.crypto && crypto.subtle) {
+                    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(data));
+                    return 'sha:' + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+                }
+            } catch (e) {}
+            return weakHash(data);
+        }
+        async function verifyPassword(pw, user) {
+            const data = user.salt + ':' + pw;
+            if (String(user.pwHash).startsWith('dj:')) return weakHash(data) === user.pwHash;
+            return (await hashPassword(pw, user.salt)) === user.pwHash;
+        }
+        function loadLocalUserChats(uid) {
+            const raw = readJson('lao_ai_local_chats_' + uid, []);
+            state.sessions = Array.isArray(raw) ? raw : [];
+        }
+        function saveLocalUserChats() {
+            if (!state.currentUser) return;
+            writeJson('lao_ai_local_chats_' + state.currentUser.uid, state.sessions.slice(0, 100));
+        }
+        function persistLocalProfile() {
+            if (!state.currentUser) return;
+            const users = readJson(LOCAL_USERS_KEY, {});
+            const key = (state.currentUser.email || '').toLowerCase();
+            if (users[key]) {
+                users[key] = { ...state.currentUser, pwHash: users[key].pwHash, salt: users[key].salt };
+                writeJson(LOCAL_USERS_KEY, users);
+            }
+        }
+        async function localRegister(name, email, pw, color) {
+            const users = readJson(LOCAL_USERS_KEY, {});
+            const key = email.toLowerCase();
+            if (users[key]) throw { code: 'auth/email-already-in-use' };
+            if (pw.length < 6) throw { code: 'auth/weak-password' };
+            const uid = 'local_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+            const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+            const pwHash = await hashPassword(pw, salt);
+            const profile = {
+                uid, id: 'LAO-' + uid.slice(-6).toUpperCase(), name, email, avatarUrl: null, avatarColor: color || '#4285f4',
+                tier: 'free', twoFA: false, customInstructions: '', selectedVoice: 'Aoede',
+                createdAt: new Date().toLocaleDateString('lo-LA', { year: 'numeric', month: 'long', day: 'numeric' })
+            };
+            users[key] = { ...profile, pwHash, salt };
+            if (!writeJson(LOCAL_USERS_KEY, users)) throw { code: 'local/storage-failed', message: 'ບໍ່ສາມາດບັນທຶກຂໍ້ມູນໃນອຸປະກອນໄດ້ (ບຼາວເຊີບລັອກການເກັບຂໍ້ມູນ)' };
+            return profile;
+        }
+        async function localSignIn(email, pw) {
+            const users = readJson(LOCAL_USERS_KEY, {});
+            const u = users[email.toLowerCase()];
+            if (!u || !(await verifyPassword(pw, u))) throw { code: 'auth/invalid-credential' };
+            const { pwHash, salt, ...profile } = u;
+            return profile;
+        }
+        function activateLocalUser(profile) {
+            state.currentUser = profile;
+            state.customInstructions = profile.customInstructions || '';
+            state.selectedVoice = profile.selectedVoice || 'Aoede';
+            writeJson(LOCAL_SESSION_KEY, { uid: profile.uid, email: profile.email });
+            rememberAccountInDevice(profile);
+            loadLocalUserChats(profile.uid);
+            startNewChat(false);
+            syncAccountUI();
+            renderHistoryList();
+        }
+
+        function saveGuestWorkspace() {
+            if (state.currentUser && !db) { saveLocalUserChats(); return; }
+            try {
+                const guestData = {
+                    sessions: state.sessions.slice(0, 10),
+                    guestMessagesUsed: state.guestMessagesUsed,
+                    customInstructions: state.customInstructions,
+                    selectedVoice: state.selectedVoice
+                };
+                localStorage.setItem(STORAGE_GUEST_DATA_KEY, JSON.stringify(guestData));
+            } catch (e) {}
+        }
+
+        function renderAvatarContent(containerEl, user) {
+            if (!user) {
+                containerEl.innerHTML = 'G';
+                containerEl.style.backgroundColor = '#333537';
+                return;
+            }
+            if (user.avatarUrl) {
+                containerEl.innerHTML = `<img src="${user.avatarUrl}" alt="${escapeHtml(user.name)}" referrerpolicy="no-referrer" class="w-full h-full object-cover">`;
+            } else {
+                const initial = (user.name || user.email || 'U').trim().charAt(0).toUpperCase();
+                containerEl.innerHTML = `<span>${escapeHtml(initial)}</span>`;
+                containerEl.style.backgroundColor = user.avatarColor || '#4285f4';
+            }
+        }
+
+        function syncAccountUI() {
+            const user = state.currentUser;
+            const isPro = user && user.tier === 'advanced';
+
+            if (user) {
+                el.headerSigninBtn.classList.add('hidden');
+                el.headerAvatarBtn.classList.remove('hidden');
+                el.guestLimitBar.classList.add('hidden');
+
+                if (isPro) {
+                    el.headerAvatarBtn.className = 'w-9 h-9 rounded-full google-pro-ring active:scale-95 transition-transform';
+                    document.getElementById('popover-avatar-ring').className = 'w-16 h-16 rounded-full google-pro-ring';
+                    document.getElementById('ac-avatar-ring').className = 'w-16 h-16 rounded-full google-pro-ring';
+                    document.getElementById('drawer-upgrade-btn').classList.add('hidden');
+                    document.getElementById('pro-lock-badge').textContent = 'Active';
+                    document.getElementById('pro-lock-badge').className = 'text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 font-semibold';
+                } else {
+                    el.headerAvatarBtn.className = 'w-9 h-9 rounded-full p-[2px] bg-gemini-border active:scale-95 transition-transform';
+                    document.getElementById('popover-avatar-ring').className = 'w-16 h-16 rounded-full p-[2.5px] bg-gemini-border';
+                    document.getElementById('ac-avatar-ring').className = 'w-16 h-16 rounded-full p-[2.5px] bg-gemini-border';
+                    document.getElementById('drawer-upgrade-btn').classList.remove('hidden');
+                    document.getElementById('pro-lock-badge').textContent = 'Advanced';
+                    document.getElementById('pro-lock-badge').className = 'text-[10px] px-1.5 py-0.2 rounded bg-gemini-purple/20 text-gemini-purple font-semibold';
+                }
+
+                renderAvatarContent(el.headerAvatarInner, user);
+                renderAvatarContent(document.getElementById('popover-avatar-inner'), user);
+                renderAvatarContent(document.getElementById('ac-avatar-inner'), user);
+                renderAvatarContent(document.getElementById('drawer-avatar-wrap'), user);
+
+                const firstName = user.name.split(' ')[0];
+                el.welcomeGreetingName.textContent = `ສະບາຍດີ, ${firstName}!`;
+                document.getElementById('popover-email').textContent = user.email;
+                document.getElementById('popover-greeting').textContent = `ສະບາຍດີ, ${user.name}!`;
+                document.getElementById('popover-plan-badge').innerHTML = isPro
+                    ? `<i class="fa-solid fa-wand-magic-sparkles text-gemini-purple"></i><span class="text-gemini-purple font-semibold">LAO AI Advanced</span>`
+                    : `<span>LAO AI Free • Cloud Sync</span>`;
+
+                document.getElementById('drawer-user-name').textContent = user.name;
+                document.getElementById('drawer-user-sub').textContent = isPro ? 'ສະມາຊິກ LAO AI Advanced' : user.email;
+            } else {
+                el.headerSigninBtn.classList.remove('hidden');
+                el.headerAvatarBtn.classList.add('hidden');
+                el.accountPopover.classList.add('hidden');
+                el.guestLimitBar.classList.remove('hidden');
+                document.getElementById('drawer-upgrade-btn').classList.remove('hidden');
+
+                const rem = Math.max(0, GUEST_DAILY_LIMIT - state.guestMessagesUsed);
+                el.guestRemainingCount.textContent = rem;
+
+                el.welcomeGreetingName.textContent = 'ສະບາຍດີ!';
+                renderAvatarContent(document.getElementById('drawer-avatar-wrap'), null);
+                document.getElementById('drawer-user-name').textContent = 'ໂໝດບຸກຄົນທົ່ວໄປ';
+                document.getElementById('drawer-user-sub').textContent = 'ແຕະເພື່ອເຂົ້າສູ່ລະບົບ / ສະໝັກສະມາຊິກ';
+            }
+
+            renderAccountSwitcherList();
+        }
+
+        // ------------------------------------------
+        // D. REAL FIREBASE AUTH HANDLERS (GOOGLE & EMAIL)
+        // ------------------------------------------
+        function showAuthAlert(msg, isSuccess = false) {
+            el.authAlertMsg.textContent = msg;
+            if (isSuccess) {
+                el.authAlertBox.className = "mb-4 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs flex items-start gap-2";
+            } else {
+                el.authAlertBox.className = "mb-4 px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 text-xs flex items-start gap-2";
+            }
+            el.authAlertBox.classList.remove('hidden');
+        }
+
+        function hideAuthAlert() {
+            el.authAlertBox.classList.add('hidden');
+        }
+
+        function openAuthModal(defaultTab = 'signin') {
+            hideAuthAlert();
+            closeDrawer();
+            el.accountPopover.classList.add('hidden');
+            switchAuthTab(defaultTab);
+            el.authModal.classList.remove('hidden');
+            el.authModal.classList.add('flex');
+        }
+
+        function closeAuthModal() {
+            el.authModal.classList.add('hidden');
+            el.authModal.classList.remove('flex');
+        }
+
+        function switchAuthTab(tab) {
+            hideAuthAlert();
+            const tabSign = document.getElementById('tab-signin-btn');
+            const tabReg = document.getElementById('tab-register-btn');
+
+            el.signinForm.classList.add('hidden');
+            el.registerForm.classList.add('hidden');
+            el.forgotForm.classList.add('hidden');
+
+            if (tab === 'signin') {
+                el.signinForm.classList.remove('hidden');
+                tabSign.className = 'py-2 rounded-full text-xs sm:text-sm font-medium bg-gemini-surface text-gemini-blue shadow-xs transition-all';
+                tabReg.className = 'py-2 rounded-full text-xs sm:text-sm font-medium text-gemini-subtext hover:text-gemini-text transition-all';
+                document.getElementById('auth-modal-title').textContent = 'ເຂົ້າສູ່ລະບົບ LAO AI';
+                document.getElementById('auth-modal-subtitle').textContent = 'ໃຊ້ບັນຊີ Google ຫຼື ອີເມວຂອງທ່ານເພື່ອບັນທຶກປະຫວັດແຊັດ';
+            } else if (tab === 'register') {
+                el.registerForm.classList.remove('hidden');
+                tabReg.className = 'py-2 rounded-full text-xs sm:text-sm font-medium bg-gemini-surface text-gemini-blue shadow-xs transition-all';
+                tabSign.className = 'py-2 rounded-full text-xs sm:text-sm font-medium text-gemini-subtext hover:text-gemini-text transition-all';
+                document.getElementById('auth-modal-title').textContent = 'ສ້າງບັນຊີ LAO AI ໃໝ່';
+                document.getElementById('auth-modal-subtitle').textContent = 'ສະໝັກຟຣີ ບັນທຶກຂໍ້ມູນຂ້າມອຸປະກອນໄດ້ທັນທີ';
+            } else if (tab === 'forgot') {
+                el.forgotForm.classList.remove('hidden');
+                document.getElementById('auth-modal-title').textContent = 'ກູ້ຄືນລະຫັດຜ່ານ';
+                document.getElementById('auth-modal-subtitle').textContent = 'ຮັບລິ້ງຕັ້ງລະຫັດຜ່ານໃໝ່ຜ່ານອີເມວ';
+            }
+        }
+
+        document.getElementById('tab-signin-btn').addEventListener('click', () => switchAuthTab('signin'));
+        document.getElementById('tab-register-btn').addEventListener('click', () => switchAuthTab('register'));
+        document.getElementById('forgot-pw-link').addEventListener('click', () => switchAuthTab('forgot'));
+        document.getElementById('back-to-signin-btn').addEventListener('click', () => switchAuthTab('signin'));
+        document.getElementById('close-auth-modal-btn').addEventListener('click', closeAuthModal);
+
+        el.headerSigninBtn.addEventListener('click', () => openAuthModal('signin'));
+        document.getElementById('banner-signup-btn').addEventListener('click', () => openAuthModal('register'));
+        document.getElementById('drawer-account-card').addEventListener('click', () => {
+            if (state.currentUser) {
+                closeDrawer();
+                openAccountCenter('personal');
+            } else {
+                openAuthModal('signin');
+            }
+        });
+
+        // Password Eye Toggle
+        document.querySelectorAll('.toggle-pw-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const input = document.getElementById(btn.getAttribute('data-target'));
+                const icon = btn.querySelector('i');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.className = 'fa-regular fa-eye-slash';
+                } else {
+                    input.type = 'password';
+                    icon.className = 'fa-regular fa-eye';
+                }
+            });
+        });
+
+        // Avatar Color Swatches
+        document.querySelectorAll('.color-swatch').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.color-swatch').forEach(b => {
+                    b.classList.remove('ring-2', 'ring-white', 'scale-110');
+                    b.classList.add('opacity-75');
+                });
+                btn.classList.add('ring-2', 'ring-white', 'scale-110');
+                btn.classList.remove('opacity-75');
+                state.selectedRegColor = btn.getAttribute('data-color');
+            });
+        });
+
+        // 1. REAL GOOGLE SIGN-IN (POPUP WITH ACCOUNT CHOOSER + REDIRECT FALLBACK)
+        async function triggerGoogleSignIn() {
+            hideAuthAlert();
+            if (!auth) {
+                showAuthAlert("ການເຂົ້າສູ່ລະບົບດ້ວຍ Google ຕ້ອງຕັ້ງຄ່າ Firebase ກ່ອນ ຕອນນີ້ກະລຸນາໃຊ້ອີເມວ ແລະ ລະຫັດຜ່ານ (ແທັບ ສ້າງບັນຊີໃໝ່)");
+                return;
+            }
+
+            const googleBtn = document.getElementById('continue-google-btn');
+            const googleLabel = document.getElementById('google-btn-label');
+            googleBtn.disabled = true;
+            googleLabel.textContent = "ກຳລັງເປີດໜ້າຕ່າງບັນຊີ Google...";
+
+            const provider = new GoogleAuthProvider();
+            // Force Google Account Chooser so user always sees their real emails on device
+            provider.setCustomParameters({ prompt: 'select_account' });
+
+            try {
+                const result = await signInWithPopup(auth, provider);
+                if (result && result.user) {
+                    closeAuthModal();
+                    showToast(`ຍິນດີຕ້ອນຮັບ, ${result.user.displayName || result.user.email}!`);
+                }
+            } catch (err) {
+                const code = err?.code || '';
+                if (code.includes('auth/popup-blocked')) {
+                    showAuthAlert(mapFirebaseAuthErrorToLao(err));
+                    try {
+                        await signInWithRedirect(auth, provider);
+                    } catch (redErr) {
+                        showAuthAlert(mapFirebaseAuthErrorToLao(redErr));
+                    }
+                } else {
+                    showAuthAlert(mapFirebaseAuthErrorToLao(err));
+                }
+            } finally {
+                googleBtn.disabled = false;
+                googleLabel.textContent = "ສືບຕໍ່ດ້ວຍບັນຊີ Google";
+            }
+        }
+
+        document.getElementById('continue-google-btn').addEventListener('click', triggerGoogleSignIn);
+
+        // 2. REAL EMAIL / PASSWORD REGISTRATION
+        el.registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideAuthAlert();
+
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const pw = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-confirm').value;
+
+            if (pw !== confirm) {
+                showAuthAlert("ລະຫັດຜ່ານ ແລະ ຢືນຢັນລະຫັດຜ່ານບໍ່ກົງກັນ!");
+                return;
+            }
+
+            const btn = document.getElementById('register-submit-btn');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>ກຳລັງສ້າງບັນຊີ...</span>`;
+
+            try {
+                if (!auth) {
+                    const prof = await localRegister(name, email, pw, state.selectedRegColor);
+                    activateLocalUser(prof);
+                    el.registerForm.reset();
+                    closeAuthModal();
+                    showToast(`ສ້າງບັນຊີສຳເລັດ! ຍິນດີຕ້ອນຮັບ ${name}`);
+                    return;
+                }
+                const cred = await createUserWithEmailAndPassword(auth, email, pw);
+                await updateProfile(cred.user, { displayName: name });
+                await syncUserProfileWithFirestore(cred.user, {
+                    name: name,
+                    avatarColor: state.selectedRegColor
+                });
+                el.registerForm.reset();
+                closeAuthModal();
+                showToast(`ສ້າງບັນຊີສຳເລັດ! ຍິນດີຕ້ອນຮັບ ${name}`);
+            } catch (err) {
+                showAuthAlert(mapFirebaseAuthErrorToLao(err));
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<span>ສ້າງບັນຊີ ແລະ ເລີ່ມໃຊ້ງານ</span>`;
+            }
+        });
+
+        // 3. REAL EMAIL / PASSWORD SIGN-IN
+        el.signinForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideAuthAlert();
+
+            const email = document.getElementById('signin-email').value.trim();
+            const pw = document.getElementById('signin-password').value;
+
+            const btn = document.getElementById('signin-submit-btn');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>ກຳລັງເຂົ້າສູ່ລະບົບ...</span>`;
+
+            try {
+                if (!auth) {
+                    const prof = await localSignIn(email, pw);
+                    activateLocalUser(prof);
+                    el.signinForm.reset();
+                    closeAuthModal();
+                    showToast(`ຍິນດີຕ້ອນຮັບກັບຄືນ, ${prof.name}!`);
+                    return;
+                }
+                const cred = await signInWithEmailAndPassword(auth, email, pw);
+                el.signinForm.reset();
+                closeAuthModal();
+                showToast(`ຍິນດີຕ້ອນຮັບກັບຄືນ, ${cred.user.displayName || cred.user.email}!`);
+            } catch (err) {
+                showAuthAlert(mapFirebaseAuthErrorToLao(err));
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<span>ເຂົ້າສູ່ລະບົບ</span>`;
+            }
+        });
+
+        // 4. REAL PASSWORD RESET EMAIL
+        el.forgotForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideAuthAlert();
+            if (!auth) { showAuthAlert("ບັນຊີນີ້ເກັບໃນອຸປະກອນເທົ່ານັ້ນ ຈຶ່ງຣີເຊັດລະຫັດຜ່ານທາງອີເມວບໍ່ໄດ້ ກະລຸນາສ້າງບັນຊີໃໝ່"); return; }
+
+            const email = document.getElementById('forgot-email').value.trim();
+            const btn = document.getElementById('forgot-submit-btn');
+            btn.disabled = true;
+            btn.textContent = "ກຳລັງສົ່ງ...";
+
+            try {
+                await sendPasswordResetEmail(auth, email);
+                el.forgotForm.reset();
+                showAuthAlert(`ສົ່ງລິ້ງຕັ້ງລະຫັດຜ່ານໃໝ່ໄປທີ່ ${email} ແລ້ວ! ກະລຸນາກວດສອບກ່ອງຈົດໝາຍຂອງທ່ານ`, true);
+            } catch (err) {
+                showAuthAlert(mapFirebaseAuthErrorToLao(err));
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "ສົ່ງອີເມວຣີເຊັດລະຫັດ";
+            }
+        });
+
+        // 5. REAL SIGN OUT
+        async function logoutUser() {
+            if (unsubscribeChats) {
+                unsubscribeChats();
+                unsubscribeChats = null;
+            }
+            if (auth) {
+                try {
+                    await signOut(auth);
+                } catch (e) {
+                    console.error("Sign out error:", e);
+                }
+            }
+            try { localStorage.removeItem(LOCAL_SESSION_KEY); } catch (e) {}
+            state.currentUser = null;
+            state.selectedModel = 'flash';
+            updateModelSelectorUI('flash');
+            loadGuestWorkspace();
+            startNewChat(false);
+            syncAccountUI();
+            renderHistoryList();
+            el.accountPopover.classList.add('hidden');
+            showToast("ອອກຈາກລະບົບແລ້ວ");
+        }
+
+        // ------------------------------------------
+        // E. ACCOUNT POPOVER & ACCOUNT CENTER MODAL
+        // ------------------------------------------
+        el.headerAvatarBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            el.modelDropdown.classList.add('hidden');
+            el.accountPopover.classList.toggle('hidden');
+        });
+
+        document.getElementById('close-popover-btn').addEventListener('click', () => {
+            el.accountPopover.classList.add('hidden');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!el.accountPopover.contains(e.target) && !el.headerAvatarBtn.contains(e.target)) {
+                el.accountPopover.classList.add('hidden');
+            }
+            if (!el.modelDropdown.contains(e.target) && !el.modelSelectorBtn.contains(e.target)) {
+                el.modelDropdown.classList.add('hidden');
+            }
+        });
+
+        function renderAccountSwitcherList() {
+            const listEl = document.getElementById('switcher-accounts-list');
+            listEl.innerHTML = '';
+            if (!state.currentUser) return;
+
+            const otherUsers = state.knownAccounts.filter(u => u.uid !== state.currentUser.uid);
+            otherUsers.forEach(u => {
+                const row = document.createElement('button');
+                row.type = 'button';
+                row.className = 'w-full px-4 py-2.5 hover:bg-gemini-surfaceHover flex items-center gap-3 text-left transition-colors';
+                row.innerHTML = `
+                    <div class="w-7 h-7 rounded-full overflow-hidden flex-shrink-0 flex items-center justify-center text-xs font-bold text-white" style="background-color:${u.avatarColor || '#4285f4'}">
+                        ${u.avatarUrl ? `<img src="${u.avatarUrl}" referrerpolicy="no-referrer" class="w-full h-full object-cover">` : escapeHtml((u.name || u.email).charAt(0).toUpperCase())}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xs font-medium text-gemini-text truncate">${escapeHtml(u.name)}</div>
+                        <div class="text-[10px] text-gemini-subtext truncate">${escapeHtml(u.email)}</div>
+                    </div>
+                    <span class="text-[10px] text-gemini-blue">ສະຫຼັບ</span>
+                `;
+                row.addEventListener('click', () => {
+                    el.accountPopover.classList.add('hidden');
+                    // Open Google Account Chooser or Sign-In prefilled with that email
+                    if (u.email.endsWith('@gmail.com')) {
+                        triggerGoogleSignIn();
+                    } else {
+                        openAuthModal('signin');
+                        document.getElementById('signin-email').value = u.email;
+                    }
+                });
+                listEl.appendChild(row);
+            });
+        }
+
+        // "+ ເພີ່ມບັນຊີອື່ນ" opens Google Account Chooser directly so user can pick another Google email
+        document.getElementById('popover-add-account-btn').addEventListener('click', () => {
+            el.accountPopover.classList.add('hidden');
+            openAuthModal('signin');
+        });
+        document.getElementById('popover-signout-btn').addEventListener('click', logoutUser);
+
+        function openAccountCenter(defaultTab = 'personal') {
+            if (!state.currentUser) {
+                openAuthModal('signin');
+                return;
+            }
+            el.accountPopover.classList.add('hidden');
+            closeDrawer();
+
+            const u = state.currentUser;
+            document.getElementById('ac-display-name').textContent = u.name;
+            document.getElementById('ac-display-email').textContent = u.email;
+            document.getElementById('ac-join-date').textContent = `ສະມາຊິກຕັ້ງແຕ່: ${u.createdAt || '2026'}`;
+            document.getElementById('ac-edit-name').value = u.name;
+            document.getElementById('ac-user-id').textContent = u.id || u.uid.substring(0, 10);
+            document.getElementById('ac-chat-count').textContent = `${state.sessions.length} ການສົນທະນາ`;
+            document.getElementById('ac-2fa-toggle').checked = !!u.twoFA;
+
+            const isPro = u.tier === 'advanced';
+            const activateBtn = document.getElementById('activate-pro-btn');
+            const subPill = document.getElementById('sub-status-pill');
+            if (isPro) {
+                subPill.textContent = 'ກຳລັງໃຊ້ງານຢູ່ ✓';
+                subPill.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold';
+                activateBtn.textContent = 'ທ່ານເປັນສະມາຊິກ LAO AI Advanced ແລ້ວ';
+                activateBtn.disabled = true;
+                activateBtn.classList.add('opacity-70');
+            } else {
+                subPill.textContent = 'ແພັກເກັດແນະນຳ';
+                subPill.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-gemini-surface text-gemini-purple font-semibold';
+                activateBtn.textContent = 'ທົດລອງໃຊ້ LAO AI Advanced ຟຣີ 1 ເດືອນ';
+                activateBtn.disabled = false;
+                activateBtn.classList.remove('opacity-70');
+            }
+
+            switchAccountCenterTab(defaultTab);
+            el.accountCenterModal.classList.remove('hidden');
+            el.accountCenterModal.classList.add('flex');
+        }
+
+        function switchAccountCenterTab(tabName) {
+            document.querySelectorAll('.acc-tab-btn').forEach(btn => {
+                if (btn.getAttribute('data-acctab') === tabName) {
+                    btn.className = 'acc-tab-btn px-4 py-3 text-xs sm:text-sm font-medium border-b-2 border-gemini-blue text-gemini-blue whitespace-nowrap';
+                } else {
+                    btn.className = 'acc-tab-btn px-4 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-gemini-subtext hover:text-gemini-text whitespace-nowrap';
+                }
+            });
+            document.querySelectorAll('.acc-tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`acctab-${tabName}`).classList.remove('hidden');
+        }
+
+        document.querySelectorAll('.acc-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchAccountCenterTab(btn.getAttribute('data-acctab')));
+        });
+
+        document.getElementById('open-account-center-btn').addEventListener('click', () => openAccountCenter('personal'));
+        document.getElementById('drawer-upgrade-btn').addEventListener('click', () => {
+            if (!state.currentUser) {
+                openAuthModal('register');
+            } else {
+                openAccountCenter('subscription');
+            }
+        });
+
+        document.getElementById('close-account-center-btn').addEventListener('click', () => {
+            el.accountCenterModal.classList.add('hidden');
+            el.accountCenterModal.classList.remove('flex');
+        });
+
+        // Save Profile Name to Firebase Auth & Firestore
+        document.getElementById('ac-save-profile-btn').addEventListener('click', async () => {
+            if (!state.currentUser) return;
+            const newName = document.getElementById('ac-edit-name').value.trim();
+            if (!newName) return;
+
+            if (auth && auth.currentUser) {
+                try { await updateProfile(auth.currentUser, { displayName: newName }); } catch (e) {}
+            }
+            await updateUserProfileInFirestore({ name: newName });
+            document.getElementById('ac-display-name').textContent = newName;
+            showToast("ອັບເດດຊື່ໂປຣໄຟລ໌ລົງ Cloud ສຳເລັດແລ້ວ");
+        });
+
+        // Upload Profile Photo
+        document.getElementById('ac-upload-photo-btn').addEventListener('click', () => el.avatarUploadInput.click());
+        document.getElementById('popover-camera-badge').addEventListener('click', () => el.avatarUploadInput.click());
+
+        el.avatarUploadInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file || !state.currentUser) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = async () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 160;
+                    canvas.height = 160;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, 160, 160);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.8);
+                    await updateUserProfileInFirestore({ avatarUrl: compressed });
+                    showToast("ປ່ຽນຮູບໂປຣໄຟລ໌ສຳເລັດແລ້ວ!");
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Security: 2FA & Real Firebase Password Update
+        document.getElementById('ac-2fa-toggle').addEventListener('change', async (e) => {
+            if (!state.currentUser) return;
+            await updateUserProfileInFirestore({ twoFA: e.target.checked });
+            showToast(e.target.checked ? "ເປີດການຢືນຢັນຕົວຕົນ 2 ຂັ້ນຕອນແລ້ວ" : "ປິດການຢືນຢັນຕົວຕົນ 2 ຂັ້ນຕອນແລ້ວ");
+        });
+
+        document.getElementById('ac-change-pw-btn').addEventListener('click', async () => {
+            if (!state.currentUser) return;
+            const newPw = document.getElementById('ac-new-password').value;
+            if (!auth) {
+                if (newPw.length < 6) { showToast("ລະຫັດຜ່ານຕ້ອງມີຢ່າງໜ້ອຍ 6 ຕົວອັກສອນ"); return; }
+                const users = readJson(LOCAL_USERS_KEY, {});
+                const u = users[(state.currentUser.email || '').toLowerCase()];
+                if (u) {
+                    u.salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+                    u.pwHash = await hashPassword(newPw, u.salt);
+                    writeJson(LOCAL_USERS_KEY, users);
+                    document.getElementById('ac-new-password').value = '';
+                    showToast("ປ່ຽນລະຫັດຜ່ານສຳເລັດແລ້ວ");
+                }
+                return;
+            }
+            if (!auth.currentUser) return;
+            if (newPw.length < 6) {
+                showToast("ລະຫັດຜ່ານຕ້ອງມີຢ່າງໜ້ອຍ 6 ຕົວອັກສອນ");
+                return;
+            }
+            try {
+                await updatePassword(auth.currentUser, newPw);
+                document.getElementById('ac-new-password').value = '';
+                showToast("ປ່ຽນລະຫັດຜ່ານສຳເລັດແລ້ວ");
+            } catch (err) {
+                showToast(mapFirebaseAuthErrorToLao(err));
+            }
+        });
+
+        // Subscription: Activate LAO AI Advanced Free Trial in Firestore
+        document.getElementById('activate-pro-btn').addEventListener('click', async () => {
+            if (!state.currentUser) {
+                openAuthModal('register');
+                return;
+            }
+            await updateUserProfileInFirestore({ tier: 'advanced' });
+            updateModelSelectorUI('pro');
+            el.accountCenterModal.classList.add('hidden');
+            el.accountCenterModal.classList.remove('flex');
+            showToast("ຍິນດີດ້ວຍ! ປົດລັອກ LAO AI Advanced ສຳເລັດແລ້ວ 🎉");
+        });
+
+        // ------------------------------------------
+        // F. MODEL SELECTOR & SIDEBAR HISTORY (FIRESTORE)
+        // ------------------------------------------
+        function updateModelSelectorUI(mode) {
+            state.selectedModel = mode;
+            document.querySelectorAll('.model-option').forEach(b => b.classList.remove('bg-gemini-surfaceHover/60'));
+            const activeOpt = document.querySelector(`.model-option[data-model="${mode}"]`);
+            if (activeOpt) activeOpt.classList.add('bg-gemini-surfaceHover/60');
+
+            if (mode === 'flash') {
+                el.currentModelBadge.textContent = '2.5 Flash';
+                el.currentModelBadge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-gemini-surface text-gemini-blue font-medium border border-gemini-border/60';
+                document.getElementById('check-flash').classList.remove('hidden');
+                document.getElementById('check-pro').classList.add('hidden');
+            } else {
+                el.currentModelBadge.textContent = '2.5 Pro';
+                el.currentModelBadge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-gemini-surface text-gemini-purple font-medium border border-gemini-border/60';
+                document.getElementById('check-pro').classList.remove('hidden');
+                document.getElementById('check-flash').classList.add('hidden');
+            }
+        }
+
+        el.modelSelectorBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            el.accountPopover.classList.add('hidden');
+            el.modelDropdown.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.model-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const mode = btn.getAttribute('data-model');
+                if (mode === 'pro') {
+                    if (!state.currentUser) {
+                        el.modelDropdown.classList.add('hidden');
+                        showToast("ກະລຸນາສະໝັກສະມາຊິກເພື່ອໃຊ້ LAO AI 2.5 Pro");
+                        openAuthModal('register');
+                        return;
+                    }
+                    if (state.currentUser.tier !== 'advanced') {
+                        el.modelDropdown.classList.add('hidden');
+                        openAccountCenter('subscription');
+                        return;
+                    }
+                }
+                updateModelSelectorUI(mode);
+                el.modelDropdown.classList.add('hidden');
+                showToast(mode === 'flash' ? "ປ່ຽນເປັນ LAO AI 2.5 Flash" : "ປ່ຽນເປັນ LAO AI 2.5 Pro");
+            });
+        });
+
+        async function saveCurrentChatSession() {
+            if (state.chatHistory.length === 0) return;
+            const firstUserTurn = state.chatHistory.find(t => t.role === 'user');
+            const rawTitle = firstUserTurn?.parts?.find(p => p.text)?.text || 'ການສົນທະນາໃໝ່';
+            const title = rawTitle.length > 34 ? rawTitle.substring(0, 34) + '...' : rawTitle;
+
+            const existing = state.sessions.find(s => s.id === state.currentChatId);
+            const isPinned = existing ? existing.pinned : false;
+            const now = Date.now();
+
+            // Strip heavy base64 images if size exceeds Firestore 1MB safety threshold
+            const sanitizedHistory = state.chatHistory.map(turn => {
+                const copy = { role: turn.role, parts: turn.parts };
+                if (turn.generatedImageUrl && turn.generatedImageUrl.length < 400000) {
+                    copy.generatedImageUrl = turn.generatedImageUrl;
+                }
+                return copy;
+            });
+
+            if (state.currentUser && db) {
+                try {
+                    const chatDocRef = doc(db, 'artifacts', appId, 'users', state.currentUser.uid, 'chats', state.currentChatId);
+                    await setDoc(chatDocRef, {
+                        title: title,
+                        pinned: isPinned,
+                        historyJson: JSON.stringify(sanitizedHistory),
+                        updatedAt: now
+                    }, { merge: true });
+                } catch (e) {
+                    console.error("Failed to save chat to Firestore:", e);
+                }
+            } else {
+                const idx = state.sessions.findIndex(s => s.id === state.currentChatId);
+                if (idx >= 0) {
+                    state.sessions[idx].history = sanitizedHistory;
+                    state.sessions[idx].updatedAt = now;
+                    state.sessions[idx].title = title;
+                } else {
+                    state.sessions.unshift({
+                        id: state.currentChatId,
+                        title: title,
+                        pinned: false,
+                        history: sanitizedHistory,
+                        updatedAt: now
+                    });
+                }
+                saveGuestWorkspace();
+            }
+        }
+
+        function openDrawer() {
+            renderHistoryList();
+            el.sidebarBackdrop.classList.remove('hidden');
+            setTimeout(() => el.sidebarBackdrop.classList.remove('opacity-0'), 10);
+            el.navDrawer.classList.remove('-translate-x-full');
+        }
+
+        function closeDrawer() {
+            el.navDrawer.classList.add('-translate-x-full');
+            el.sidebarBackdrop.classList.add('opacity-0');
+            setTimeout(() => el.sidebarBackdrop.classList.add('hidden'), 250);
+        }
+
+        el.openDrawerBtn.addEventListener('click', openDrawer);
+        el.closeDrawerBtn.addEventListener('click', closeDrawer);
+        el.sidebarBackdrop.addEventListener('click', closeDrawer);
+
+        el.historySearch.addEventListener('input', () => {
+            el.clearSearchBtn.classList.toggle('hidden', el.historySearch.value.length === 0);
+            renderHistoryList();
+        });
+
+        el.clearSearchBtn.addEventListener('click', () => {
+            el.historySearch.value = '';
+            el.clearSearchBtn.classList.add('hidden');
+            renderHistoryList();
+        });
+
+        function renderHistoryList() {
+            const query = el.historySearch.value.trim().toLowerCase();
+            el.historyList.innerHTML = '';
+
+            const sorted = [...state.sessions].sort((a, b) => {
+                if (a.pinned && !b.pinned) return -1;
+                if (!a.pinned && b.pinned) return 1;
+                return b.updatedAt - a.updatedAt;
+            });
+
+            const filtered = query ? sorted.filter(s => s.title.toLowerCase().includes(query)) : sorted;
+            el.chatCountBadge.textContent = state.sessions.length;
+
+            if (filtered.length === 0) {
+                el.historyList.innerHTML = `<div class="px-3 py-6 text-xs text-gemini-subtext text-center">ບໍ່ພົບປະຫວັດການສົນທະນາ</div>`;
+                return;
+            }
+
+            filtered.forEach(session => {
+                const isActive = session.id === state.currentChatId;
+                const item = document.createElement('div');
+                item.className = `group flex items-center justify-between px-3 py-2 rounded-full text-sm transition-colors cursor-pointer ${isActive ? 'bg-[#004a77]/45 text-gemini-blue font-medium' : 'text-gemini-text hover:bg-gemini-surfaceHover'}`;
+
+                item.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0 flex-1 chat-select-area">
+                        <i class="fa-solid ${session.pinned ? 'fa-thumbtack text-amber-400 text-[11px]' : 'fa-regular fa-message text-xs text-gemini-subtext'} flex-shrink-0"></i>
+                        <span class="truncate">${escapeHtml(session.title)}</span>
+                    </div>
+                    <div class="flex items-center gap-1 opacity-80 sm:opacity-0 group-hover:opacity-100 transition-opacity ml-1">
+                        <button class="pin-btn p-1.5 rounded-full hover:bg-black/30 text-[11px] ${session.pinned ? 'text-amber-400' : 'text-gemini-subtext'}" title="ປັກໝຸດ">
+                            <i class="fa-solid fa-thumbtack"></i>
+                        </button>
+                        <button class="del-btn p-1.5 rounded-full hover:bg-black/30 text-[11px] text-gemini-subtext hover:text-red-400" title="ລຶບ">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+
+                item.querySelector('.chat-select-area').addEventListener('click', () => {
+                    loadChatSession(session.id);
+                    closeDrawer();
+                });
+
+                item.querySelector('.pin-btn').addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    const newPin = !session.pinned;
+                    session.pinned = newPin;
+                    if (state.currentUser && db) {
+                        try {
+                            await updateDoc(doc(db, 'artifacts', appId, 'users', state.currentUser.uid, 'chats', session.id), { pinned: newPin });
+                        } catch (err) {}
+                    } else {
+                        saveGuestWorkspace();
+                    }
+                    renderHistoryList();
+                    showToast(newPin ? "ປັກໝຸດແຊັດແລ້ວ" : "ຍົກເລີກປັກໝຸດ");
+                });
+
+                item.querySelector('.del-btn').addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    if (state.currentUser && db) {
+                        try {
+                            await deleteDoc(doc(db, 'artifacts', appId, 'users', state.currentUser.uid, 'chats', session.id));
+                        } catch (err) {}
+                    } else {
+                        state.sessions = state.sessions.filter(s => s.id !== session.id);
+                        saveGuestWorkspace();
+                    }
+                    if (state.currentChatId === session.id) startNewChat(false);
+                    renderHistoryList();
+                    showToast("ລຶບແຊັດແລ້ວ");
+                });
+
+                el.historyList.appendChild(item);
+            });
+        }
+
+        function loadChatSession(id) {
+            const session = state.sessions.find(s => s.id === id);
+            if (!session) return;
+            state.currentChatId = session.id;
+            state.chatHistory = [...session.history];
+
+            el.welcomeScreen.classList.add('hidden');
+            el.messagesList.classList.remove('hidden');
+            el.messagesList.classList.add('flex');
+            el.messagesList.innerHTML = '';
+
+            state.chatHistory.forEach(turn => {
+                const textPart = turn.parts?.find(p => p.text)?.text || '';
+                const imgPart = turn.parts?.find(p => p.inlineData);
+                const generatedImgUrl = turn.generatedImageUrl;
+
+                if (turn.role === 'user') {
+                    const imgUrl = imgPart ? `data:${imgPart.inlineData.mimeType};base64,${imgPart.inlineData.data}` : null;
+                    appendUserBubble(textPart, imgUrl);
+                } else {
+                    appendGeminiResponse(textPart, generatedImgUrl);
+                }
+            });
+            scrollToBottom();
+        }
+
+        function startNewChat(shouldCloseDrawer = true) {
+            if (currentAudio) currentAudio.pause();
+            state.currentChatId = Date.now().toString();
+            state.chatHistory = [];
+            clearAttachedImage();
+            setImageGenMode(false);
+            el.messagesList.innerHTML = '';
+            el.messagesList.classList.add('hidden');
+            el.messagesList.classList.remove('flex');
+            el.welcomeScreen.classList.remove('hidden');
+            el.userInput.value = '';
+            updateInputButtons();
+            if (shouldCloseDrawer) closeDrawer();
+        }
+
+        document.getElementById('new-chat-drawer-btn').addEventListener('click', () => startNewChat(true));
+        document.getElementById('new-chat-top-btn').addEventListener('click', () => startNewChat(true));
+        document.getElementById('clear-all-history-btn').addEventListener('click', async () => {
+            if (state.currentUser && db) {
+                const toDelete = [...state.sessions];
+                for (const s of toDelete) {
+                    try {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'users', state.currentUser.uid, 'chats', s.id));
+                    } catch (e) {}
+                }
+            } else {
+                state.sessions = [];
+                saveGuestWorkspace();
+            }
+            startNewChat(true);
+            showToast("ລ້າງປະຫວັດທັງໝົດແລ້ວ");
+        });
+
+        // ------------------------------------------
+        // G. INPUT BAR, BOTTOM SHEET & ATTACHMENTS
+        // ------------------------------------------
+        function updateInputButtons() {
+            el.userInput.style.height = 'auto';
+            el.userInput.style.height = Math.min(el.userInput.scrollHeight, 128) + 'px';
+
+            const hasContent = el.userInput.value.trim().length > 0 || state.attachedImage !== null;
+            if (hasContent) {
+                el.liveModeBtn.classList.add('hidden');
+                el.sendBtn.classList.remove('hidden');
+                el.sendBtn.classList.add('flex');
+            } else {
+                el.sendBtn.classList.add('hidden');
+                el.sendBtn.classList.remove('flex');
+                el.liveModeBtn.classList.remove('hidden');
+            }
+        }
+
+        el.userInput.addEventListener('input', updateInputButtons);
+        el.userInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                if (!state.isGenerating) el.chatForm.dispatchEvent(new Event('submit'));
+            }
+        });
+
+        function openBottomSheet() {
+            el.bottomSheetBackdrop.classList.remove('hidden');
+            el.bottomSheet.classList.remove('hidden');
+        }
+
+        function closeBottomSheet() {
+            el.bottomSheetBackdrop.classList.add('hidden');
+            el.bottomSheet.classList.add('hidden');
+        }
+
+        el.plusBtn.addEventListener('click', openBottomSheet);
+        el.bottomSheetBackdrop.addEventListener('click', closeBottomSheet);
+
+        document.getElementById('sheet-camera-btn').addEventListener('click', () => {
+            closeBottomSheet();
+            el.cameraInput.click();
+        });
+
+        document.getElementById('sheet-gallery-btn').addEventListener('click', () => {
+            closeBottomSheet();
+            el.galleryInput.click();
+        });
+
+        function setImageGenMode(active) {
+            state.imageGenMode = active;
+            if (active) {
+                el.imageModeBanner.classList.remove('hidden');
+                el.userInput.placeholder = "ອະທິບາຍຮູບພາບທີ່ຕ້ອງການສ້າງ...";
+                el.userInput.focus();
+            } else {
+                el.imageModeBanner.classList.add('hidden');
+                el.userInput.placeholder = "ຖາມ LAO AI...";
+            }
+        }
+
+        document.getElementById('sheet-imagen-btn').addEventListener('click', () => {
+            closeBottomSheet();
+            setImageGenMode(true);
+        });
+
+        el.closeImageModeBtn.addEventListener('click', () => setImageGenMode(false));
+
+        document.querySelectorAll('.sheet-prompt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                closeBottomSheet();
+                el.userInput.value = btn.getAttribute('data-prefix');
+                el.userInput.focus();
+                updateInputButtons();
+            });
+        });
+
+        function handleImageFile(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const dataUrl = e.target.result;
+                const base64 = dataUrl.split(',')[1];
+                state.attachedImage = {
+                    base64: base64,
+                    mimeType: file.type || 'image/jpeg',
+                    name: file.name || 'ຮູບພາບ.jpg',
+                    dataUrl: dataUrl
+                };
+                el.imagePreviewThumb.src = dataUrl;
+                el.imagePreviewName.textContent = state.attachedImage.name;
+                el.imagePreviewContainer.classList.remove('hidden');
+                setImageGenMode(false);
+                updateInputButtons();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        el.galleryInput.addEventListener('change', (e) => handleImageFile(e.target.files[0]));
+        el.cameraInput.addEventListener('change', (e) => handleImageFile(e.target.files[0]));
+
+        function clearAttachedImage() {
+            state.attachedImage = null;
+            el.galleryInput.value = '';
+            el.cameraInput.value = '';
+            el.imagePreviewContainer.classList.add('hidden');
+            updateInputButtons();
+        }
+
+        el.removeImageBtn.addEventListener('click', clearAttachedImage);
+
+        // ------------------------------------------
+        // H. MESSAGE RENDERING, CODE BLOCKS & CANVAS
+        // ------------------------------------------
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function copyToClipboard(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast("ສຳເນົາຂໍ້ຄວາມແລ້ວ");
+            } catch (e) {
+                showToast("ບໍ່ສາມາດສຳເນົາໄດ້");
+            }
+            document.body.removeChild(ta);
+        }
+
+        function scrollToBottom() {
+            el.chatScroll.scrollTo({
+                top: el.chatScroll.scrollHeight,
+                behavior: 'smooth'
+            });
+        }
+
+        function switchToChatView() {
+            if (!el.welcomeScreen.classList.contains('hidden')) {
+                el.welcomeScreen.classList.add('hidden');
+                el.messagesList.classList.remove('hidden');
+                el.messagesList.classList.add('flex');
+            }
+        }
+
+        function appendUserBubble(text, imageUrl = null) {
+            switchToChatView();
+            const row = document.createElement('div');
+            row.className = 'flex flex-col items-end gap-2 animate-fade-up';
+
+            let imgHtml = '';
+            if (imageUrl) {
+                imgHtml = `<img src="${imageUrl}" alt="Uploaded" class="max-w-[220px] sm:max-w-[260px] rounded-2xl border border-gemini-border shadow-md object-cover">`;
+            }
+
+            const textHtml = text ? `
+                <div class="max-w-[84%] sm:max-w-[75%] bg-gemini-surface text-gemini-text px-4 py-3 rounded-3xl rounded-br-md text-[15px] sm:text-base leading-relaxed break-words">
+                    ${escapeHtml(text).replace(/\n/g, '<br>')}
+                </div>` : '';
+
+            row.innerHTML = imgHtml + textHtml;
+            el.messagesList.appendChild(row);
+            scrollToBottom();
+        }
+
+        function renderRichMarkdown(text, containerEl) {
+            const parts = text.split(/(```[\s\S]*?```)/g);
+            parts.forEach(part => {
+                if (part.startsWith('```') && part.endsWith('```')) {
+                    const lines = part.slice(3, -3).split('\n');
+                    const lang = lines[0].trim() || 'code';
+                    const codeContent = lines.slice(1).join('\n');
+
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'my-3 rounded-2xl overflow-hidden bg-[#18191b] border border-gemini-border';
+
+                    const isPreviewable = lang.toLowerCase() === 'html' || codeContent.includes('<html') || codeContent.includes('<!DOCTYPE');
+
+                    wrapper.innerHTML = `
+                        <div class="px-3.5 py-2 bg-[#232528] flex items-center justify-between text-xs text-gemini-subtext">
+                            <span class="font-mono uppercase tracking-wider">${escapeHtml(lang)}</span>
+                            <div class="flex items-center gap-2">
+                                ${isPreviewable ? `
+                                <button class="preview-code-btn px-2.5 py-1 rounded-full bg-gemini-blue/20 text-gemini-blue hover:bg-gemini-blue/30 font-medium flex items-center gap-1 transition-colors">
+                                    <i class="fa-solid fa-play text-[10px]"></i>
+                                    <span>ເປີດເບິ່ງຕົວຢ່າງ</span>
+                                </button>` : ''}
+                                <button class="copy-code-btn px-2.5 py-1 rounded-full hover:bg-gemini-surfaceHover text-gemini-text flex items-center gap-1 transition-colors">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>ສຳເນົາ</span>
+                                </button>
+                            </div>
+                        </div>
+                        <pre class="p-3.5 overflow-x-auto text-xs sm:text-sm font-mono custom-scroll"><code class="language-${escapeHtml(lang)}">${escapeHtml(codeContent)}</code></pre>
+                    `;
+
+                    wrapper.querySelector('.copy-code-btn').addEventListener('click', () => copyToClipboard(codeContent));
+                    if (isPreviewable) {
+                        wrapper.querySelector('.preview-code-btn').addEventListener('click', () => openCanvasPreview(codeContent));
+                    }
+
+                    containerEl.appendChild(wrapper);
+                    if (window.hljs) {
+                        wrapper.querySelectorAll('pre code').forEach(block => hljs.highlightElement(block));
+                    }
+                } else if (part.trim()) {
+                    const pDiv = document.createElement('div');
+                    let formatted = escapeHtml(part)
+                        .replace(/^#{1,6}\s+(.*)$/gm, '<div class="font-semibold text-white text-base mt-3 mb-1">$1</div>')
+                        .replace(/`([^`\n]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-gemini-surface text-gemini-blue font-mono text-[0.9em]">$1</code>')
+                        .replace(/^(\d+)\. (.*)$/gm, '<div class="flex gap-2 my-1"><span class="text-gemini-blue">$1.</span><span>$2</span></div>')
+                        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-white">$1</strong>')
+                        .replace(/^\* (.*)$/gm, '<div class="flex gap-2 my-1"><span class="text-gemini-blue">•</span><span>$1</span></div>')
+                        .replace(/^- (.*)$/gm, '<div class="flex gap-2 my-1"><span class="text-gemini-blue">•</span><span>$1</span></div>')
+                        .replace(/<\/div>\n/g, '</div>')
+                        .replace(/\n/g, '<br>');
+                    pDiv.innerHTML = formatted;
+                    containerEl.appendChild(pDiv);
+                }
+            });
+        }
+
+        function appendGeminiResponse(rawText, generatedImgUrl = null) {
+            switchToChatView();
+            const row = document.createElement('div');
+            row.className = 'flex items-start gap-3 animate-fade-up response-turn';
+
+            row.innerHTML = `
+                <div class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24">
+                        <path class="gemini-sparkle-fill" d="M12 2C12.3 7.5 16.5 11.7 22 12C16.5 12.3 12.3 16.5 12 22C11.7 16.5 7.5 12.3 2 12C7.5 11.7 11.7 7.5 12 2Z"/>
+                    </svg>
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col gap-2">
+                    <div class="response-body text-gemini-text text-[15px] sm:text-base leading-relaxed break-words"></div>
+                    <div class="generated-img-slot"></div>
+                    
+                    <div class="flex flex-wrap items-center gap-1 pt-1 relative">
+                        <button class="tts-btn p-2 rounded-full hover:bg-gemini-surface text-gemini-subtext hover:text-gemini-text transition-colors flex items-center gap-1.5 text-xs" title="ຟັງສຽງ">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                        <button class="copy-btn p-2 rounded-full hover:bg-gemini-surface text-gemini-subtext hover:text-gemini-text transition-colors flex items-center gap-1.5 text-xs" title="ສຳເນົາ">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                        <button class="regen-btn p-2 rounded-full hover:bg-gemini-surface text-gemini-subtext hover:text-gemini-text transition-colors flex items-center gap-1.5 text-xs" title="ສ້າງຄຳຕອບໃໝ່">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                        <button class="like-btn p-2 rounded-full hover:bg-gemini-surface text-gemini-subtext hover:text-gemini-blue transition-colors text-xs" title="ຖືກໃຈ">
+                            <i class="fa-regular fa-thumbs-up"></i>
+                        </button>
+                        <button class="dislike-btn p-2 rounded-full hover:bg-gemini-surface text-gemini-subtext hover:text-red-400 transition-colors text-xs" title="ບໍ່ຖືກໃຈ">
+                            <i class="fa-regular fa-thumbs-down"></i>
+                        </button>
+                        <div class="relative">
+                            <button class="modify-btn p-2 rounded-full hover:bg-gemini-surface text-gemini-subtext hover:text-gemini-text transition-colors text-xs flex items-center gap-1" title="ປັບແຕ່ງຄຳຕອບ">
+                                <i class="fa-solid fa-sliders"></i>
+                            </button>
+                            <div class="modify-menu hidden absolute bottom-10 left-0 bg-gemini-surface border border-gemini-border rounded-2xl p-1 shadow-xl z-20 min-w-[160px]">
+                                <button data-mod="ຊ່ວຍສະຫຼຸບຄຳຕອບຂ້າງເທິງໃຫ້ສັ້ນລົງ ແລະ ກະທັດຮັດກວ່າເກົ່າ" class="mod-opt w-full text-left px-3 py-2 rounded-xl hover:bg-gemini-surfaceHover text-xs text-gemini-text">ສັ້ນລົງ (Shorter)</button>
+                                <button data-mod="ຊ່ວຍອະທິບາຍຄຳຕອບຂ້າງເທິງໃຫ້ລະອຽດ ແລະ ຍາວຂຶ້ນ" class="mod-opt w-full text-left px-3 py-2 rounded-xl hover:bg-gemini-surfaceHover text-xs text-gemini-text">ຍາວຂຶ້ນ (Longer)</button>
+                                <button data-mod="ຊ່ວຍປັບພາສາຂອງຄຳຕອບຂ້າງເທິງໃຫ້ເປັນທາງການ ແລະ ສຸພາບຂຶ້ນ" class="mod-opt w-full text-left px-3 py-2 rounded-xl hover:bg-gemini-surfaceHover text-xs text-gemini-text">ເປັນທາງການຂຶ້ນ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const bodyEl = row.querySelector('.response-body');
+            if (rawText) renderRichMarkdown(rawText, bodyEl);
+
+            if (generatedImgUrl) {
+                const imgSlot = row.querySelector('.generated-img-slot');
+                imgSlot.innerHTML = `
+                    <div class="relative group inline-block mt-1 rounded-2xl overflow-hidden border border-gemini-border max-w-full sm:max-w-md shadow-lg">
+                        <img src="${generatedImgUrl}" alt="AI Generated" class="w-full h-auto block">
+                        <a href="${generatedImgUrl}" download="lao_ai_image_${Date.now()}.png" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-black/75 hover:bg-black text-white text-xs font-medium flex items-center gap-1.5 backdrop-blur-xs transition-colors">
+                            <i class="fa-solid fa-download"></i>
+                            <span>ດາວໂຫຼດຮູບ</span>
+                        </a>
+                    </div>
+                `;
+            }
+
+            row.querySelector('.copy-btn').addEventListener('click', () => copyToClipboard(rawText));
+            const ttsBtn = row.querySelector('.tts-btn');
+            ttsBtn.addEventListener('click', () => speakLaoText(rawText, ttsBtn));
+
+            row.querySelector('.like-btn').addEventListener('click', function() {
+                this.classList.toggle('text-gemini-blue');
+                showToast("ຂອບໃຈສຳລັບຄຳຕິຊົມ!");
+            });
+
+            row.querySelector('.dislike-btn').addEventListener('click', function() {
+                this.classList.toggle('text-red-400');
+                showToast("ບັນທຶກຄຳຕິຊົມແລ້ວ");
+            });
+
+            row.querySelector('.regen-btn').addEventListener('click', () => {
+                if (state.isGenerating) return;
+                const lastUser = [...state.chatHistory].reverse().find(t => t.role === 'user');
+                if (lastUser) {
+                    const txt = lastUser.parts?.find(p => p.text)?.text || '';
+                    if (txt) {
+                        appendUserBubble("ສ້າງຄຳຕອບໃໝ່: " + txt);
+                        processUserRequest(txt, null, false);
+                    }
+                }
+            });
+
+            const modBtn = row.querySelector('.modify-btn');
+            const modMenu = row.querySelector('.modify-menu');
+            modBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                modMenu.classList.toggle('hidden');
+            });
+            row.querySelectorAll('.mod-opt').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    modMenu.classList.add('hidden');
+                    const instruction = opt.getAttribute('data-mod');
+                    appendUserBubble(instruction);
+                    processUserRequest(instruction, null, false);
+                });
+            });
+
+            el.messagesList.appendChild(row);
+            scrollToBottom();
+        }
+
+        function showThinkingIndicator(label = "ກຳລັງຄິດ...") {
+            switchToChatView();
+            const row = document.createElement('div');
+            row.id = 'thinking-row';
+            row.className = 'flex items-center gap-3 animate-fade-up';
+            row.innerHTML = `
+                <div class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 sparkle-thinking" viewBox="0 0 24 24">
+                        <path class="gemini-sparkle-fill" d="M12 2C12.3 7.5 16.5 11.7 22 12C16.5 12.3 12.3 16.5 12 22C11.7 16.5 7.5 12.3 2 12C7.5 11.7 11.7 7.5 12 2Z"/>
+                    </svg>
+                </div>
+                <span class="text-sm text-gemini-subtext">${label}</span>
+            `;
+            el.messagesList.appendChild(row);
+            scrollToBottom();
+        }
+
+        function removeThinkingIndicator() {
+            const node = document.getElementById('thinking-row');
+            if (node) node.remove();
+        }
+
+        function openCanvasPreview(htmlCode) {
+            state.currentCanvasCode = htmlCode;
+            el.canvasIframe.srcdoc = htmlCode;
+            el.canvasModal.classList.remove('hidden');
+            el.canvasModal.classList.add('flex');
+        }
+
+        document.getElementById('canvas-close-btn').addEventListener('click', () => {
+            el.canvasModal.classList.add('hidden');
+            el.canvasModal.classList.remove('flex');
+            el.canvasIframe.srcdoc = '';
+        });
+
+        document.getElementById('canvas-copy-btn').addEventListener('click', () => {
+            copyToClipboard(state.currentCanvasCode);
+        });
+
+        // ------------------------------------------
+        // I. GEMINI API CALLS (TEXT, VISION, IMAGEN)
+        // ------------------------------------------
+        async function fetchWithBackoff(url, options, retries = 3) {
+            let delay = 1000;
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const res = await fetch(url, options);
+                    if (res.ok) return await res.json();
+                    if (res.status === 429 || res.status >= 500) {
+                        await new Promise(r => setTimeout(r, delay));
+                        delay *= 2;
+                        continue;
+                    }
+                    let detail = '';
+                    try { detail = (await res.json())?.error?.message || ''; } catch (e2) {}
+                    const fatal = new Error(`HTTP ${res.status} ${detail}`.trim());
+                    fatal.fatal = true;
+                    throw fatal;
+                } catch (err) {
+                    if (err.fatal || i === retries - 1) throw err;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        function isImageGenerationIntent(text) {
+            if (state.imageGenMode) return true;
+            const lower = text.toLowerCase();
+            return /^(ສ້າງຮູບ|ແຕ້ມຮູບ|ສ້າງພາບ|สร้างรูป|วาดรูป|generate image|draw )/i.test(lower);
+        }
+
+        async function processUserRequest(text, attachedImg, forceImageMode = false) {
+            if (!apiKey && attachedImg) {
+                appendGeminiResponse("ການວິເຄາະຮູບພາບຕ້ອງໃຊ້ Gemini API Key ເຈົ້າ. ກະລຸນາໃສ່ key ໃນ 'ການຕັ້ງຄ່າ' ຫຼື ສົ່ງເປັນຂໍ້ຄວາມແທນ.");
+                return;
+            }
+            // Check Guest Quota
+            if (!state.currentUser) {
+                if (state.guestMessagesUsed >= GUEST_DAILY_LIMIT) {
+                    showToast("ຄົບກຳນົດໂໝດບຸກຄົນທົ່ວໄປແລ້ວ ກະລຸນາສະໝັກສະມາຊິກຟຣີ!");
+                    openAuthModal('register');
+                    return;
+                }
+                state.guestMessagesUsed++;
+                syncAccountUI();
+            }
+
+            state.isGenerating = true;
+            const wantImage = forceImageMode || isImageGenerationIntent(text);
+
+            const userParts = [];
+            if (text) userParts.push({ text: text });
+            if (attachedImg) {
+                userParts.push({
+                    inlineData: {
+                        mimeType: attachedImg.mimeType,
+                        data: attachedImg.base64
+                    }
+                });
+            }
+
+            state.chatHistory.push({ role: 'user', parts: userParts });
+
+            if (wantImage && !attachedImg) {
+                await generateAiImage(text);
+            } else {
+                await generateAiTextResponse();
+            }
+
+            state.isGenerating = false;
+            saveCurrentChatSession();
+        }
+
+        async function generateAiImage(promptText) {
+            showThinkingIndicator("ກຳລັງສ້າງຮູບພາບ AI...");
+            const cleanPrompt = promptText.replace(/^(ສ້າງຮູບພາບ:|ສ້າງຮູບ|ແຕ້ມຮູບ|สร้างรูป)/i, '').trim() || promptText;
+            if (!apiKey) {
+                const freeUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(cleanPrompt)}?width=768&height=768&nologo=true&seed=${Date.now() % 100000}`;
+                await new Promise(resolve => {
+                    const probe = new Image();
+                    probe.onload = () => {
+                        removeThinkingIndicator();
+                        const caption = `ນີ້ແມ່ນຮູບພາບ "${cleanPrompt}" ທີ່ສ້າງສຳເລັດແລ້ວເຈົ້າ:`;
+                        state.chatHistory.push({ role: 'model', parts: [{ text: caption }], generatedImageUrl: freeUrl });
+                        appendGeminiResponse(caption, freeUrl);
+                        resolve();
+                    };
+                    probe.onerror = () => {
+                        removeThinkingIndicator();
+                        appendGeminiResponse("ສ້າງຮູບພາບບໍ່ສຳເລັດ ອາດເປັນຍ້ອນໂໝດຟຣີຈຳກັດຄວາມຖີ່ ກະລຸນາລອງໃໝ່ພາຍຫຼັງ ຫຼື ໃສ່ Gemini API Key.");
+                        resolve();
+                    };
+                    probe.src = freeUrl;
+                });
+                return;
+            }
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${IMAGE_MODEL}:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{
+                    role: 'user',
+                    parts: [{ text: cleanPrompt }]
+                }],
+                generationConfig: {
+                    responseModalities: ['TEXT', 'IMAGE']
+                }
+            };
+
+            try {
+                const data = await fetchWithBackoff(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                removeThinkingIndicator();
+                const part = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+                if (part) {
+                    const imageUrl = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+                    const caption = `ນີ້ແມ່ນຮູບພາບ "${cleanPrompt}" ທີ່ສ້າງສຳເລັດແລ້ວເຈົ້າ:`;
+                    state.chatHistory.push({
+                        role: 'model',
+                        parts: [{ text: caption }],
+                        generatedImageUrl: imageUrl
+                    });
+                    appendGeminiResponse(caption, imageUrl);
+                } else {
+                    appendGeminiResponse("ຂໍອະໄພ, ບໍ່ສາມາດສ້າງຮູບພາບໄດ້ໃນຂະນະນີ້ ກະລຸນາລອງປ່ຽນຄຳອະທິບາຍໃໝ່ເຈົ້າ.");
+                }
+            } catch (err) {
+                removeThinkingIndicator();
+                appendGeminiResponse("ເກີດຂໍ້ຜິດພາດໃນການສ້າງຮູບພາບ: " + (err && err.message ? err.message : "") );
+            }
+        }
+
+        async function freeTextFetch(systemText) {
+            try {
+                return await freeTextFetchPost(systemText);
+            } catch (e) {
+                if (e.fatal) throw e;
+                // POST ຖືກບລັອກ/CORS: ລອງ GET ແບບງ່າຍ (ບໍ່ມີ preflight)
+                const lastUser = [...state.chatHistory].reverse().find(t => t.role === 'user');
+                const q = ((lastUser?.parts || []).map(p => p.text || '').join(' ')).slice(0, 1500);
+                const url = `https://text.pollinations.ai/${encodeURIComponent(q)}?model=openai&system=${encodeURIComponent(systemText)}`;
+                const res = await fetch(url);
+                if (!res.ok) {
+                    const e2 = new Error(res.status === 402 || res.status === 429 ? 'FREE_LIMIT' : `HTTP ${res.status}`);
+                    e2.fatal = true;
+                    throw e2;
+                }
+                const txt = (await res.text()).trim();
+                return { candidates: [{ content: { parts: [{ text: txt }] } }] };
+            }
+        }
+
+        // ໂໝດຟຣີ (ບໍ່ມີ API key): ໃຊ້ Pollinations ເຊິ່ງບໍ່ຕ້ອງໃຊ້ key ແຕ່ຈຳກັດຄວາມຖີ່ (~1 ຄຳຖາມ / 30 ວິ)
+        async function freeTextFetchPost(systemText) {
+            const msgs = [{ role: 'system', content: systemText }];
+            state.chatHistory.slice(-14).forEach(t => {
+                const txt = (t.parts || []).filter(p => p.text).map(p => p.text).join('\n');
+                if (txt) msgs.push({ role: t.role === 'model' ? 'assistant' : 'user', content: txt });
+            });
+            const res = await fetch('https://text.pollinations.ai/openai', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ model: 'openai', messages: msgs, temperature: 0.6 })
+            });
+            const raw = await res.text();
+            if (!res.ok) {
+                const e = new Error(res.status === 402 || res.status === 429 ? 'FREE_LIMIT' : `HTTP ${res.status}`);
+                e.fatal = true;
+                throw e;
+            }
+            let txt = '';
+            try { txt = JSON.parse(raw)?.choices?.[0]?.message?.content || ''; } catch (e) { txt = raw; }
+            return { candidates: [{ content: { parts: [{ text: txt }] } }] };
+        }
+
+        async function generateAiTextResponse(forLiveMode = false) {
+            if (!forLiveMode) showThinkingIndicator(state.selectedModel === 'pro' ? "LAO AI Pro ກຳລັງວິເຄາະ..." : "ກຳລັງຄິດ...");
+
+            let fullSystem = BASE_SYSTEM_PROMPT;
+            if (state.currentUser) {
+                fullSystem += `\nຊື່ຂອງຜູ້ໃຊ້ທີ່ກຳລັງສົນທະນານຳແມ່ນ: ${state.currentUser.name}`;
+            }
+            if (state.selectedModel === 'pro') {
+                fullSystem += "\nໂໝດ Pro: ໃຫ້ວິເຄາະຢ່າງເລິກຊຶ້ງ ລະອຽດ ຮອບຄອບ ແລະ ຍົກຕົວຢ່າງປະກອບໃຫ້ຊັດເຈນ.";
+            }
+            if (state.customInstructions) {
+                fullSystem += `\nຂໍ້ມູນເພີ່ມເຕີມຈາກຜູ້ໃຊ້: ${state.customInstructions}`;
+            }
+
+            const apiContents = state.chatHistory.slice(-14).map(turn => ({
+                role: turn.role,
+                parts: turn.parts
+            }));
+            while (apiContents.length && apiContents[0].role !== 'user') apiContents.shift();
+
+            const payload = {
+                contents: apiContents,
+                systemInstruction: {
+                    parts: [{ text: fullSystem }]
+                },
+                generationConfig: {
+                    temperature: state.selectedModel === 'pro' ? 0.5 : 0.6,
+                    maxOutputTokens: 8192,
+                    thinkingConfig: { thinkingBudget: state.selectedModel === 'pro' ? 1024 : 0 }
+                }
+            };
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${state.selectedModel === 'pro' ? TEXT_MODEL_PRO : TEXT_MODEL_FLASH}:generateContent?key=${apiKey}`;
+
+            try {
+                const data = apiKey ? await fetchWithBackoff(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }).catch(async (err) => {
+                    if (/API key not valid|API_KEY_INVALID|HTTP 40[13]/i.test((err && err.message) || '')) {
+                        apiKey = '';
+                        try { localStorage.removeItem(API_KEY_STORAGE); } catch (e) {}
+                        const inp = document.getElementById('api-key-input');
+                        if (inp) inp.value = '';
+                        showToast('API Key ບໍ່ຖືກຕ້ອງ ລຶບອອກແລ້ວ ສະຫຼັບໄປໂໝດຟຣີໃຫ້');
+                        return freeTextFetch(fullSystem);
+                    }
+                    throw err;
+                }) : await freeTextFetch(fullSystem);
+
+                if (!forLiveMode) removeThinkingIndicator();
+                const cand = data?.candidates?.[0];
+                const reply = (cand?.content?.parts || []).filter(p => p.text && !p.thought).map(p => p.text).join('').trim();
+
+                if (reply) {
+                    state.chatHistory.push({
+                        role: 'model',
+                        parts: [{ text: reply }]
+                    });
+                    if (!forLiveMode) appendGeminiResponse(reply);
+                    return reply;
+                } else {
+                    const why = data?.promptFeedback?.blockReason || cand?.finishReason || "";
+                    const fallback = "ຂໍອະໄພ, ບໍ່ສາມາດປະມວນຜົນຄຳຕອບໄດ້ໃນຂະນະນີ້ເຈົ້າ." + (why ? " (" + why + ")" : "");
+                    if (!forLiveMode) appendGeminiResponse(fallback);
+                    return fallback;
+                }
+            } catch (err) {
+                if (!forLiveMode) {
+                    removeThinkingIndicator();
+                    const em = (err && err.message) ? err.message : "";
+                    if (em === 'FREE_LIMIT') {
+                        appendGeminiResponse("ໂໝດຟຣີ (ບໍ່ມີ API Key) ຈຳກັດປະມານ 1 ຄຳຖາມ ຕໍ່ 30 ວິນາທີ ເຈົ້າ. ລໍຖ້າສັກຄູ່ແລ້ວກົດ 'ສ້າງຄຳຕອບໃໝ່' ຫຼື ໃສ່ Gemini API Key ໃນການຕັ້ງຄ່າເພື່ອບໍ່ຕ້ອງລໍຖ້າ.");
+                        state.chatHistory.pop();
+                    } else if (/API key not valid|API_KEY_INVALID|HTTP 40[13]/i.test(em)) {
+                        appendGeminiResponse("API Key ບໍ່ຖືກຕ້ອງ ຫຼື ໃຊ້ບໍ່ໄດ້ເຈົ້າ. ກະລຸນາສ້າງ key ໃໝ່ທີ່ aistudio.google.com/apikey ແລ້ວວາງໃນ 'ການຕັ້ງຄ່າ' (ຕ້ອງຂຶ້ນຕົ້ນດ້ວຍ AIza ແລະ ບໍ່ມີຊ່ອງວ່າງ).");
+                        state.chatHistory.pop();
+                        openSettingsModal();
+                    } else {
+                        appendGeminiResponse("ເກີດຂໍ້ຜິດພາດ: " + (em || "ເຊື່ອມຕໍ່ບໍ່ໄດ້") + "\nກະລຸນາກວດສອບ API Key ແລະ ອິນເຕີເນັດຂອງເຈົ້າ.");
+                    }
+                }
+                return "ເກີດຂໍ້ຜິດພາດໃນການເຊື່ອມຕໍ່ ກະລຸນາກວດສອບອິນເຕີເນັດ ຫຼື ລອງໃສ່ Gemini API Key ໃນການຕັ້ງຄ່າ";
+            }
+        }
+
+        // ------------------------------------------
+        // J. VOICE DICTATION & GEMINI LIVE MODE
+        // ------------------------------------------
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition = null;
+        let isDictating = false;
+
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.lang = 'lo-LA';
+            recognition.interimResults = false;
+
+            recognition.onstart = () => {
+                if (state.isLiveActive) {
+                    el.liveStatusText.textContent = "ກຳລັງຟັງສຽງຂອງເຈົ້າ...";
+                    el.liveOrbGlow.className = "absolute inset-0 rounded-full bg-gradient-to-tr from-blue-500 via-purple-500 to-pink-500 opacity-75 live-orb-active";
+                } else {
+                    isDictating = true;
+                    el.micBtn.classList.add('mic-active');
+                    showToast("ກຳລັງຟັງສຽງພາສາລາວ...");
+                }
+            };
+
+            recognition.onresult = async (event) => {
+                const spokenText = event.results[0][0].transcript;
+                if (!spokenText) return;
+
+                if (state.isLiveActive) {
+                    el.liveCaptionText.textContent = `"${spokenText}"`;
+                    el.liveStatusText.textContent = "LAO AI ກຳລັງຄິດ...";
+                    el.liveOrbGlow.className = "absolute inset-0 rounded-full bg-gradient-to-tr from-purple-500 via-pink-500 to-amber-400 opacity-80 sparkle-thinking";
+
+                    appendUserBubble(spokenText);
+                    state.chatHistory.push({ role: 'user', parts: [{ text: spokenText }] });
+                    const reply = await generateAiTextResponse(true);
+                    appendGeminiResponse(reply);
+                    saveCurrentChatSession();
+
+                    if (state.isLiveActive && !state.isLivePaused) {
+                        el.liveStatusText.textContent = "LAO AI ກຳລັງເວົ້າ...";
+                        el.liveCaptionText.textContent = reply;
+                        await speakLaoText(reply, null, () => {
+                            if (state.isLiveActive && !state.isLivePaused) {
+                                try { recognition.start(); } catch (e) {}
+                            }
+                        });
+                    }
+                } else {
+                    el.userInput.value = spokenText;
+                    updateInputButtons();
+                    setTimeout(() => el.chatForm.dispatchEvent(new Event('submit')), 200);
+                }
+            };
+
+            recognition.onerror = () => {
+                if (state.isLiveActive && !state.isLivePaused) {
+                    el.liveStatusText.textContent = "ແຕະ ຫຼື ເວົ້າອີກຄັ້ງ...";
+                    setTimeout(() => {
+                        if (state.isLiveActive && !state.isLivePaused) {
+                            try { recognition.start(); } catch (e) {}
+                        }
+                    }, 1000);
+                } else {
+                    showToast("ບໍ່ໄດ້ຍິນສຽງ ກະລຸນາລອງໃໝ່");
+                }
+            };
+
+            recognition.onend = () => {
+                isDictating = false;
+                el.micBtn.classList.remove('mic-active');
+            };
+        }
+
+        el.micBtn.addEventListener('click', () => {
+            if (!recognition) {
+                showToast("ບຼາວເຊີນີ້ບໍ່ຮອງຮັບໄມໂຄຣໂຟນ");
+                return;
+            }
+            if (isDictating) recognition.stop();
+            else try { recognition.start(); } catch (e) {}
+        });
+
+        el.liveModeBtn.addEventListener('click', () => {
+            if (!recognition) {
+                showToast("ອຸປະກອນນີ້ບໍ່ຮອງຮັບ Gemini Live");
+                return;
+            }
+            state.isLiveActive = true;
+            state.isLivePaused = false;
+            el.livePauseIcon.className = "fa-solid fa-pause";
+            el.liveOverlay.classList.remove('hidden');
+            el.liveOverlay.classList.add('flex');
+            el.liveStatusText.textContent = "ກຳລັງຟັງສຽງຂອງເຈົ້າ...";
+            el.liveCaptionText.textContent = "ເວົ້າພາສາລາວໄດ້ເລີຍ ຂ້ອຍພ້ອມສົນທະນາກັບເຈົ້າແລ້ວ";
+            try { recognition.start(); } catch (e) {}
+        });
+
+        function closeLiveMode() {
+            state.isLiveActive = false;
+            state.isLivePaused = false;
+            if (recognition) try { recognition.stop(); } catch (e) {}
+            if (currentAudio) currentAudio.pause();
+            el.liveOverlay.classList.add('hidden');
+            el.liveOverlay.classList.remove('flex');
+        }
+
+        document.getElementById('live-end-btn').addEventListener('click', closeLiveMode);
+        document.getElementById('live-close-top-btn').addEventListener('click', closeLiveMode);
+
+        el.livePauseBtn.addEventListener('click', () => {
+            state.isLivePaused = !state.isLivePaused;
+            if (state.isLivePaused) {
+                el.livePauseIcon.className = "fa-solid fa-microphone";
+                el.liveStatusText.textContent = "ພັກການສົນທະນາຊົ່ວຄາວ";
+                el.liveOrbGlow.className = "absolute inset-0 rounded-full bg-gemini-border opacity-40";
+                if (recognition) try { recognition.stop(); } catch (e) {}
+                if (currentAudio) currentAudio.pause();
+            } else {
+                el.livePauseIcon.className = "fa-solid fa-pause";
+                el.liveStatusText.textContent = "ກຳລັງຟັງສຽງຂອງເຈົ້າ...";
+                try { recognition.start(); } catch (e) {}
+            }
+        });
+
+        // ------------------------------------------
+        // K. GEMINI TTS (TEXT-TO-SPEECH)
+        // ------------------------------------------
+        function base64ToArrayBuffer(base64) {
+            const bin = window.atob(base64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return bytes.buffer;
+        }
+
+        function pcmToWav(pcm16, sampleRate) {
+            const buffer = new ArrayBuffer(44 + pcm16.length * 2);
+            const view = new DataView(buffer);
+            const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + pcm16.length * 2, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeStr(36, 'data');
+            view.setUint32(40, pcm16.length * 2, true);
+            for (let i = 0, off = 44; i < pcm16.length; i++, off += 2) view.setInt16(off, pcm16[i], true);
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+        async function speakLaoText(text, btn = null, onComplete = null) {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            const cleanText = text.replace(/```[\s\S]*?```/g, ' ມີຕົວຢ່າງໂຄ້ດໃນໜ້າຈໍ ').replace(/\*\*/g, '').replace(/[#•]/g, '').trim();
+            if (!cleanText) { if (onComplete) onComplete(); return; }
+
+            let originalHtml = '';
+            if (btn) {
+                originalHtml = btn.innerHTML;
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-gemini-blue"></i>`;
+                btn.disabled = true;
+            }
+
+            try {
+                const ttsUrl = `https://generativelanguage.googleapis.com/v1beta/models/${TTS_MODEL}:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{ parts: [{ text: `ອ່ານຂໍ້ຄວາມພາສາລາວຕໍ່ໄປນີ້ດ້ວຍນ້ຳສຽງທີ່ຊັດເຈນ ແລະ ເປັນທຳມະຊາດ: ${cleanText.substring(0, 800)}` }] }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: state.selectedVoice }
+                            }
+                        }
+                    },
+                    model: TTS_MODEL
+                };
+
+                const result = await fetchWithBackoff(ttsUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    const rateMatch = mimeType.match(/rate=(\d+)/);
+                    const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+                    const pcm16 = new Int16Array(base64ToArrayBuffer(audioData));
+                    const audioUrl = URL.createObjectURL(pcmToWav(pcm16, sampleRate));
+
+                    currentAudio = new Audio(audioUrl);
+                    if (btn) btn.innerHTML = `<i class="fa-solid fa-volume-high text-gemini-blue"></i>`;
+                    currentAudio.onended = () => {
+                        if (btn) { btn.innerHTML = originalHtml; btn.disabled = false; }
+                        if (onComplete) onComplete();
+                    };
+                    currentAudio.play();
+                    return;
+                }
+                throw new Error("TTS fallback");
+            } catch (e) {
+                if (btn) { btn.innerHTML = originalHtml; btn.disabled = false; }
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const u = new SpeechSynthesisUtterance(cleanText);
+                    u.lang = 'lo-LA';
+                    u.onend = () => { if (onComplete) onComplete(); };
+                    window.speechSynthesis.speak(u);
+                } else if (onComplete) {
+                    onComplete();
+                }
+            }
+        }
+
+        // ------------------------------------------
+        // L. AI SETTINGS & FORM SUBMISSION
+        // ------------------------------------------
+        function openSettingsModal() {
+            closeDrawer();
+            el.customInstructionsInput.value = state.customInstructions;
+            el.voiceSelect.value = state.selectedVoice;
+            document.getElementById('api-key-input').value = apiKey || '';
+            el.settingsModal.classList.remove('hidden');
+            el.settingsModal.classList.add('flex');
+        }
+
+        document.getElementById('open-settings-btn').addEventListener('click', openSettingsModal);
+        document.getElementById('close-settings-btn').addEventListener('click', () => {
+            el.settingsModal.classList.add('hidden');
+            el.settingsModal.classList.remove('flex');
+        });
+
+        document.getElementById('save-settings-btn').addEventListener('click', async () => {
+            state.customInstructions = el.customInstructionsInput.value.trim();
+            state.selectedVoice = el.voiceSelect.value;
+            apiKey = document.getElementById('api-key-input').value.replace(/[\s"'`]/g, '');
+            try { localStorage.setItem(API_KEY_STORAGE, apiKey); } catch (e) {}
+            if (state.currentUser) {
+                await updateUserProfileInFirestore({
+                    customInstructions: state.customInstructions,
+                    selectedVoice: state.selectedVoice
+                });
+            } else {
+                saveGuestWorkspace();
+            }
+            el.settingsModal.classList.add('hidden');
+            el.settingsModal.classList.remove('flex');
+            showToast("ບັນທຶກການຕັ້ງຄ່າແລ້ວ");
+        });
+
+        el.chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (state.isGenerating) return;
+
+            const text = el.userInput.value.trim();
+            const img = state.attachedImage;
+            const forceImg = state.imageGenMode;
+
+            if (!text && !img) return;
+
+            el.userInput.value = '';
+            clearAttachedImage();
+            setImageGenMode(false);
+            updateInputButtons();
+
+            appendUserBubble(text, img ? img.dataUrl : null);
+            processUserRequest(text, img, forceImg);
+        });
+
+        document.querySelectorAll('.quick-chip, .suggestion-card').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (state.isGenerating) return;
+                const promptText = btn.getAttribute('data-prompt') || btn.querySelector('span')?.textContent.trim();
+                const forceImg = btn.getAttribute('data-mode') === 'image';
+                if (!promptText) return;
+
+                appendUserBubble(promptText);
+                processUserRequest(promptText, null, forceImg);
+            });
+        });
+
+        // ------------------------------------------
+        // M. BOOT APP & REAL-TIME FIREBASE AUTH LISTENER
+        // ------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            loadKnownAccounts();
+            updateInputButtons();
+
+            if (auth) {
+                // Handle redirect result if mobile browser used signInWithRedirect
+                getRedirectResult(auth).catch((err) => {
+                    if (err) showToast(mapFirebaseAuthErrorToLao(err));
+                });
+
+                // Real-time Auth State Observer (Strict Rule 3: Auth before Firestore queries)
+                onAuthStateChanged(auth, async (fbUser) => {
+                    if (fbUser && !fbUser.isAnonymous) {
+                        await syncUserProfileWithFirestore(fbUser);
+                        rememberAccountInDevice(state.currentUser);
+                        subscribeToUserChats(fbUser.uid);
+                        syncAccountUI();
+                    } else {
+                        if (unsubscribeChats) {
+                            unsubscribeChats();
+                            unsubscribeChats = null;
+                        }
+                        state.currentUser = null;
+                        loadGuestWorkspace();
+                        syncAccountUI();
+                        renderHistoryList();
+                    }
+                });
+            } else {
+                loadGuestWorkspace();
+                const sess = readJson(LOCAL_SESSION_KEY, null);
+                if (sess && sess.email) {
+                    const u = readJson(LOCAL_USERS_KEY, {})[sess.email.toLowerCase()];
+                    if (u) {
+                        const { pwHash, salt, ...profile } = u;
+                        state.currentUser = profile;
+                        state.customInstructions = profile.customInstructions || '';
+                        state.selectedVoice = profile.selectedVoice || 'Aoede';
+                        loadLocalUserChats(profile.uid);
+                        rememberAccountInDevice(profile);
+                    }
+                }
+                syncAccountUI();
+                renderHistoryList();
+            }
+        });
+    </script>
+</body>
+</html>
