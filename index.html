@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="lo" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ຄອນເທັກຊ໌ລາວ (Contexto Lao) - ເກມທາຍຄຳຈາກບໍລິບົດພາສາລາວ</title>
+    <link rel="icon" type="image/png" href="38382.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Lao & Phetsarath -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700&family=Phetsarath:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Lao"', 'Phetsarath', 'sans-serif'],
+                    },
+                    animation: {
+                        'pop-in': 'popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                        'shake': 'shake 0.4s ease-in-out',
+                        'pulse-highlight': 'pulseHighlight 1.2s ease-in-out',
+                    },
+                    keyframes: {
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95) translateY(-6px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        },
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '20%, 60%': { transform: 'translateX(-6px)' },
+                            '40%, 80%': { transform: 'translateX(6px)' },
+                        },
+                        pulseHighlight: {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(59, 130, 246, 0)' },
+                            '50%': { boxShadow: '0 0 0 6px rgba(59, 130, 246, 0.5)' },
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Lao', 'Phetsarath', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300 flex flex-col">
+
+    <!-- Welcome / Splash Screen Overlay Featuring 38382.png -->
+    <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-5 bg-gradient-to-b from-white via-slate-50 to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 transition-all duration-500">
+        <!-- Subtle Lao Ribbon Accent Top Bar -->
+        <div class="fixed top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#0F264A] via-[#D4AF37] to-[#CE1126]"></div>
+
+        <div class="max-w-md w-full flex flex-col items-center text-center animate-pop-in">
+            <!-- Main App Logo Card ('38382.png') -->
+            <div class="relative w-full max-w-[340px] sm:max-w-[380px] rounded-3xl overflow-hidden bg-white shadow-2xl shadow-[#0F264A]/15 dark:shadow-black/50 border border-slate-200/80 dark:border-slate-800 mb-6 animate-float">
+                <img 
+                    src="38382.png" 
+                    alt="ຄອນເທັກຊ໌ລາວ Contexto Lao" 
+                    class="w-full h-auto object-contain block mx-auto"
+                    onerror="this.style.display='none'; document.getElementById('splash-logo-fallback').classList.remove('hidden');"
+                >
+                <!-- Clean SVG Fallback if local asset is unavailable -->
+                <div id="splash-logo-fallback" class="hidden py-10 px-6 flex flex-col items-center justify-center bg-white">
+                    <svg class="w-28 h-28 mb-3" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="60" r="46" stroke="#0F264A" stroke-width="6"/>
+                        <path d="M60 16L66 44L78 52L74 74H46L42 52L54 44L60 16Z" fill="#0F264A"/>
+                        <path d="M22 72C42 86 78 86 98 62" stroke="#D4AF37" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M35 88C55 96 82 88 96 72" stroke="#CE1126" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="42" cy="62" r="10" fill="#FFFDF5" stroke="#D4AF37" stroke-width="2.5"/>
+                        <circle cx="42" cy="62" r="3" fill="#CE1126"/>
+                    </svg>
+                    <div class="text-2xl font-extrabold tracking-wide text-[#0F264A]">CONTEXTO LAO</div>
+                    <div class="text-xl font-bold text-[#0F264A] mt-0.5">ຄອນເທັກຊ໌ລາວ</div>
+                </div>
+            </div>
+
+            <!-- Tagline & Description in Lao -->
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-sm leading-relaxed mb-7 px-2">
+                ເກມທາຍຄຳສັບພາສາລາວຈາກຄວາມໃກ້ຄຽງທາງບໍລິບົດ ແລະ ຄວາມໝາຍ
+            </p>
+
+            <!-- Action Buttons on Splash Screen -->
+            <div class="w-full max-w-xs flex flex-col gap-3">
+                <button id="btn-enter-game" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#0F264A] via-[#17386B] to-[#0F264A] hover:from-[#163566] hover:to-[#1E4785] text-white font-bold text-base sm:text-lg shadow-xl shadow-[#0F264A]/25 border border-[#D4AF37]/40 transition-all active:scale-95 flex items-center justify-center gap-2.5">
+                    <span>▶️</span>
+                    <span>ເລີ່ມຫຼິ້ນເກມ</span>
+                </button>
+                <button id="btn-splash-help" class="w-full py-3 px-5 rounded-2xl bg-white dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-sm transition active:scale-95 flex items-center justify-center gap-2">
+                    <span>📖</span>
+                    <span>ວິທີຫຼິ້ນ ແລະ ກະຕິກາ</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-between">
+            <!-- Logo & Title (Clickable to view Welcome Screen) -->
+            <button id="btn-logo-home" title="ກັບໄປໜ້າຫຼັກ" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <img 
+                        src="38382.png" 
+                        alt="ໂລໂກ້ ຄອນເທັກຊ໌ລາວ" 
+                        class="w-full h-full object-cover scale-125"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    >
+                    <span class="hidden font-bold text-lg text-[#0F264A]">ຄ</span>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg sm:text-xl tracking-tight leading-none text-[#0F264A] dark:text-slate-100">
+                        ຄອນເທັກຊ໌ລາວ
+                    </h1>
+                    <p class="text-[11px] text-[#CE1126] dark:text-[#D4AF37] font-bold tracking-wider mt-0.5">CONTEXTO LAO</p>
+                </div>
+            </button>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- How to Play -->
+                <button id="btn-help" title="ວິທີຫຼິ້ນ" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition active:scale-95">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </button>
+
+                <!-- Menu Dropdown Trigger -->
+                <div class="relative">
+                    <button id="btn-menu" title="ຕົວເລືອກເກມ" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition active:scale-95">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path></svg>
+                    </button>
+
+                    <!-- Dropdown Menu -->
+                    <div id="dropdown-menu" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-slate-800 shadow-xl border border-slate-200 dark:border-slate-700 py-1.5 z-50 animate-pop-in">
+                        <button id="menu-hint" class="w-full px-4 py-2.5 text-left text-sm flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition">
+                            <span class="text-amber-500">💡</span>
+                            <span>ຂໍຄຳໃບ້ (Hint)</span>
+                        </button>
+                        <button id="menu-giveup" class="w-full px-4 py-2.5 text-left text-sm flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition text-rose-600 dark:text-rose-400">
+                            <span>🏳️</span>
+                            <span>ຍອມແພ້ / ເບິ່ງສະເຫຼີຍ</span>
+                        </button>
+                        <div class="my-1 border-t border-slate-100 dark:border-slate-700"></div>
+                        <button id="menu-newgame" class="w-full px-4 py-2.5 text-left text-sm flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition text-emerald-600 dark:text-emerald-400 font-medium">
+                            <span>🔄</span>
+                            <span>ເກມໃໝ່ / ປ່ຽນຄຳສັບ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button id="btn-theme" title="ສະຫຼັບໂໝດສີ" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition active:scale-95">
+                    <!-- Sun icon (shown in dark mode) -->
+                    <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <!-- Moon icon (shown in light mode) -->
+                    <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="flex-1 max-w-xl w-full mx-auto px-4 pt-5 pb-12 flex flex-col">
+        
+        <!-- Game Info & Stats Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center gap-3">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+                    ເກມທີ #<span id="game-number">1</span>
+                </span>
+                <div class="text-sm text-slate-600 dark:text-slate-300">
+                    ທາຍແລ້ວ: <strong id="guess-count" class="text-slate-900 dark:text-white font-bold">0</strong> ຄັ້ງ
+                </div>
+                <div id="hint-badge" class="hidden text-sm text-amber-600 dark:text-amber-400">
+                    ຄຳໃບ້: <strong id="hint-count" class="font-bold">0</strong>
+                </div>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="flex items-center gap-1.5">
+                <button id="btn-quick-hint" class="px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-semibold transition flex items-center gap-1 active:scale-95">
+                    <span>💡</span> ຂໍຄຳໃບ້
+                </button>
+                <button id="btn-quick-new" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold transition flex items-center gap-1 active:scale-95">
+                    <span>🔄</span> ເກມໃໝ່
+                </button>
+            </div>
+        </div>
+
+        <!-- Win / Give Up Banner (Hidden by default) -->
+        <div id="endgame-banner" class="hidden mb-5 p-5 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-teal-500/10 to-cyan-500/15 border border-emerald-500/30 shadow-lg animate-pop-in">
+            <div class="text-center">
+                <div id="endgame-emoji" class="text-4xl mb-2">🎉</div>
+                <h2 id="endgame-title" class="text-xl font-bold text-slate-900 dark:text-white mb-1">ຊົມເຊີຍ! ເຈົ້າທາຍຖືກແລ້ວ!</h2>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">
+                    ຄຳລັບຂອງຮອບນີ້ແມ່ນ <span id="secret-word-reveal" class="font-bold text-lg text-emerald-600 dark:text-emerald-400 underline decoration-wavy underline-offset-4"></span>
+                </p>
+                <div id="endgame-stats" class="inline-flex flex-wrap justify-center items-center gap-4 px-4 py-2 rounded-xl bg-white/70 dark:bg-slate-900/70 text-xs sm:text-sm font-medium mb-4">
+                    <!-- Populated via JS -->
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <button id="btn-share" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-md shadow-emerald-600/25 transition flex items-center gap-2 active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+                        ແຊຣ໌ຜົນການຫຼິ້ນ
+                    </button>
+                    <button id="btn-top-words" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-sm transition active:scale-95">
+                        🏆 ເບິ່ງ 15 ຄຳທີ່ໃກ້ຄຽງທີ່ສຸດ
+                    </button>
+                    <button id="btn-play-again" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm shadow-md shadow-teal-600/25 transition active:scale-95">
+                        ▶️ ຫຼິ້ນຄຳຕໍ່ໄປ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Form -->
+        <form id="guess-form" class="relative mb-3">
+            <div class="flex gap-2">
+                <input 
+                    type="text" 
+                    id="guess-input" 
+                    autocomplete="off" 
+                    autocorrect="off" 
+                    spellcheck="false"
+                    placeholder="ພິມຄຳສັບພາສາລາວທີ່ຕ້ອງການທາຍ..." 
+                    class="flex-1 px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 dark:focus:border-emerald-400 focus:outline-none text-base sm:text-lg font-medium placeholder-slate-400 dark:placeholder-slate-500 shadow-sm transition"
+                >
+                <button 
+                    type="submit" 
+                    id="btn-submit"
+                    class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-semibold text-base shadow-md shadow-emerald-600/20 transition active:scale-95 shrink-0"
+                >
+                    ທາຍຄຳ
+                </button>
+            </div>
+        </form>
+
+        <!-- Toast / Feedback Message Area -->
+        <div id="feedback-msg" class="min-h-[28px] mb-3 flex items-center justify-center text-sm font-medium text-center transition-all"></div>
+
+        <!-- Latest Guess Highlight Box -->
+        <div id="latest-guess-container" class="hidden mb-5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1.5 px-1">
+                ຄຳຫຼ້າສຸດທີ່ທາຍ
+            </div>
+            <div id="latest-guess-card"></div>
+        </div>
+
+        <!-- Empty State / Instructions -->
+        <div id="empty-state" class="my-auto py-10 px-5 text-center bg-white/60 dark:bg-slate-900/60 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800">
+            <div class="text-4xl mb-3">🧠✨</div>
+            <h3 class="font-bold text-base sm:text-lg text-slate-800 dark:text-slate-200 mb-2">ຕາມຫາ "ຄຳລັບ" ຈາກຄວາມໃກ້ຄຽງຂອງບໍລິບົດ</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed mb-5">
+                ພິມຄຳນາມ ຄຳກິລິຍາ ຫຼື ຄຳສັບພາສາລາວທົ່ວໄປ ລະບົບຈະຈັດອັນດັບຄວາມໃກ້ຄຽງທາງຄວາມໝາຍ ແລະ ໝວດໝູ່ ຍິ່ງຕົວເລກເຂົ້າໃກ້ <strong class="text-emerald-500">1</strong> ຍິ່ງໃກ້ຄຳຕອບ!
+            </p>
+            <div class="flex flex-wrap justify-center gap-2 text-xs">
+                <span class="px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-medium">🟢 1 - 300 ໃກ້ຫຼາຍ</span>
+                <span class="px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 font-medium">🟡 301 - 1500 ປານກາງ</span>
+                <span class="px-3 py-1.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 font-medium">🔴 1501+ ຍັງຫ່າງໄກ</span>
+            </div>
+        </div>
+
+        <!-- Sorted Guess History List -->
+        <div id="guess-list-container" class="hidden flex-col gap-2">
+            <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1 px-1">
+                <span>ອັນດັບຄວາມໃກ້ຄຽງ (ລຽງຈາກໃກ້ທີ່ສຸດ)</span>
+                <span>ອັນດັບ</span>
+            </div>
+            <div id="guess-list" class="flex flex-col gap-2">
+                <!-- Guess items rendered here -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- How to Play Modal -->
+    <div id="modal-help" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop-in relative">
+            <button id="close-help" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h3 class="text-xl font-bold mb-3 flex items-center gap-2">
+                <span>📖</span> ວິທີຫຼິ້ນ ຄອນເທັກຊ໌ລາວ
+            </h3>
+            <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p>
+                    ພາລະກິດຂອງເຈົ້າຄືການທາຍ <strong>"ຄຳລັບພາສາລາວ"</strong> ໂດຍສາມາດທາຍຄຳໄດ້ບໍ່ຈຳກັດຈຳນວນຄັ້ງ.
+                </p>
+                <p>
+                    ຫຼັງຈາກພິມຄຳສັບແຕ່ລະຄຳ ລະບົບວິເຄາະບໍລິບົດຈະບອກວ່າຄຳຂອງເຈົ້າຢູ່ <strong>"ອັນດັບທີເທົ່າໃດ"</strong> ເມື່ອທຽບກັບຄຳລັບ (ຍິ່ງຕົວເລກໜ້ອຍ ຍິ່ງມີຄວາມໝາຍ ຫຼື ບໍລິບົດໃກ້ຄຽງກັນຫຼາຍ).
+                </p>
+                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-emerald-600 dark:text-emerald-400">ອັນດັບ 1</span>
+                        <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 font-bold">ຄຳຕອບທີ່ຖືກຕ້ອງ! 🎉</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-emerald-600 dark:text-emerald-400">ອັນດັບ 2 - 300</span>
+                        <span class="text-xs">🟢 ໃກ້ຄຽງຫຼາຍ (ຢູ່ໃນກຸ່ມດຽວກັນ)</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-amber-600 dark:text-amber-400">ອັນດັບ 301 - 1500</span>
+                        <span class="text-xs">🟡 ປານກາງ (ເລີ່ມມາຖືກທາງແລ້ວ)</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="font-semibold text-rose-600 dark:text-rose-400">ອັນດັບ 1501 ຂຶ້ນໄປ</span>
+                        <span class="text-xs">🔴 ຍັງຫ່າງໄກຈາກບໍລິບົດຄຳລັບ</span>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                    * ຖ້າຄິດບໍ່ອອກ ສາມາດກົດປຸ່ມ <strong>"💡 ຂໍຄຳໃບ້"</strong> ເພື່ອເປີດເຜີຍຄຳສັບທີ່ໃກ້ຄຽງກວ່າຄຳທີ່ດີທີ່ສຸດຂອງເຈົ້າໃນຂະນະນັ້ນໄດ້ສະເໝີ.
+                </p>
+            </div>
+            <button id="btn-start-playing" class="mt-5 w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition">
+                ເຂົ້າໃຈແລ້ວ ເລີ່ມຫຼິ້ນເລີຍ!
+            </button>
+        </div>
+    </div>
+
+    <!-- Top Closest Words Modal -->
+    <div id="modal-top-words" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop-in relative max-h-[85vh] flex flex-col">
+            <button id="close-top-words" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h3 class="text-lg font-bold mb-1 flex items-center gap-2">
+                <span>🏆</span> 15 ຄຳທີ່ໃກ້ຄຽງຄຳລັບທີ່ສຸດ
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                ຄຳສັບທີ່ມີບໍລິບົດ ແລະ ຄວາມໝາຍໃກ້ຄຽງກັບ "<strong id="modal-secret-word" class="text-emerald-500"></strong>"
+            </p>
+            <div id="top-words-list" class="overflow-y-auto space-y-2 pr-1 flex-1">
+                <!-- Top 15 populated via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Give Up Modal -->
+    <div id="modal-confirm-giveup" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-pop-in text-center">
+            <div class="text-3xl mb-2">🏳️</div>
+            <h3 class="text-lg font-bold mb-2">ຕ້ອງການຍອມແພ້ແທ້ບໍ່?</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">
+                ລະບົບຈະສະເຫຼີຍຄຳລັບຂອງຮອບນີ້ ແລະ ສະແດງຄຳສັບທີ່ໃກ້ຄຽງທີ່ສຸດ
+            </p>
+            <div class="flex gap-2.5">
+                <button id="cancel-giveup" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold text-sm transition">
+                    ຫຼິ້ນຕໍ່
+                </button>
+                <button id="confirm-giveup" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm transition">
+                    ຍອມແພ້ ແລະ ເບິ່ງສະເຫຼີຍ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. LAO SEMANTIC DICTIONARY & CONTEXTUAL ENGINE (ພາສາລາວ 100%)
+         * ============================================================================
+         * ຊຸດຂໍ້ມູນຄຳສັບພາສາລາວແບ່ງຕາມໝວດໝູ່ ແລະ ກຸ່ມຄວາມສຳພັນທາງບໍລິບົດ (Semantic Clusters)
+         */
+        const SEMANTIC_PUZZLES = [
+            {
+                secret: "ເຂົ້າໜຽວ",
+                category: "ອາຫານ",
+                closeWords: [
+                    "ເຂົ້າ", "ຕິບເຂົ້າ", "ຫວດ", "ໜຶ້ງເຂົ້າ", "ເຂົ້າຈ້າວ", "ເຂົ້າປຸ້ນ", "ເຂົ້າປຽກ", "ເຂົ້າຫຼາມ", "ເຂົ້າຕົ້ມ",
+                    "ລາບ", "ຕຳໝາກຫຸ່ງ", "ປີ້ງໄກ່", "ແຈ່ວ", "ແຈ່ວບອງ", "ປາແດກ", "ອາຫານລາວ", "ອາຫານ", "ກັບເຂົ້າ",
+                    "ກິນເຂົ້າ", "ປັ້ນເຂົ້າ", "ເຂົ້າສານ", "ເຂົ້າເປືອກ", "ນາ", "ທົ່ງນາ", "ຊາວນາ", "ເກັບກ່ຽວ", "ເຂົ້າໃໝ່",
+                    "ຊີ້ນດາດ", "ຊີ້ນແຫ້ງ", "ສົ້ມໝູ", "ໄສ້ອົ່ວ", "ໝົກປາ", "ແກງໜໍ່ໄມ້", "ເອາະຫຼາມ", "ຊຸບໜໍ່ໄມ້",
+                    "ເຂົ້າໜຽວໝາກມ່ວງ", "ເຂົ້າຈີ່", "ເຂົ້າພັດ", "ເຂົ້າຊອຍ", "ເຝີ", "ໝີ່", "ຂອງກິນ", "ແຊບ", "ອີ່ມ", "ຫິວ",
+                    "ເຮືອນຄົວ", "ໝໍ້ໜຶ້ງ", "ຖ້ວຍ", "ຈານ", "ບ່ວງ", "ຕະກຽບ", "ຄາບເຂົ້າ", "ຕອນເຊົ້າ", "ຕອນສວາຍ", "ຕອນແລງ"
+                ],
+                relatedCategories: ["ອາຫານ", "ເຄື່ອງດື່ມ", "ໝາກໄມ້", "ເຄື່ອງໃຊ້"]
+            },
+            {
+                secret: "ຕຳໝາກຫຸ່ງ",
+                category: "ອາຫານ",
+                closeWords: [
+                    "ໝາກຫຸ່ງ", "ຄົກ", "ສາກ", "ຕຳ", "ໝາກເຜັດ", "ປາແດກ", "ນ້ຳປາ", "ໝາກນາວ", "ໝາກເລັ່ນ", "ກະທຽມ",
+                    "ແປ້ງນົວ", "ນ້ຳຕານ", "ປູດອງ", "ຕຳແຕງ", "ຕຳໝາກຖົ່ວ", "ຕຳເຂົ້າປຸ້ນ", "ຕຳຊົ້ວ", "ຕຳໝາກມ່ວງ",
+                    "ເຂົ້າໜຽວ", "ປີ້ງໄກ່", "ລາບ", "ກ້ອຍ", "ແຈ່ວ", "ເຂົ້າປຸ້ນ", "ແຄັບໝູ", "ຜັກກາດ", "ຜັກບົ້ງ",
+                    "ອາຫານລາວ", "ອາຫານ", "ເຜັດ", "ສົ້ມ", "ນົວ", "ແຊບ", "ຮ້ານອາຫານ", "ຮ້ານຕຳໝາກຫຸ່ງ", "ຕະຫຼາດ",
+                    "ເຝີ", "ເຂົ້າປຽກ", "ປີ້ງປາ", "ໝົກ", "ແກງ", "ຊຸບ", "ຂອງກິນ", "ກິນ", "ຈານ", "ຖ້ວຍ"
+                ],
+                relatedCategories: ["ອາຫານ", "ໝາກໄມ້", "ເຄື່ອງດື່ມ"]
+            },
+            {
+                secret: "ແມ່ນ້ຳຂອງ",
+                category: "ທຳມະຊາດ",
+                closeWords: [
+                    "ແມ່ນ້ຳ", "ນ້ຳຂອງ", "ນ້ຳ", "ສາຍນ້ຳ", "ແຄມຂອງ", "ຝັ່ງຂອງ", "ດອນ", "ເກາະ", "ຫາດຊາຍ",
+                    "ເຮືອ", "ເຮືອຈັກ", "ເຮືອຊ່ວງ", "ຊ່ວງເຮືອ", "ຂົວ", "ຂົວມິດຕະພາບ", "ທ່າເຮືອ", "ປະມົງ", "ຫາປາ",
+                    "ປາ", "ປາບຶກ", "ປາຄັງ", "ປາເຄິງ", "ປາແດກ", "ແຫ", "ມອງ", "ເບັດ", "ຊາວປະມົງ",
+                    "ວຽງຈັນ", "ຫຼວງພະບາງ", "ປາກເຊ", "ສະຫວັນນະເຂດ", "ທ່າແຂກ", "ບໍ່ແກ້ວ", "ສີພັນດອນ", "ຄອນພະເພັງ",
+                    "ນ້ຳງື່ມ", "ນ້ຳຊອງ", "ນ້ຳຄານ", "ນ້ຳອູ", "ນ້ຳຕົກຕາດ", "ຫ້ວຍ", "ໜອງ", "ບຶງ", "ທະເລ", "ພູເຂົາ",
+                    "ທຳມະຊາດ", "ທິວທັດ", "ຕາເວັນຕົກດິນ", "ທ່ອງທ່ຽວ", "ປະເທດລາວ", "ຊາຍແດນ", "ລະດູຝົນ", "ນ້ຳຖ້ວມ"
+                ],
+                relatedCategories: ["ທຳມະຊາດ", "ສະຖານທີ່", "ສັດ", "ຍານພາຫະນະ"]
+            },
+            {
+                secret: "ຊ້າງ",
+                category: "ສັດ",
+                closeWords: [
+                    "ລູກຊ້າງ", "ຊ້າງເຜືອກ", "ຊ້າງປ່າ", "ຊ້າງບ້ານ", "ງາຊ້າງ", "ງວງ", "ງາ", "ຄວານຊ້າງ", "ບຸນຊ້າງ",
+                    "ໄຊຍະບູລີ", "ລ້ານຊ້າງ", "ອານາຈັກລ້ານຊ້າງ", "ສັດ", "ສັດປ່າ", "ສັດບົກ", "ສັດໃຫຍ່", "ສັດລ້ຽງ",
+                    "ປ່າ", "ປ່າໄມ້", "ພູເຂົາ", "ທຳມະຊາດ", "ອຸທິຍານ", "ສວນສັດ", "ຝູງຊ້າງ", "ໂຂງຊ້າງ",
+                    "ເສືອ", "ສິງ", "ໝີ", "ຄວາຍ", "ງົວ", "ມ້າ", "ກວາງ", "ຟານ", "ລີງ", "ໝູປ່າ", "ແຮດ", "ຢີຣາຟ",
+                    "ກ້ວຍ", "ອ້ອຍ", "ຫຍ້າ", "ໃບໄມ້", "ລຳຫ້ວຍ", "ປະຫວັດສາດ", "ສັນຍາລັກ", "ປະເທດລາວ",
+                    "ໝາ", "ແມວ", "ນົກ", "ປາ", "ໄກ່", "ເປັດ", "ງູ", "ເຕົ່າ", "ແຂ້", "ກົບ"
+                ],
+                relatedCategories: ["ສັດ", "ທຳມະຊາດ", "ສະຖານທີ່"]
+            },
+            {
+                secret: "ກາເຟ",
+                category: "ເຄື່ອງດື່ມ",
+                closeWords: [
+                    "ກາເຟສົດ", "ກາເຟເຢັນ", "ກາເຟຮ້ອນ", "ກາເຟດຳ", "ກາເຟນົມ", "ເມັດກາເຟ", "ຄົ່ວກາເຟ", "ບົດກາເຟ",
+                    "ປາກຊ່ອງ", "ພູພຽງບໍລະເວນ", "ຈຳປາສັກ", "ກາເຟລາວ", "ດາວເຮືອງ", "ຮ້ານກາເຟ", "ຄາເຟ່",
+                    "ເຄື່ອງດື່ມ", "ນ້ຳ", "ຊາ", "ຊາຂຽວ", "ຊາເຢັນ", "ນົມ", "ນົມສົດ", "ໂກໂກ້", "ຊັອກໂກແລັດ",
+                    "ນ້ຳຕານ", "ນ້ຳກ້ອນ", "ຈອກ", "ຈອກກາເຟ", "ຕອນເຊົ້າ", "ງ່ວງນອນ", "ຕື່ນ", "ເຮັດວຽກ",
+                    "ຂົມ", "ຫອມ", "ກິ່ນຫອມ", "ຫວານ", "ເຂົ້າຈີ່", "ເຂົ້າໜົມ", "ເຄັກ", "ອາຫານເຊົ້າ",
+                    "ນ້ຳດື່ມ", "ນ້ຳໝາກໄມ້", "ນ້ຳອັດລົມ", "ນ້ຳປັ່ນ", "ເບຍ", "ເບຍລາວ", "ສວນກາເຟ", "ຊາວສວນ"
+                ],
+                relatedCategories: ["ເຄື່ອງດື່ມ", "ອາຫານ", "ສະຖານທີ່"]
+            },
+            {
+                secret: "ວັດ",
+                category: "ສະຖານທີ່",
+                closeWords: [
+                    "ວັດວາອາຮາມ", "ພະທາດ", "ພະທາດຫຼວງ", "ວັດຊຽງທອງ", "ວັດສີສະເກດ", "ຫໍພະແກ້ວ", "ວັດພູ",
+                    "ພະສົງ", "ຄູບາ", "ສາມະເນນ", "ຈົວ", "ພະພຸດທະຮູບ", "ສິມ", "ກຸຕິ", "ຫໍໄຕ", "ເຈດີ",
+                    "ເຮັດບຸນ", "ຕັກບາດ", "ໃສ່ບາດ", "ໄຫວ້ພະ", "ສູດມົນ", "ຟັງເທດ", "ທຳບຸນ", "ບຸນ", "ສາສະໜາ",
+                    "ພຸດທະສາສະໜາ", "ວັນສິນ", "ວັນພະ", "ເຂົ້າພັນສາ", "ອອກພັນສາ", "ບຸນທາດຫຼວງ", "ປີໃໝ່ລາວ",
+                    "ດອກໄມ້", "ທູບ", "ທຽນ", "ຂັນຫ້າ", "ຜ້າເຫຼືອງ", "ສິນ", "ທຳ", "ຄວາມສະຫງົບ", "ວັດທະນະທຳ",
+                    "ສະຖານທີ່", "ບ້ານ", "ເມືອງ", "ໂຮງຮຽນ", "ຕະຫຼາດ", "ທ່ອງທ່ຽວ", "ປະເທດລາວ", "ວຽງຈັນ", "ຫຼວງພະບາງ"
+                ],
+                relatedCategories: ["ສະຖານທີ່", "ທຳມະຊາດ", "ຄອບຄົວ"]
+            },
+            {
+                secret: "ໂທລະສັບ",
+                category: "ເຕັກໂນໂລຊີ",
+                closeWords: [
+                    "ມືຖື", "ໂທລະສັບມືຖື", "ສະມາດໂຟນ", "ໄອໂຟນ", "ແອນດຣອຍ", "ຊຳຊຸງ", "ໜ້າຈໍ", "ສຳຜັດ",
+                    "ໂທ", "ໂທອອກ", "ຮັບສາຍ", "ເບີໂທ", "ຂໍ້ຄວາມ", "ແຊັດ", "ວອດແອັບ", "ເຟສບຸກ", "ຕິກຕັອກ",
+                    "ອິນເຕີເນັດ", "ໄວຟາຍ", "ສັນຍານ", "ແບັດເຕີຣີ", "ສາຍສາກ", "ພາວເວີແບງ", "ຫູຟັງ", "ກ້ອງຖ່າຍຮູບ",
+                    "ຄອມພິວເຕີ", "ໂນ໊ດບຸກ", "ແທັບເລັດ", "ໄອແພດ", "ໂທລະພາບ", "ທີວີ", "ວິທະຍຸ", "ກ້ອງ",
+                    "ເຕັກໂນໂລຊີ", "ສື່ສານ", "ການສື່ສານ", "ອອນລາຍ", "ແອັບ", "ເກມ", "ຢູທູບ", "ຄົ້ນຫາ",
+                    "ເຄື່ອງໃຊ້", "ກະເປົາ", "ໂມງ", "ໄຟຟ້າ", "ທັນສະໄໝ", "ຂ່າວສານ", "ຮູບພາບ", "ວິດີໂອ"
+                ],
+                relatedCategories: ["ເຕັກໂນໂລຊີ", "ເຄື່ອງໃຊ້", "ອາຊີບ"]
+            },
+            {
+                secret: "ເຝີ",
+                category: "ອາຫານ",
+                closeWords: [
+                    "ເຝີລາວ", "ເຝີງົວ", "ເຝີໄກ່", "ເຝີໝູ", "ເສັ້ນເຝີ", "ນ້ຳຊຸບ", "ຊີ້ນງົວ", "ລູກຊີ້ນ", "ຜັກຫອມ",
+                    "ຖົ່ວງອກ", "ໝາກນາວ", "ໝາກເຜັດ", "ກະປິ", "ຊອດ", "ນ້ຳປາ", "ຕະກຽບ", "ບ່ວງ", "ຖ້ວຍ",
+                    "ເຂົ້າປຽກ", "ເຂົ້າປຽກເສັ້ນ", "ເຂົ້າປຸ້ນ", "ເຂົ້າຊອຍ", "ໝີ່", "ໝີ່ກະທິ", "ບະໝີ່", "ກ້ວຍຕຽວ",
+                    "ອາຫານ", "ອາຫານເຊົ້າ", "ອາຫານລາວ", "ຮ້ານເຝີ", "ຮ້ານອາຫານ", "ເຂົ້າໜຽວ", "ລາບ", "ຕຳໝາກຫຸ່ງ",
+                    "ຮ້ອນ", "ແຊບ", "ຫິວ", "ອີ່ມ", "ກິນ", "ຊົດນ້ຳ", "ຕະຫຼາດ", "ຄາບເຊົ້າ", "ຄາບສວາຍ"
+                ],
+                relatedCategories: ["ອາຫານ", "ເຄື່ອງດື່ມ", "ເຄື່ອງໃຊ້"]
+            },
+            {
+                secret: "ຄອບຄົວ",
+                category: "ຄອບຄົວ",
+                closeWords: [
+                    "ພໍ່", "ແມ່", "ພໍ່ແມ່", "ລູກ", "ອ້າຍ", "ເອື້ອຍ", "ນ້ອງ", "ນ້ອງຊາຍ", "ນ້ອງສາວ",
+                    "ປູ່", "ຍ່າ", "ພໍ່ເຖົ້າ", "ແມ່ເຖົ້າ", "ລຸງ", "ປ້າ", "ນ້າ", "ອາ", "ຫຼານ", "ພີ່ນ້ອງ", "ຍາດຕິພີ່ນ້ອງ",
+                    "ຜົວ", "ເມຍ", "ສາມີ", "ພັນລະຍາ", "ແຕ່ງງານ", "ດອງ", "ເຮືອນ", "ບ້ານ", "ອົບອຸ່ນ", "ຄວາມຮັກ",
+                    "ຮັກ", "ເບິ່ງແຍງ", "ລ້ຽງດູ", "ສັ່ງສອນ", "ເຄົາລົບ", "ກະຕັນຍູ", "ລວມຕົວ", "ປີໃໝ່", "ບຸນ",
+                    "ຄົນ", "ຜູ້ໃຫຍ່", "ເດັກນ້ອຍ", "ຜູ້ເຖົ້າ", "ໝູ່", "ເພື່ອນ", "ສັງຄົມ", "ຊີວິດ", "ຄວາມສຸກ"
+                ],
+                relatedCategories: ["ຄອບຄົວ", "ສະຖານທີ່", "ອາຊີບ"]
+            },
+            {
+                secret: "ລາບ",
+                category: "ອາຫານ",
+                closeWords: [
+                    "ລາບໝູ", "ລາບງົວ", "ລາບໄກ່", "ລາບປາ", "ລາບເປັດ", "ກ້ອຍ", "ກ້ອຍປາ", "ກ້ອຍຊີ້ນ", "ນ້ຳຕົກ",
+                    "ເຂົ້າຄົ່ວ", "ໝາກເຜັດປົ່ນ", "ຫອມບົ່ວ", "ຫອມປ້ອມ", "ຫອມລາບ", "ໝາກນາວ", "ປາແດກ", "ນ້ຳປາ",
+                    "ຜັກກັບ", "ຜັກກາດ", "ໝາກແຂ້ງ", "ໝາກຖົ່ວ", "ເຂົ້າໜຽວ", "ຕຳໝາກຫຸ່ງ", "ແກງ", "ຕົ້ມແຊບ",
+                    "ອາຫານລາວ", "ອາຫານ", "ອາຫານປະຈຳຊາດ", "ງານບຸນ", "ງານດອງ", "ຕ້ອນຮັບແຂກ", "ແຊບ", "ນົວ",
+                    "ຊີ້ນ", "ຟັກຊີ້ນ", "ຂຽງ", "ມີດ", "ຈານ", "ຄາບເຂົ້າ", "ເບຍ", "ເຫຼົ້າຂາວ", "ສະຫຼອງ"
+                ],
+                relatedCategories: ["ອາຫານ", "ເຄື່ອງດື່ມ", "ຄອບຄົວ"]
+            }
+        ];
+
+        // ຄັງຄຳສັບພາສາລາວທົ່ວໄປ (ສຳລັບທຽບຄວາມໃກ້ຄຽງ ແລະ ສຸ່ມຄຳສັບນອກລາຍຊື່ຫຼັກ)
+        const GENERAL_LAO_VOCAB = {
+            "ອາຫານ": ["ເຂົ້າ", "ເຂົ້າໜຽວ", "ເຂົ້າຈ້າວ", "ເຝີ", "ເຂົ້າປຽກ", "ເຂົ້າປຸ້ນ", "ຕຳໝາກຫຸ່ງ", "ລາບ", "ກ້ອຍ", "ປີ້ງໄກ່", "ປີ້ງປາ", "ແຈ່ວ", "ແຈ່ວບອງ", "ປາແດກ", "ຊີ້ນດາດ", "ແກງໜໍ່ໄມ້", "ເອາະຫຼາມ", "ໝົກປາ", "ໄສ້ອົ່ວ", "ສົ້ມໝູ", "ເຂົ້າຫຼາມ", "ເຂົ້າຈີ່", "ເຂົ້າພັດ", "ໄຂ່ຈຽວ", "ໄຂ່ດາວ", "ຜັກ", "ຊີ້ນ", "ປາ", "ອາຫານ", "ຂອງກິນ", "ແຊບ", "ຫິວ", "ອີ່ມ", "ຫວານ", "ເຄັມ", "ເຜັດ", "ສົ້ມ", "ຂົມ"],
+            "ເຄື່ອງດື່ມ": ["ນ້ຳ", "ນ້ຳດື່ມ", "ນ້ຳກ້ອນ", "ກາເຟ", "ຊາ", "ຊາຂຽວ", "ຊາເຢັນ", "ນົມ", "ນົມສົດ", "ໂກໂກ້", "ນ້ຳໝາກໄມ້", "ນ້ຳສົ້ມ", "ນ້ຳໝາກນາວ", "ນ້ຳອັດລົມ", "ນ້ຳປັ່ນ", "ນ້ຳອ້ອຍ", "ນ້ຳໝາກພ້າວ", "ເບຍ", "ເບຍລາວ", "ເຫຼົ້າ", "ເຫຼົ້າຂາວ", "ເຄື່ອງດື່ມ", "ຈອກ", "ຕຸກນ້ຳ", "ຫິວນ້ຳ"],
+            "ໝາກໄມ້": ["ໝາກກ້ວຍ", "ໝາກມ່ວງ", "ໝາກໂມ", "ໝາກນັດ", "ໝາກຖົ່ວລຽນ", "ໝາກມັງຄຸດ", "ໝາກເງາະ", "ໝາກລຳໄຍ", "ໝາກຫຸ່ງ", "ໝາກສີດາ", "ໝາກກ້ຽງ", "ໝາກແອັບເປິ້ນ", "ໝາກອະງຸ່ນ", "ໝາກພ້າວ", "ໝາກຂາມ", "ໝາກມີ້", "ໝາກນາວ", "ໝາກເລັ່ນ", "ໝາກໄມ້", "ສວນໝາກໄມ້"],
+            "ສັດ": ["ໝາ", "ແມວ", "ຊ້າງ", "ມ້າ", "ງົວ", "ຄວາຍ", "ໝູ", "ໄກ່", "ເປັດ", "ນົກ", "ປາ", "ກົບ", "ງູ", "ເຕົ່າ", "ແຂ້", "ເສືອ", "ສິງ", "ໝີ", "ລີງ", "ກວາງ", "ຟານ", "ກະຕ່າຍ", "ໜູ", "ເຈຍ", "ແມງກະເບື້ອ", "ເຜິ້ງ", "ມົດ", "ຍຸງ", "ແມງວັນ", "ປູ", "ກຸ້ງ", "ຫອຍ", "ປາໝຶກ", "ປາວານ", "ປາໂລມາ", "ສັດ", "ສັດປ່າ", "ສັດລ້ຽງ"],
+            "ສະຖານທີ່": ["ເຮືອນ", "ບ້ານ", "ເມືອງ", "ແຂວງ", "ປະເທດລາວ", "ວຽງຈັນ", "ຫຼວງພະບາງ", "ປາກເຊ", "ສະຫວັນນະເຂດ", "ວັງວຽງ", "ໂຮງຮຽນ", "ມະຫາວິທະຍາໄລ", "ໂຮງໝໍ", "ວັດ", "ຕະຫຼາດ", "ຮ້ານຄ້າ", "ຮ້ານອາຫານ", "ຮ້ານກາເຟ", "ສະໜາມບິນ", "ສະຖານີລົດໄຟ", "ທະນາຄານ", "ໂຮງແຮມ", "ສວນສາທາລະນະ", "ສະຖານທີ່", "ທ່ອງທ່ຽວ", "ຕ່າງປະເທດ"],
+            "ທຳມະຊາດ": ["ຕົ້ນໄມ້", "ດອກໄມ້", "ໃບໄມ້", "ຫຍ້າ", "ປ່າໄມ້", "ພູເຂົາ", "ຜາ", "ຖ້ຳ", "ແມ່ນ້ຳ", "ແມ່ນ້ຳຂອງ", "ນ້ຳຕົກຕາດ", "ຫ້ວຍ", "ໜອງ", "ທະເລ", "ທ້ອງຟ້າ", "ກ້ອນເມກ", "ດວງຕາເວັນ", "ດວງຈັນ", "ດວງດາວ", "ຝົນ", "ສາຍຮຸ້ງ", "ລົມ", "ພາຍຸ", "ຟ້າຮ້ອງ", "ຟ້າຜ່າ", "ດິນ", "ຫີນ", "ຊາຍ", "ໄຟ", "ນ້ຳ", "ອາກາດ", "ທຳມະຊາດ"],
+            "ຄອບຄົວ": ["ຄອບຄົວ", "ພໍ່", "ແມ່", "ລູກ", "ອ້າຍ", "ເອື້ອຍ", "ນ້ອງ", "ປູ່", "ຍ່າ", "ພໍ່ເຖົ້າ", "ແມ່ເຖົ້າ", "ລຸງ", "ປ້າ", "ນ້າ", "ອາ", "ຫຼານ", "ພີ່ນ້ອງ", "ຜົວ", "ເມຍ", "ໝູ່", "ເພື່ອນ", "ຄົນ", "ເດັກນ້ອຍ", "ຜູ້ໃຫຍ່", "ຜູ້ເຖົ້າ", "ຄວາມຮັກ", "ແຕ່ງງານ"],
+            "ອາຊີບ": ["ຄູ", "ອາຈານ", "ໝໍ", "ທ່ານໝໍ", "ພະຍາບານ", "ຕຳຫຼວດ", "ທະຫານ", "ວິສະວະກອນ", "ນັກບັນຊີ", "ທະນາຍຄວາມ", "ນັກບິນ", "ພໍ່ຄົວ", "ແມ່ຄົວ", "ນັກສະແດງ", "ນັກຮ້ອງ", "ນັກຂ່າວ", "ແມ່ຄ້າ", "ພໍ່ຄ້າ", "ຊາວນາ", "ຊາວສວນ", "ພະນັກງານ", "ລັດຖະກອນ", "ອາຊີບ", "ເຮັດວຽກ"],
+            "ຍານພາຫະນະ": ["ລົດ", "ລົດໃຫຍ່", "ລົດເກັງ", "ລົດກະບະ", "ລົດຕູ້", "ລົດເມ", "ລົດບັນທຸກ", "ລົດຈັກ", "ລົດຖີບ", "ລົດໄຟ", "ລົດໄຟຄວາມໄວສູງ", "ຍົນ", "ເຮືອບິນ", "ເຮືອ", "ເຮືອຈັກ", "ລົດຕຸກຕຸກ", "ລົດສາມລໍ້", "ເດີນທາງ", "ຖະໜົນ", "ຂົວ"],
+            "ເຕັກໂນໂລຊີ": ["ໂທລະສັບ", "ມືຖື", "ສະມາດໂຟນ", "ຄອມພິວເຕີ", "ໂນ໊ດບຸກ", "ແທັບເລັດ", "ໂທລະພາບ", "ທີວີ", "ວິທະຍຸ", "ກ້ອງຖ່າຍຮູບ", "ຫູຟັງ", "ລຳໂພງ", "ອິນເຕີເນັດ", "ໄວຟາຍ", "ເວັບໄຊ", "ແອັບ", "ໂປຣແກຣມ", "ຫຸ່ນຍົນ", "ເຕັກໂນໂລຊີ", "ອອນລາຍ"],
+            "ເຄື່ອງໃຊ້": ["ໂຕະ", "ຕັ່ງ", "ຕຽງ", "ຕູ້", "ໝອນ", "ຜ້າຫົ່ມ", "ພັດລົມ", "ແອ", "ຕູ້ເຢັນ", "ຈານ", "ຖ້ວຍ", "ບ່ວງ", "ສ້ອມ", "ຕະກຽບ", "ມີດ", "ຂຽງ", "ໝໍ້", "ກະທະ", "ໄມ້ກວາດ", "ສະບູ", "ຢາຖູແຂ້ວ", "ແປງຖູແຂ້ວ", "ເສື້ອ", "ໂສ້ງ", "ສິ້ນ", "ເກີບ", "ໝວກ", "ແວ່ນຕາ", "ໂມງ", "ກະເປົາ", "ຄັນຮົ່ມ", "ກະແຈ", "ປຶ້ມ", "ບິກ", "ສໍດຳ"]
+        };
+
+        /**
+         * ============================================================================
+         * 2. GAME STATE & VARIABLES
+         * ============================================================================
+         */
+        let currentPuzzleIndex = 0;
+        let currentPuzzle = null;
+        let rankMap = new Map();        // word -> rank (1 = secret)
+        let reverseRankMap = new Map(); // rank -> word
+        let guesses = [];               // Array of { word, rank, isHint, timestamp }
+        let latestGuess = null;
+        let hintCount = 0;
+        let gameOver = false;
+        let isWon = false;
+        let gameNumber = 1;
+
+        // DOM Elements
+        const guessForm = document.getElementById('guess-form');
+        const guessInput = document.getElementById('guess-input');
+        const btnSubmit = document.getElementById('btn-submit');
+        const feedbackMsg = document.getElementById('feedback-msg');
+        const latestGuessContainer = document.getElementById('latest-guess-container');
+        const latestGuessCard = document.getElementById('latest-guess-card');
+        const emptyState = document.getElementById('empty-state');
+        const guessListContainer = document.getElementById('guess-list-container');
+        const guessList = document.getElementById('guess-list');
+        const guessCountEl = document.getElementById('guess-count');
+        const hintBadge = document.getElementById('hint-badge');
+        const hintCountEl = document.getElementById('hint-count');
+        const gameNumberEl = document.getElementById('game-number');
+        const endgameBanner = document.getElementById('endgame-banner');
+
+        /**
+         * ============================================================================
+         * 3. SEMANTIC RANKING BUILDER & SIMILARITY CALCULATOR
+         * ============================================================================
+         */
+        function buildPuzzleRanks(puzzle) {
+            rankMap.clear();
+            reverseRankMap.clear();
+
+            // Rank 1: Secret word
+            rankMap.set(puzzle.secret, 1);
+            reverseRankMap.set(1, puzzle.secret);
+
+            let currentRank = 2;
+
+            // 1. Assign ranks 2..N to curated closeWords
+            puzzle.closeWords.forEach((word, idx) => {
+                if (!rankMap.has(word)) {
+                    rankMap.set(word, currentRank);
+                    reverseRankMap.set(currentRank, word);
+                    if (idx < 15) currentRank += 1;
+                    else if (idx < 35) currentRank += Math.floor(Math.random() * 4) + 2;
+                    else currentRank += Math.floor(Math.random() * 12) + 5;
+                }
+            });
+
+            // 2. Assign medium ranks (350 - 1450) to words in the same or related categories
+            let mediumRank = Math.max(currentRank + 20, 350);
+            const allCategories = Object.keys(GENERAL_LAO_VOCAB);
+
+            // Exact matching category
+            if (GENERAL_LAO_VOCAB[puzzle.category]) {
+                GENERAL_LAO_VOCAB[puzzle.category].forEach(word => {
+                    if (!rankMap.has(word)) {
+                        rankMap.set(word, mediumRank);
+                        reverseRankMap.set(mediumRank, word);
+                        mediumRank += Math.floor(Math.random() * 12) + 6;
+                    }
+                });
+            }
+
+            // Related categories
+            (puzzle.relatedCategories || []).forEach(cat => {
+                if (GENERAL_LAO_VOCAB[cat]) {
+                    GENERAL_LAO_VOCAB[cat].forEach(word => {
+                        if (!rankMap.has(word)) {
+                            const r = Math.min(1480, mediumRank + Math.floor(Math.random() * 25));
+                            if (!reverseRankMap.has(r)) {
+                                rankMap.set(word, r);
+                                reverseRankMap.set(r, word);
+                                mediumRank = r + 5;
+                            }
+                        }
+                    });
+                }
+            });
+
+            // 3. Unrelated categories (Ranks 1550 - 4500)
+            let farRank = 1550;
+            allCategories.forEach(cat => {
+                GENERAL_LAO_VOCAB[cat].forEach(word => {
+                    if (!rankMap.has(word)) {
+                        rankMap.set(word, farRank);
+                        reverseRankMap.set(farRank, word);
+                        farRank += Math.floor(Math.random() * 25) + 10;
+                    }
+                });
+            });
+        }
+
+        /**
+         * ຄຳນວນອັນດັບສຳລັບຄຳສັບພາສາລາວທົ່ວໄປທີ່ຜູ້ຫຼິ້ນພິມເຂົ້າມາ
+         */
+        function getWordRank(inputWord) {
+            const word = inputWord.trim();
+            if (rankMap.has(word)) {
+                return rankMap.get(word);
+            }
+
+            const secret = currentPuzzle.secret;
+
+            // Check substring overlap with secret
+            if (word.includes(secret) || secret.includes(word)) {
+                const rank = 15 + Math.abs(word.length - secret.length) * 8;
+                rankMap.set(word, rank);
+                reverseRankMap.set(rank, word);
+                return rank;
+            }
+
+            // Check overlap with top 40 close words
+            let bestRelatedRank = Infinity;
+            for (let i = 0; i < Math.min(40, currentPuzzle.closeWords.length); i++) {
+                const closeW = currentPuzzle.closeWords[i];
+                if (word.includes(closeW) || closeW.includes(word)) {
+                    const baseR = rankMap.get(closeW) || 50;
+                    bestRelatedRank = Math.min(bestRelatedRank, baseR + 25);
+                }
+            }
+
+            if (bestRelatedRank < Infinity) {
+                rankMap.set(word, bestRelatedRank);
+                reverseRankMap.set(bestRelatedRank, word);
+                return bestRelatedRank;
+            }
+
+            // Compute character bigram similarity against secret + top 15 close words
+            const getBigrams = (str) => {
+                const set = new Set();
+                for (let i = 0; i < str.length - 1; i++) {
+                    set.add(str.slice(i, i + 2));
+                }
+                return set;
+            };
+
+            const inputBigrams = getBigrams(word);
+            let maxSim = 0;
+
+            const referenceWords = [secret, ...currentPuzzle.closeWords.slice(0, 15)];
+            referenceWords.forEach((refW, idx) => {
+                const refBigrams = getBigrams(refW);
+                if (inputBigrams.size === 0 || refBigrams.size === 0) return;
+                let intersection = 0;
+                inputBigrams.forEach(bg => {
+                    if (refBigrams.has(bg)) intersection++;
+                });
+                const union = inputBigrams.size + refBigrams.size - intersection;
+                const sim = (intersection / union) * (1 - idx * 0.03);
+                if (sim > maxSim) maxSim = sim;
+            });
+
+            // Deterministic hash for consistent rank per word
+            let hash = 0;
+            for (let i = 0; i < word.length; i++) {
+                hash = ((hash << 5) - hash) + word.charCodeAt(i);
+                hash |= 0;
+            }
+            const positiveHash = Math.abs(hash);
+
+            let calculatedRank;
+            if (maxSim >= 0.35) {
+                calculatedRank = Math.floor(450 + (1 - maxSim) * 900 + (positiveHash % 150));
+            } else if (maxSim >= 0.15) {
+                calculatedRank = Math.floor(1200 + (1 - maxSim) * 1400 + (positiveHash % 300));
+            } else {
+                calculatedRank = 1800 + (positiveHash % 3200);
+            }
+
+            rankMap.set(word, calculatedRank);
+            if (!reverseRankMap.has(calculatedRank)) {
+                reverseRankMap.set(calculatedRank, word);
+            }
+            return calculatedRank;
+        }
+
+        /**
+         * ============================================================================
+         * 4. UI RENDERING & VISUAL BAR CALCULATIONS
+         * ============================================================================
+         */
+        function getRankVisuals(rank) {
+            let percentage = 5;
+            if (rank === 1) {
+                percentage = 100;
+            } else if (rank <= 300) {
+                percentage = 98 - ((rank - 1) / 300) * 40;
+            } else if (rank <= 1500) {
+                percentage = 57 - ((rank - 300) / 1200) * 32;
+            } else {
+                percentage = Math.max(5, 24 - ((rank - 1500) / 3500) * 19);
+            }
+
+            if (rank <= 300) {
+                return {
+                    barColor: 'bg-emerald-500 dark:bg-emerald-500',
+                    bgTint: 'bg-emerald-500/10 dark:bg-emerald-500/15',
+                    borderColor: rank === 1 ? 'border-emerald-500 ring-2 ring-emerald-500/30' : 'border-emerald-500/30',
+                    textColor: 'text-emerald-700 dark:text-emerald-300',
+                    emoji: '🟢',
+                    percentage: percentage.toFixed(1)
+                };
+            } else if (rank <= 1500) {
+                return {
+                    barColor: 'bg-amber-500 dark:bg-amber-500',
+                    bgTint: 'bg-amber-500/10 dark:bg-amber-500/15',
+                    borderColor: 'border-amber-500/30',
+                    textColor: 'text-amber-700 dark:text-amber-300',
+                    emoji: '🟡',
+                    percentage: percentage.toFixed(1)
+                };
+            } else {
+                return {
+                    barColor: 'bg-rose-500 dark:bg-rose-500',
+                    bgTint: 'bg-rose-500/10 dark:bg-rose-500/15',
+                    borderColor: 'border-rose-500/30',
+                    textColor: 'text-rose-700 dark:text-rose-300',
+                    emoji: '🔴',
+                    percentage: percentage.toFixed(1)
+                };
+            }
+        }
+
+        function createGuessRowHTML(guessObj, isLatest = false) {
+            const vis = getRankVisuals(guessObj.rank);
+            const hintTag = guessObj.isHint 
+                ? `<span class="ml-2 px-1.5 py-0.5 text-[10px] font-semibold rounded bg-amber-500/20 text-amber-600 dark:text-amber-300">ຄຳໃບ້</span>` 
+                : '';
+            const crownTag = guessObj.rank === 1 
+                ? `<span class="mr-1.5">👑</span>` 
+                : '';
+
+            return `
+                <div id="${isLatest ? 'latest-row' : 'row-' + guessObj.word}" 
+                     class="relative overflow-hidden rounded-xl border ${vis.borderColor} bg-white dark:bg-slate-900 shadow-sm transition-all duration-300 ${isLatest ? 'animate-pop-in' : ''}">
+                    <!-- Colored Progress Bar Fill -->
+                    <div class="absolute inset-y-0 left-0 ${vis.barColor} opacity-20 dark:opacity-25 transition-all duration-500" 
+                         style="width: ${vis.percentage}%"></div>
+                    
+                    <!-- Content -->
+                    <div class="relative px-4 py-3 flex items-center justify-between">
+                        <div class="flex items-center font-semibold text-base sm:text-lg text-slate-800 dark:text-slate-100">
+                            ${crownTag}<span>${escapeHTML(guessObj.word)}</span>${hintTag}
+                        </div>
+                        <div class="font-bold text-base sm:text-lg tabular-nums ${vis.textColor}">
+                            ${guessObj.rank.toLocaleString()}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderGuesses() {
+            guessCountEl.textContent = guesses.length;
+            if (hintCount > 0) {
+                hintBadge.classList.remove('hidden');
+                hintCountEl.textContent = hintCount;
+            } else {
+                hintBadge.classList.add('hidden');
+            }
+
+            if (guesses.length === 0) {
+                emptyState.classList.remove('hidden');
+                latestGuessContainer.classList.add('hidden');
+                guessListContainer.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            guessListContainer.classList.remove('hidden');
+            guessListContainer.classList.add('flex');
+
+            // Render Latest Guess Box
+            if (latestGuess) {
+                latestGuessContainer.classList.remove('hidden');
+                latestGuessCard.innerHTML = createGuessRowHTML(latestGuess, true);
+            }
+
+            // Sort guesses by rank ascending (closest to 1 first)
+            const sortedGuesses = [...guesses].sort((a, b) => a.rank - b.rank);
+            guessList.innerHTML = sortedGuesses.map(g => createGuessRowHTML(g, false)).join('');
+        }
+
+        function showFeedback(message, type = 'info') {
+            feedbackMsg.textContent = message;
+            feedbackMsg.className = 'min-h-[28px] mb-3 flex items-center justify-center text-sm font-medium text-center transition-all ';
+            
+            if (type === 'error') {
+                feedbackMsg.classList.add('text-rose-600', 'dark:text-rose-400');
+                guessInput.classList.add('animate-shake', 'border-rose-500');
+                setTimeout(() => guessInput.classList.remove('animate-shake', 'border-rose-500'), 450);
+            } else if (type === 'warning') {
+                feedbackMsg.classList.add('text-amber-600', 'dark:text-amber-400');
+            } else if (type === 'success') {
+                feedbackMsg.classList.add('text-emerald-600', 'dark:text-emerald-400', 'font-bold');
+            } else {
+                feedbackMsg.classList.add('text-slate-500', 'dark:text-slate-400');
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 5. GAME ACTIONS (GUESS, HINT, GIVE UP, NEW GAME, SHARE)
+         * ============================================================================
+         */
+        function handleGuessSubmit(e) {
+            e.preventDefault();
+            if (gameOver) return;
+
+            const rawInput = guessInput.value.trim();
+            if (!rawInput) return;
+
+            // Validate Lao characters strictly (Unicode block U+0E80 to U+0EFF)
+            const laoRegex = /^[\u0E80-\u0EFF]+$/;
+            if (!laoRegex.test(rawInput)) {
+                showFeedback('⚠️ ກະລຸນາພິມຄຳສັບພາສາລາວເທົ່ານັ້ນ (ບໍ່ມີຍະຫວ່າງ ຫຼື ຕົວເລກ)', 'error');
+                return;
+            }
+
+            // Check duplicate guess
+            const existing = guesses.find(g => g.word === rawInput);
+            if (existing) {
+                showFeedback(`ຄຳວ່າ "${rawInput}" ຖືກທາຍໄປແລ້ວ (ອັນດັບທີ ${existing.rank.toLocaleString()})`, 'warning');
+                guessInput.value = '';
+                latestGuess = existing;
+                renderGuesses();
+                
+                // Highlight the existing row in the sorted list
+                const rowEl = document.getElementById('row-' + existing.word);
+                if (rowEl) {
+                    rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    rowEl.classList.add('animate-pulse-highlight');
+                    setTimeout(() => rowEl.classList.remove('animate-pulse-highlight'), 1300);
+                }
+                return;
+            }
+
+            const rank = getWordRank(rawInput);
+            const newGuess = {
+                word: rawInput,
+                rank: rank,
+                isHint: false,
+                timestamp: Date.now()
+            };
+
+            guesses.push(newGuess);
+            latestGuess = newGuess;
+            guessInput.value = '';
+            showFeedback('');
+            renderGuesses();
+
+            if (rank === 1) {
+                triggerWin();
+            }
+        }
+
+        function handleHint() {
+            if (gameOver) {
+                showFeedback('ເກມຮອບນີ້ຈົບລົງແລ້ວ ກົດ "ເກມໃໝ່" ເພື່ອເລີ່ມຫຼິ້ນຮອບຕໍ່ໄປ', 'warning');
+                return;
+            }
+
+            let bestRank = 400;
+            if (guesses.length > 0) {
+                bestRank = Math.min(...guesses.map(g => g.rank));
+            }
+
+            if (bestRank === 2) {
+                showFeedback('ເຈົ້າເຂົ້າໃກ້ທີ່ສຸດແລ້ວ (ອັນດັບ 2)! ອີກໜ້ອຍດຽວເທົ່ານັ້ນ!', 'success');
+                return;
+            }
+
+            const targetRank = Math.max(2, Math.floor(bestRank / 2));
+
+            let chosenWord = null;
+            let chosenRank = Infinity;
+            let minDiff = Infinity;
+
+            for (const [word, rank] of rankMap.entries()) {
+                if (rank > 1 && rank < bestRank && !guesses.some(g => g.word === word)) {
+                    const diff = Math.abs(rank - targetRank);
+                    if (diff < minDiff) {
+                        minDiff = diff;
+                        chosenWord = word;
+                        chosenRank = rank;
+                    }
+                }
+            }
+
+            // Fallback: pick closest unguessed word from closeWords
+            if (!chosenWord) {
+                for (let i = currentPuzzle.closeWords.length - 1; i >= 0; i--) {
+                    const w = currentPuzzle.closeWords[i];
+                    if (!guesses.some(g => g.word === w)) {
+                        chosenWord = w;
+                        chosenRank = rankMap.get(w);
+                        break;
+                    }
+                }
+            }
+
+            if (chosenWord) {
+                hintCount++;
+                const hintGuess = {
+                    word: chosenWord,
+                    rank: chosenRank,
+                    isHint: true,
+                    timestamp: Date.now()
+                };
+                guesses.push(hintGuess);
+                latestGuess = hintGuess;
+                showFeedback(`💡 ເປີດຄຳໃບ້: "${chosenWord}" (ອັນດັບ ${chosenRank.toLocaleString()})`, 'warning');
+                renderGuesses();
+            } else {
+                showFeedback('ບໍ່ມີຄຳໃບ້ເພີ່ມເຕີມແລ້ວ ເຈົ້າຮູ້ຄຳໃກ້ຄຽງທັງໝົດແລ້ວ!', 'warning');
+            }
+        }
+
+        function triggerWin() {
+            gameOver = true;
+            isWon = true;
+            guessInput.disabled = true;
+            btnSubmit.disabled = true;
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+
+            document.getElementById('endgame-emoji').textContent = '🎉';
+            document.getElementById('endgame-title').textContent = 'ສຸດຍອດ! ເຈົ້າທາຍຄຳລັບຖືກຕ້ອງແລ້ວ!';
+            document.getElementById('secret-word-reveal').textContent = currentPuzzle.secret;
+            document.getElementById('endgame-stats').innerHTML = `
+                <span>🎯 ທາຍທັງໝົດ: <strong>${guesses.length}</strong> ຄັ້ງ</span>
+                <span>💡 ໃຊ້ຄຳໃບ້: <strong>${hintCount}</strong> ຄັ້ງ</span>
+            `;
+            endgameBanner.classList.remove('hidden');
+            endgameBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function triggerGiveUp() {
+            if (gameOver) return;
+            gameOver = true;
+            isWon = false;
+            guessInput.disabled = true;
+            btnSubmit.disabled = true;
+
+            if (!guesses.some(g => g.word === currentPuzzle.secret)) {
+                const secretGuess = {
+                    word: currentPuzzle.secret,
+                    rank: 1,
+                    isHint: false,
+                    timestamp: Date.now()
+                };
+                guesses.push(secretGuess);
+                latestGuess = secretGuess;
+                renderGuesses();
+            }
+
+            document.getElementById('endgame-emoji').textContent = '🏳️';
+            document.getElementById('endgame-title').textContent = 'ສະເຫຼີຍຄຳລັບປະຈຳຮອບນີ້';
+            document.getElementById('secret-word-reveal').textContent = currentPuzzle.secret;
+            document.getElementById('endgame-stats').innerHTML = `
+                <span>ໝວດໝູ່: <strong>${currentPuzzle.category}</strong></span>
+                <span>ທາຍໄປທັງໝົດ: <strong>${guesses.length - 1}</strong> ຄັ້ງ</span>
+            `;
+            endgameBanner.classList.remove('hidden');
+            showTopWordsModal();
+        }
+
+        function showTopWordsModal() {
+            document.getElementById('modal-secret-word').textContent = currentPuzzle.secret;
+            const topListEl = document.getElementById('top-words-list');
+            
+            const topWords = Array.from(rankMap.entries())
+                .sort((a, b) => a[1] - b[1])
+                .slice(0, 15);
+
+            topListEl.innerHTML = topWords.map(([word, rank]) => {
+                const vis = getRankVisuals(rank);
+                const userGuessed = guesses.some(g => g.word === word && g.rank !== 1);
+                return `
+                    <div class="relative overflow-hidden rounded-xl border ${vis.borderColor} bg-slate-50 dark:bg-slate-800/60 px-3.5 py-2.5 flex items-center justify-between">
+                        <div class="absolute inset-y-0 left-0 ${vis.barColor} opacity-20" style="width: ${vis.percentage}%"></div>
+                        <div class="relative font-semibold text-sm flex items-center gap-2">
+                            <span>${rank === 1 ? '👑' : vis.emoji}</span>
+                            <span>${escapeHTML(word)}</span>
+                            ${userGuessed ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-500">ເຈົ້າທາຍຄຳນີ້</span>' : ''}
+                        </div>
+                        <div class="relative font-bold text-sm tabular-nums ${vis.textColor}">
+                            ${rank}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const modal = document.getElementById('modal-top-words');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function shareResult() {
+            const greenCount = guesses.filter(g => g.rank <= 300).length;
+            const yellowCount = guesses.filter(g => g.rank > 300 && g.rank <= 1500).length;
+            const redCount = guesses.filter(g => g.rank > 1500).length;
+
+            const statusText = isWon 
+                ? `ຂ້ອຍທາຍຄຳລັບຄອນເທັກຊ໌ລາວ #${gameNumber} ຖືກໃນ ${guesses.length} ຄັ້ງ!` 
+                : `ຂ້ອຍຫຼິ້ນຄອນເທັກຊ໌ລາວ #${gameNumber} (ທາຍໄປ ${guesses.length - 1} ຄັ້ງ)`;
+
+            const shareText = [
+                `🧠 ຄອນເທັກຊ໌ລາວ (Contexto Lao) #${gameNumber}`,
+                statusText,
+                `💡 ຄຳໃບ້ທີ່ໃຊ້: ${hintCount} ຄັ້ງ`,
+                ``,
+                `🟢 ${greenCount}  🟡 ${yellowCount}  🔴 ${redCount}`,
+                `ມາລອງທາຍຄຳຈາກບໍລິບົດພາສາລາວກັນ!`
+            ].join('\n');
+
+            const textArea = document.createElement('textarea');
+            textArea.value = shareText;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showFeedback('📋 ຄັດລອກຜົນການຫຼິ້ນລົງຄລິບບອດຮຽບຮ້ອຍແລ້ວ!', 'success');
+                const btnShare = document.getElementById('btn-share');
+                const originalHTML = btnShare.innerHTML;
+                btnShare.innerHTML = '✅ ຄັດລອກແລ້ວ!';
+                setTimeout(() => { btnShare.innerHTML = originalHTML; }, 2000);
+            } catch (err) {
+                showFeedback('ບໍ່ສາມາດຄັດລອກອັດຕະໂນມັດໄດ້', 'error');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function startNewGame(specificIndex = null) {
+            if (specificIndex !== null) {
+                currentPuzzleIndex = specificIndex;
+            } else {
+                let nextIdx = Math.floor(Math.random() * SEMANTIC_PUZZLES.length);
+                if (SEMANTIC_PUZZLES.length > 1 && nextIdx === currentPuzzleIndex) {
+                    nextIdx = (currentPuzzleIndex + 1) % SEMANTIC_PUZZLES.length;
+                }
+                currentPuzzleIndex = nextIdx;
+                gameNumber++;
+            }
+
+            currentPuzzle = SEMANTIC_PUZZLES[currentPuzzleIndex];
+            buildPuzzleRanks(currentPuzzle);
+
+            guesses = [];
+            latestGuess = null;
+            hintCount = 0;
+            gameOver = false;
+            isWon = false;
+
+            gameNumberEl.textContent = gameNumber;
+            guessInput.disabled = false;
+            btnSubmit.disabled = false;
+            guessInput.value = '';
+            endgameBanner.classList.add('hidden');
+            showFeedback('');
+            renderGuesses();
+            guessInput.focus();
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        /**
+         * ============================================================================
+         * 6. EVENT LISTENERS & INITIALIZATION
+         * ============================================================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const initialIdx = Math.floor(Math.random() * SEMANTIC_PUZZLES.length);
+            startNewGame(initialIdx);
+
+            // Form Submit
+            guessForm.addEventListener('submit', handleGuessSubmit);
+
+            // Splash Screen Controls
+            const splashScreen = document.getElementById('splash-screen');
+            const enterGame = () => {
+                splashScreen.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+                setTimeout(() => {
+                    splashScreen.classList.add('hidden');
+                    guessInput.focus();
+                }, 400);
+            };
+            const showSplash = () => {
+                splashScreen.classList.remove('hidden');
+                // Trigger reflow for smooth transition
+                void splashScreen.offsetWidth;
+                splashScreen.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
+            };
+
+            document.getElementById('btn-enter-game').addEventListener('click', enterGame);
+            document.getElementById('btn-logo-home').addEventListener('click', showSplash);
+
+            // Theme Toggle
+            document.getElementById('btn-theme').addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+            });
+
+            // Dropdown Menu Toggle
+            const btnMenu = document.getElementById('btn-menu');
+            const dropdownMenu = document.getElementById('dropdown-menu');
+            btnMenu.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dropdownMenu.classList.toggle('hidden');
+            });
+            document.addEventListener('click', () => {
+                dropdownMenu.classList.add('hidden');
+            });
+
+            // Hint Actions
+            document.getElementById('btn-quick-hint').addEventListener('click', handleHint);
+            document.getElementById('menu-hint').addEventListener('click', handleHint);
+
+            // New Game Actions
+            document.getElementById('btn-quick-new').addEventListener('click', () => startNewGame());
+            document.getElementById('menu-newgame').addEventListener('click', () => startNewGame());
+            document.getElementById('btn-play-again').addEventListener('click', () => startNewGame());
+
+            // Give Up Flow
+            const modalConfirmGiveUp = document.getElementById('modal-confirm-giveup');
+            document.getElementById('menu-giveup').addEventListener('click', () => {
+                if (gameOver) {
+                    showTopWordsModal();
+                    return;
+                }
+                modalConfirmGiveUp.classList.remove('hidden');
+                modalConfirmGiveUp.classList.add('flex');
+            });
+            document.getElementById('cancel-giveup').addEventListener('click', () => {
+                modalConfirmGiveUp.classList.add('hidden');
+                modalConfirmGiveUp.classList.remove('flex');
+            });
+            document.getElementById('confirm-giveup').addEventListener('click', () => {
+                modalConfirmGiveUp.classList.add('hidden');
+                modalConfirmGiveUp.classList.remove('flex');
+                triggerGiveUp();
+            });
+
+            // Share & Top Words
+            document.getElementById('btn-share').addEventListener('click', shareResult);
+            document.getElementById('btn-top-words').addEventListener('click', showTopWordsModal);
+            document.getElementById('close-top-words').addEventListener('click', () => {
+                const modal = document.getElementById('modal-top-words');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+
+            // Help Modal
+            const modalHelp = document.getElementById('modal-help');
+            const openHelp = () => {
+                modalHelp.classList.remove('hidden');
+                modalHelp.classList.add('flex');
+            };
+            const closeHelp = () => {
+                modalHelp.classList.add('hidden');
+                modalHelp.classList.remove('flex');
+            };
+            document.getElementById('btn-help').addEventListener('click', openHelp);
+            document.getElementById('btn-splash-help').addEventListener('click', openHelp);
+            document.getElementById('close-help').addEventListener('click', closeHelp);
+            document.getElementById('btn-start-playing').addEventListener('click', () => {
+                closeHelp();
+                if (!splashScreen.classList.contains('hidden')) {
+                    enterGame();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
